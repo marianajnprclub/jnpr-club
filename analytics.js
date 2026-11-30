@@ -4,6 +4,8 @@
   const GTM_ID = ''; // optional: Tag Manager container (GTM-M5ZQJSB9 not found in her accounts)
   const GA_ID = 'G-1FST6VRM2T'; // GA4 stream "JNPR Club web"
   const CLARITY_ID = 'zgkhjttm84'; // 20/11: Microsoft Clarity project ID (clarity.microsoft.com → Settings → Overview). Loads only after consent.
+  // 30/11: GoatCounter counts every visit without cookies (no consent needed): page, referrer, country, device and utm_campaign.
+  if (!window.goatcounter && !/^\/samenight/.test(location.pathname)) { const g = document.createElement('script'); g.async = true; g.src = 'https://gc.zgo.at/count.js'; g.dataset.goatcounter = 'https://jnprclub.goatcounter.com/count'; document.head.appendChild(g); }
   if (!GTM_ID && !GA_ID) return;
   const KEY = 'jnpr-consent', es = (document.documentElement.lang || '').startsWith('es');
   let on = false;
