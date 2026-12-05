@@ -104,3 +104,22 @@ document.addEventListener('pointerdown', e => {
   if (!el) return;
   if (el.matches(CHROME) || /pill-silver|chrome/.test(getComputedStyle(el).backgroundImage)) window.jnprHaptic(8);
 }, { capture: true, passive: true });
+
+/* 05/12: on iPhone the page background shows under Safari's see-through bottom bar as a blue strip.
+   Keep the page background equal to whatever section is at the bottom of the screen. */
+(() => {
+  const R = document.documentElement; let q = 0, last = '';
+  const paint = () => {
+    q = 0;
+    let c = '';
+    for (const hit of document.elementsFromPoint(innerWidth / 2, innerHeight - 2)) {
+      let el = hit, fixed = false, col = '';
+      while (el && el !== R) { const st = getComputedStyle(el); if (st.position === 'fixed') { fixed = true; break; } if (!col) { const b = st.backgroundColor; if (b && b !== 'transparent' && !/rgba\(.*,\s*0\)$/.test(b)) col = b; } el = el.parentElement; }
+      if (!fixed && col) { c = col; break; } // skip the cookie note, Hire me and the menu: they float over the page
+    }
+    if (c && c !== last) { last = c; R.style.setProperty('background', c, 'important'); }
+  };
+  const go = () => { if (!q) q = requestAnimationFrame(paint); };
+  addEventListener('scroll', go, { passive: true }); addEventListener('resize', go);
+  if (document.readyState !== 'loading') go(); else addEventListener('DOMContentLoaded', go);
+})();
