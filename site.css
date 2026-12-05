@@ -111,3 +111,6 @@ html.sh-lock .sh { position: fixed; top: 0; left: 0; right: 0; }
   .sf { padding-top: 80px !important; }
 }
 @media (max-width: 760px) { .pj { padding-top: 48px !important; padding-bottom: 32px !important; gap: 16px !important; } }
+
+/* 05/12: iPhone Safari 26 colours its bottom bar from a fixed element at the edge; 2 px was too thin to count, so on iOS the blue strip fills the safe area under the bar */
+@supports (-webkit-touch-callout: none) { .tint-b { height: max(2px, env(safe-area-inset-bottom)); } }

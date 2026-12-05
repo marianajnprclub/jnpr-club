@@ -72,7 +72,7 @@ td code { font-family: inherit; color: var(--red); white-space: nowrap; }
 body:not(.hint) .tag{opacity:0}
 @media (prefers-reduced-motion:reduce){.hint .z::after,.hint #dpad{animation:none}}
 </style>
-<link rel="stylesheet" href="../site.css?v=0512k">
+<link rel="stylesheet" href="../site.css?v=0512l">
 <style id="ovs">html{background:#7ECAE4!important}html::before{content:"";position:absolute;left:0;right:0;top:-100vh;height:100vh;background:#F12009;pointer-events:none}html[data-side="B"]::before{background:#9B7EEA}</style><meta property="og:type" content="article">
 <meta property="og:url" content="https://jnpr-club.com/el-club/">
 <style>
@@ -537,11 +537,11 @@ requestAnimationFrame(frame);
 (()=>{const dp=document.getElementById('dpad');let id=null;
  const setDir=e=>{const r=dp.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);
   if(Math.hypot(dx,dy)<8){game.dir(0,0);dp.className='z';return}const ax=Math.abs(dx),ay=Math.abs(dy);
-  const x=ax>ay*.45?Math.sign(dx):0,y=ay>ax*.45?Math.sign(dy):0;if(x+','+y!==dp._d){dp._d=x+','+y;if(x||y)jnprHaptic(6)}game.dir(x,y);dp.className='z'+(y<0?' pu':'')+(y>0?' pd':'')+(x<0?' pl':'')+(x>0?' pr':'');};
- dp.addEventListener('pointerdown',e=>{e.preventDefault();id=e.pointerId;dp.setPointerCapture(id);setDir(e);jnprHaptic(8);});
+  const x=ax>ay*.45?Math.sign(dx):0,y=ay>ax*.45?Math.sign(dy):0;if(x+','+y!==dp._d){dp._d=x+','+y;if(x||y)window.jnprHaptic?.(6)}game.dir(x,y);dp.className='z'+(y<0?' pu':'')+(y>0?' pd':'')+(x<0?' pl':'')+(x>0?' pr':'');};
+ dp.addEventListener('pointerdown',e=>{e.preventDefault();id=e.pointerId;dp.setPointerCapture(id);setDir(e);window.jnprHaptic?.(8);});
  dp.addEventListener('pointermove',e=>{if(e.pointerId===id)setDir(e)});
  const up=e=>{if(e.pointerId!==id)return;id=null;game.dir(0,0);dp.className='z'};dp.addEventListener('pointerup',up);dp.addEventListener('pointercancel',up);
- const bind=(el,fn)=>{el.addEventListener('pointerdown',e=>{e.preventDefault();el.classList.add('on');jnprHaptic(10);fn()});
+ const bind=(el,fn)=>{el.addEventListener('pointerdown',e=>{e.preventDefault();el.classList.add('on');window.jnprHaptic?.(10);fn()});
   const off=()=>el.classList.remove('on');el.addEventListener('pointerup',off);el.addEventListener('pointercancel',off);el.addEventListener('pointerleave',off);};
  bind(document.getElementById('bA'),()=>game.a());bind(document.getElementById('bB'),()=>game.b());
  bind(document.getElementById('bSt'),()=>game.start());bind(document.getElementById('bSel'),()=>game.start());
@@ -549,7 +549,7 @@ requestAnimationFrame(frame);
  const kd=()=>{let x=0,y=0;for(const k of keys){x+=K[k][0];y+=K[k][1]}game.dir(Math.sign(x),Math.sign(y));dp.className='z'+(y<0?' pu':'')+(y>0?' pd':'')+(x<0?' pl':'')+(x>0?' pr':'');};
  const flash=id=>{const el=document.getElementById(id);el.classList.add('on');setTimeout(()=>el.classList.remove('on'),120)};
  addEventListener('keydown',e=>{if(K[e.key]){e.preventDefault();keys.add(e.key);kd();return}if(e.repeat)return;
-  const k=e.key.toLowerCase();if(k==='a'||k==='enter'||k==='z'){e.preventDefault();flash('bA');jnprHaptic(10);game.a()}else if(k==='b'||k==='x'||k==='escape'){flash('bB');jnprHaptic(10);game.b()}else if(k===' '){e.preventDefault();flash('bSt');game.start()}else if(k==='shift'){flash('bSel');game.start()}});
+  const k=e.key.toLowerCase();if(k==='a'||k==='enter'||k==='z'){e.preventDefault();flash('bA');window.jnprHaptic?.(10);game.a()}else if(k==='b'||k==='x'||k==='escape'){flash('bB');window.jnprHaptic?.(10);game.b()}else if(k===' '){e.preventDefault();flash('bSt');game.start()}else if(k==='shift'){flash('bSel');game.start()}});
  addEventListener('keyup',e=>{if(K[e.key]){keys.delete(e.key);kd()}});
 })();
 </script><script>{/* keycaps light up with the console; the breathing hint stops after the first press */
