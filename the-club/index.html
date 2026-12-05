@@ -38,7 +38,8 @@ td code { font-family: inherit; color: var(--red); white-space: nowrap; }
 /* 05/12 The Club: one blue stage like a game title screen (no red band), then the method on white,
    the numbers on blue, and a red paper close with the chrome asterisk and a silver pill */
 .club .ofi-play { background: var(--blue); padding: 48px var(--pad) 96px; }
-.ofi-play { --pw: min(calc(100vw - 2 * var(--pad)), 560px); }
+.ofi-play { --pw: min(calc((100vw - 32px) * 1024 / 834), 640px); } /* phone: the console itself (834 of 1024 px in the photo) fills the width minus 16 px a side */
+@media (max-width: 899px) { .ofi-play .pocket { margin-inline: calc((100vw - 2 * var(--pad) - var(--pw)) / 2); } .club .ofi-play { overflow-x: clip; } }
 .ofi-play .in { max-width: 1240px; margin: 0 auto; display: grid; gap: 40px; justify-items: center; }
 .ofi-title, .ofi-how { width: 100%; }
 .ofi-title h1 { font-family: 'MW'; font-weight: 400; text-transform: uppercase; color: var(--red); font-size: clamp(48px, 13vw, 176px); line-height: .9; margin: 0; white-space: nowrap; }
@@ -93,7 +94,7 @@ td code { font-family: inherit; color: var(--red); white-space: nowrap; }
 #bB{left:72.75%;top:61.52%;width:12.21%;height:7.81%;border-radius:50%}
 #bSel{left:37.6%;top:74.6%;width:10.74%;height:3.2%;border-radius:999px}
 #bSt{left:52.73%;top:74.6%;width:10.25%;height:3.2%;border-radius:999px}
-#w,.z{touch-action:none}
+.z{touch-action:none}#w{touch-action:pan-y}
 /* buttons say they can be pressed: a soft ring breathes until the first touch */
 .hint .z::after{content:'';position:absolute;inset:-6%;border-radius:inherit;box-shadow:0 0 0 3px rgb(241 32 9 / .0);animation:ring 1.6s ease-out infinite}
 #dpad.z::after{display:none}
@@ -536,8 +537,8 @@ function drawNavi(a){const t=fr/20;a.x=a.cx+Math.round(Math.cos(t*.7)*10);a.y=a.
  const g=(fr>>3)%2?NAVI_A:NAVI_B;for(let j=0;j<g.length;j++)for(let i=0;i<g[j].length;i++){const k=g[j][i];if(k!='.'){c.fillStyle=PAL[k];c.fillRect(x+i,y+j,1,1)}}
  // sparkle trail
  const s=(fr>>2)%6;c.fillStyle='#FFF3B0';c.fillRect(x+5-Math.round(Math.cos(t*.7)*2)-s,y+10+s%2,1,1);}
-function hud(){const c=sc;c.fillStyle='#3A2A26';c.fillRect(0,0,VW,HUD);c.fillStyle='#5A4038';c.fillRect(0,HUD-1,VW,1);
- txt(c,'THE CLUB',4,3,'#FFF8EC');txt(c,'JNPR CLUB',4,10,'#F6CB4A');
+function hud(){const c=sc;c.fillStyle='#7ECAE4';c.fillRect(0,0,VW,HUD);c.fillStyle='#5FB4E0';c.fillRect(0,HUD-1,VW,1);
+ txt(c,'THE CLUB',4,3,'#F12009');txt(c,'JNPR CLUB',4,10,'#FCFCFC');
  const HEART=['.RR.RR.','RWRRRRR','RWRRRRR','.RRRRr.','..RRr..','...r...'];
  for(let k=0;k<8;k++){const hx=92+k*8,hy=5;for(let j=0;j<6;j++)for(let i=0;i<7;i++){const ch=HEART[j][i];if(ch=='.')continue;c.fillStyle=ch=='R'?'#F2453A':ch=='r'?'#A5261A':'#FFD6D0';c.fillRect(hx+i,hy+j,1,1);}}}
 function drawBubble(){if(!bubble||bubble.t<=0)return;if(bubble.a.y<cam+HUD+8||bubble.a.y>cam+VH+12)return;const a=bubble.a,s=bubble.say||bubble.a.say,w=tw(s)+6;
@@ -560,8 +561,8 @@ function frame(now){if(!last)last=now;acc+=Math.min(200,now-last);last=now;let t
  requestAnimationFrame(frame);}
 let drag=null;
 const toLogical=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*VW-OX,(e.clientY-r.top)/r.height*VH+cam]};
-cv.addEventListener('pointerdown',e=>{e.preventDefault();cv.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,moved:false};});
-cv.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.hypot(dx,dy)>10){drag.moved=true;const ax=Math.abs(dx),ay=Math.abs(dy);game.dir(ax>ay*.5?Math.sign(dx):0,ay>ax*.5?Math.sign(dy):0);}});
+cv.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'){e.preventDefault();cv.setPointerCapture(e.pointerId)}drag={x:e.clientX,y:e.clientY,moved:false};});
+cv.addEventListener('pointermove',e=>{if(!drag||e.pointerType!=='mouse')return;/* 05/12: on phones a finger on the screen scrolls the page; only the d-pad walks */const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.hypot(dx,dy)>10){drag.moved=true;const ax=Math.abs(dx),ay=Math.abs(dy);game.dir(ax>ay*.5?Math.sign(dx):0,ay>ax*.5?Math.sign(dy):0);}});
 const endDrag=e=>{if(!drag)return;if(!drag.moved){const[x,y]=toLogical(e);let best=null,bd=14;for(const a of AG){const d=Math.hypot(a.x-x,(a.y-(a.navi?0:7))-y);if(d<bd){bd=d;best=a}}if(best){bubble={a:best,t:600,manual:true};idle=0;}}game.dir(0,0);drag=null;};
 cv.addEventListener('pointerup',endDrag);cv.addEventListener('pointercancel',endDrag);
 requestAnimationFrame(frame);
