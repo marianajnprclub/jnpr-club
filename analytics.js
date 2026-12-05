@@ -76,3 +76,28 @@
   });
   }
 })();
+
+/* 05/12: haptics on every page. Android vibrates; iOS 18+ Safari ticks via a hidden switch.
+   One listener for all links and buttons; a 60 ms throttle avoids double ticks. */
+window.jnprHaptic = window.jnprHaptic || (() => {
+  let l, t = 0;
+  const ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  return (ms = 10) => {
+    const now = Date.now(); if (now - t < 60) return; t = now;
+    try {
+      if (!ios && navigator.vibrate) { navigator.vibrate(ms); return; }
+      if (!ios) return;
+      if (!l) {
+        l = document.createElement('label'); l.setAttribute('aria-hidden', 'true');
+        l.style.cssText = 'position:fixed;left:-99px;top:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none';
+        const i = document.createElement('input'); i.type = 'checkbox'; i.setAttribute('switch', ''); i.tabIndex = -1;
+        l.append(i); document.body.append(l);
+      }
+      l.click();
+    } catch (e) {}
+  };
+})();
+document.addEventListener('pointerdown', e => {
+  if (e.pointerType === 'mouse') return;
+  if (e.target.closest && e.target.closest('a,button,summary,select,[role=button],[role=tab],input[type=checkbox],input[type=radio]')) window.jnprHaptic(8);
+}, { capture: true, passive: true });
