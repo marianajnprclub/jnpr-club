@@ -37,19 +37,22 @@ td code { font-family: inherit; color: var(--red); white-space: nowrap; }
 
 /* 05/12 office: blue stage for the console, keys beside it on desktop */
 .ofi-play { background: var(--blue); padding: clamp(64px, 10vw, 128px) var(--pad); }
-.ofi-play .in { max-width: 1100px; margin: 0 auto; display: grid; gap: 40px; justify-items: center; }
-@media (min-width: 900px) { .ofi-play .in { grid-template-columns: minmax(0, 1fr) minmax(0, 360px); align-items: start; } }
+.ofi-play .in { max-width: 1240px; margin: 0 auto; display: grid; gap: 40px; justify-items: center; }
+.ofi-how { width: 100%; }
+/* desktop: the console's visible left edge (97 of 1024 px in the photo) sits on the same edge as the title; the text runs to the right edge */
+@media (min-width: 900px) { .ofi-play .in { grid-template-columns: calc(var(--pw) * 931 / 1024) minmax(0, 1fr); gap: 64px; align-items: start; justify-items: stretch; } .ofi-play .pocket { margin-left: calc(var(--pw) * -97 / 1024); } }
 /* the console photo has 81 of 1536 px of air on top: start the text where the console starts */
-.ofi-play { --pw: min(92vw, calc(92svh * 1024 / 1536), 560px); }
-@media (min-width: 900px) { .ofi-how { padding-top: calc(var(--pw) * 1.5 * 81 / 1536); } .ofi-how h2 { margin-top: -.1em; } }
+.ofi-play { --pw: min(calc(100vw - 2 * var(--pad)), calc(96svh * 1024 / 1536), 560px); }
+@media (min-width: 900px) { .ofi-play { --pw: min(calc(96svh * 1024 / 1536), 680px); } }
+@media (min-width: 900px) { .ofi-how { padding-top: calc(var(--pw) * 1.5 * 81 / 1536); } .ofi-how h2 { margin-top: .3em; } }
 .ofi-how h2 { font-family: 'MW'; font-weight: 400; text-transform: uppercase; color: var(--red); font-size: clamp(28px, 3.4vw, 48px); line-height: 1; margin: 0 0 24px; }
 .ofi-how ul { list-style: none; margin: 0 0 24px; padding: 0; }
-.ofi-how li { display: flex; align-items: center; gap: 16px; padding: 12px 0; border-bottom: 1px solid rgb(241 32 9 / .25); color: #123B4D; }
+.ofi-how li { display: flex; align-items: center; gap: 16px; padding: 12px 0 11px; border-bottom: 1px solid rgb(241 32 9 / .25); color: #123B4D; }
 .ofi-how p { margin: 0; color: #123B4D; font-size: 15px; }
 .ofi-how kbd { flex: none; min-width: 56px; height: 40px; padding: 0 12px; display: inline-grid; place-items: center; border-radius: 999px; background: var(--w); color: var(--red); font: 12px 'MW'; letter-spacing: .08em; box-shadow: 0 4px 0 rgb(18 59 77 / .2); transition: transform .08s, box-shadow .08s, background .2s, color .2s; }
 .ofi-how kbd.on { transform: translateY(3px); box-shadow: 0 1px 0 rgb(18 59 77 / .2); background: var(--red); color: var(--w); }
 /* the console photo is the frame; everything else is placed in % of its 1024x1536 pixels */
-.pocket{touch-action:none;-webkit-user-select:none;user-select:none;position:relative;width:var(--pw);aspect-ratio:1024/1536}
+.pocket{touch-action:pan-y;-webkit-user-select:none;user-select:none;position:relative;width:var(--pw);aspect-ratio:1024/1536}
 .pocket>img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;-webkit-user-drag:none}
 #w{position:absolute;left:21.09%;top:16.28%;width:57.81%;height:29.04%;image-rendering:pixelated;image-rendering:crisp-edges;cursor:pointer}
 .z{position:absolute;border:0;padding:0;background:transparent;cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
@@ -60,7 +63,7 @@ td code { font-family: inherit; color: var(--red); white-space: nowrap; }
 #bB{left:72.75%;top:61.52%;width:12.21%;height:7.81%;border-radius:50%}
 #bSel{left:37.6%;top:74.6%;width:10.74%;height:3.2%;border-radius:999px}
 #bSt{left:52.73%;top:74.6%;width:10.25%;height:3.2%;border-radius:999px}
-
+#w,.z{touch-action:none}
 /* buttons say they can be pressed: a soft ring breathes until the first touch */
 .hint .z::after{content:'';position:absolute;inset:-6%;border-radius:inherit;box-shadow:0 0 0 3px rgb(241 32 9 / .0);animation:ring 1.6s ease-out infinite}
 #dpad.z::after{display:none}
@@ -269,9 +272,9 @@ body:not(.hint) .tag{opacity:0}
 .pv .vs { display:inline-block; margin-top: 8px; padding: 13px 22px; border-radius: 99px; background: var(--r); color: var(--w); text-decoration:none; font-family:'MW'; text-transform:uppercase; letter-spacing:.14em; font-size: 11px; text-align:center; }
 .feat.f3 { grid-template-columns: repeat(3, 1fr); }
 @media (max-width: 1000px) { .feat.f3 { grid-template-columns: 1fr; } }
-.ed-end { background: var(--r); color: var(--w); text-align:center; padding: clamp(64px,10vh,120px) var(--pad); }
+.ed-end { background: var(--r); color: var(--w); text-align:center; padding: 80px var(--pad); }
 .ed-end p { font-family:'MW'; text-transform:uppercase; font-size: clamp(24px,3.4vw,52px); line-height:1; margin: 0 auto 28px; max-width: 900px; }
-.ed-end a { display:inline-block; padding:15px 24px; border-radius:99px; background:var(--w); color:var(--r); text-decoration:none; font-family:'MW'; text-transform:uppercase; letter-spacing:.14em; font-size:11px; text-align:center; }
+.ed-end a { display:inline-block; padding:16px 24px; border-radius:99px; background:var(--w); color:var(--r); text-decoration:none; font-family:'MW'; text-transform:uppercase; letter-spacing:.14em; font-size:11px; text-align:center; }
 @media (max-width: 760px) { .glg .gli:last-child:nth-child(odd) { grid-column: span 2; } .glg [data-p="editorial"] { grid-column: span 2; } .feat { grid-template-columns: 1fr; } .fc span { --h: 240px; } .ed-hero h1 { font-size: 44px; } .ed h2 { font-size: 32px; } }
 .glg.webs .gli span{height:auto;aspect-ratio:1080/760;background:#fff}.glg.webs .gli span img{max-width:100%;max-height:100%;border-radius:0}
 @media (max-width:760px){.glg.webs{grid-template-columns:1fr 1fr}}
@@ -315,7 +318,7 @@ body:not(.hint) .tag{opacity:0}
 <body class="hint">
 <!--sh--><i class="tint-t" aria-hidden="true"></i><i class="tint-b" aria-hidden="true"></i><header class="sh" id="sh"><a class="sh-logo" href="../" aria-label="JNPR® Club, home"><img src="../img/jnpr-wordmark.svg" alt="JNPR®" width="661" height="163"></a><button type="button" class="sh-btn" aria-expanded="false" aria-controls="shnav">Menu</button><nav id="shnav"><p class="mk">Work</p><a href="../work/">Portfolio</a><a href="/branding/">Brand Design</a><a href="/web/">Web Design</a><a href="/editorial/">Editorial</a><a href="/campaigns/">Campaigns</a><a href="/ai-photography/">AI Photography</a><p class="mk">Studio</p><a href="../#labs">AI Lab</a><a href="/websites/">Websites</a><a href="/about/">About</a><a href="/the-club/" aria-current="page">The Club</a><div class="mfoot"><a href="#contacto">Contact</a><a href="../cv/Mariana-Ortega_CV.pdf" target="_blank" rel="noopener">CV</a><a href="https://www.linkedin.com/in/mariana-ortega-cardenas" target="_blank" rel="noopener">LinkedIn</a><a class="lang" href="../el-club/" hreflang="es">ES</a></div></nav></header><script>(()=>{const h=document.getElementById("sh"),b=h.querySelector(".sh-btn"),n=h.querySelector("nav"),R=document.documentElement;n.querySelectorAll("a").forEach((a,i)=>a.style.setProperty("--i",i+1));const s=o=>{if(o){const r=b.getBoundingClientRect(),q=h.getBoundingClientRect();h.style.setProperty("--shb",q.height+"px");n.style.setProperty("--mx",r.left+r.width/2+"px");n.style.setProperty("--my",r.top-q.top+r.height/2-q.height+"px");n.scrollTop=0}h.classList.toggle("open",o);R.classList.toggle("sh-lock",o);b.setAttribute("aria-expanded",o)};b.onclick=()=>s(!h.classList.contains("open"));n.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>s(false)));addEventListener("keydown",e=>{if(e.key==="Escape"&&h.classList.contains("open"))s(false)})})()</script><!--/sh-->
 <main class="edp">
-<section class="ed-hero"><div class="in"><h1>The<br><span class="nw">Club<img class="ed-ast" src="../img/ast/chrome.webp" alt="" width="341" height="360"></span></h1></div></section>
+<section class="ed-hero"><div class="in"><h1><span class="nw">The Club<img class="ed-ast" src="../img/ast/chrome.webp" alt="" width="341" height="360"></span></h1><p class="lede">My team of AI agents, inside a console. Walk around the club and talk to each of them.</p></div></section>
 <section class="ofi-play"><div class="in">
 <div class="pocket">
  <img src="../img/oficina/consola-jnpr-pocket.webp" alt="" width="1024" height="1536">
@@ -332,7 +335,7 @@ body:not(.hint) .tag{opacity:0}
 </div>
 <div class="ofi-how"><h2>Play</h2><ul><li><kbd data-k="←↑↓→">←↑↓→</kbd>Move</li><li><kbd data-k="A">A</kbd>Talk to whoever is nearby</li><li><kbd data-k="B">B</kbd>Close the speech bubble</li><li><kbd data-k="Start">Start</kbd>Tour the club</li></ul><p>On your phone, tap the console buttons. On a computer, use the arrow keys, A, B and the space bar.</p></div>
 </div></section>
-<section class="ed"><div class="in"><h2>What you are seeing</h2><p class="gsub">How JNPR works from the inside: a team of AI agents that designs, builds and reviews with me. I direct, and nothing is published without my yes.</p></div></section>
+<section class="ed"><div class="in"><h2>What you are seeing</h2><p class="gsub">Behind JNPR there is a team of AI agents that designs, builds and reviews with me. I direct, and nothing is published without my yes.</p></div></section>
 <section class="ed-end"><p>Want to work with me?</p><a href="#contacto">Let’s talk</a></section>
 </main>
 
