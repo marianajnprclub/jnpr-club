@@ -123,3 +123,23 @@ document.addEventListener('pointerdown', e => {
   addEventListener('scroll', go, { passive: true }); addEventListener('resize', go);
   if (document.readyState !== 'loading') go(); else addEventListener('DOMContentLoaded', go);
 })();
+
+/* 05/12: the menus scroll on short phone screens; iOS hides scrollbars, so draw one on the right while the menu is open */
+(() => {
+  const bars = new Map();
+  const tick = () => {
+    for (const el of document.querySelectorAll('.mnav, .sh nav')) {
+      let bar = bars.get(el);
+      if (!bar) { bar = document.createElement('i'); bar.className = 'jsbar'; bar.setAttribute('aria-hidden', 'true'); bar.appendChild(document.createElement('b')); document.body.appendChild(bar); bars.set(el, bar); el.addEventListener('scroll', tick, { passive: true }); }
+      const st = getComputedStyle(el), r = el.getBoundingClientRect();
+      const open = st.visibility !== 'hidden' && st.display !== 'none' && r.height > 200 && el.scrollHeight > el.clientHeight + 4;
+      bar.classList.toggle('on', open);
+      if (!open) continue;
+      const top = r.top + 8, h = r.height - 16, th = Math.max(32, h * el.clientHeight / el.scrollHeight);
+      bar.style.top = top + 'px'; bar.style.height = h + 'px';
+      const t = bar.firstChild; t.style.height = th + 'px'; t.style.top = (h - th) * el.scrollTop / (el.scrollHeight - el.clientHeight) + 'px';
+    }
+  };
+  addEventListener('click', () => setTimeout(tick, 650), true); addEventListener('resize', tick);
+  addEventListener('keydown', () => setTimeout(tick, 650));
+})();

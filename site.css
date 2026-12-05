@@ -112,3 +112,27 @@ html.sh-lock .sh { position: fixed; top: 0; left: 0; right: 0; }
 }
 @media (max-width: 760px) { .pj { padding-top: 48px !important; padding-bottom: 32px !important; gap: 16px !important; } }
 
+
+/* 05/12: language pill in the bar on every page, like the home */
+.sh-lang { margin-left: auto; margin-right: 8px; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; height: 40px; padding: 0 16px; border: 1px solid currentColor; border-radius: 99px; color: #FCFCFC; font: 12px 'MW', system-ui, sans-serif; letter-spacing: .1em; text-decoration: none; }
+.sh-lang:hover { background: #FCFCFC; color: #F12009; }
+.sh.open .sh-lang { visibility: hidden; }
+
+/* 05/12: one closing banner (no red "Let's talk" band on top): big title with the chrome asterisk, both buttons on one line on the phone */
+.sf h2 { font-size: clamp(40px, 7.4vw, 112px) !important; line-height: .92 !important; max-width: 16ch; text-wrap: balance; }
+.sf-ast { display: inline-block; width: .78em; height: .78em; margin-left: .14em; vertical-align: -.06em; animation: sfspin 16s linear infinite; }
+@keyframes sfspin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .sf-ast { animation: none; } }
+.sf-doors { display: grid !important; grid-template-columns: repeat(2, max-content); gap: 8px !important; margin-top: 8px; }
+.sf-doors .cta { text-align: center; white-space: nowrap; font-size: 13px !important; padding: 20px 32px !important; }
+.sf-reach { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+.sf-mail { font-size: 16px !important; }
+@media (max-width: 760px) {
+  .sf-doors { width: 100%; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .sf-doors .cta { padding: 20px 8px !important; font-size: 12px !important; letter-spacing: .1em !important; }
+}
+
+/* 05/12: menus on the phone scroll, with a bar you can see on the right (drawn by analytics.js) */
+.jsbar { position: fixed; right: 6px; width: 3px; border-radius: 3px; background: rgb(252 252 252 / .28); z-index: 2147483001; pointer-events: none; opacity: 0; transition: opacity .2s; }
+.jsbar.on { opacity: 1; }
+.jsbar b { position: absolute; left: 0; right: 0; border-radius: 3px; background: #FCFCFC; }
