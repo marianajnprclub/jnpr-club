@@ -2668,14 +2668,19 @@ html body .cta-dock .chromecta.cta-off, html body .cta-dock .chromecta.cta-wel, 
   (() => {
     const link = document.getElementById('service-projects');
     const category = { sb: 'Brand', '0': 'Brand', '2': 'Web Design', '3': 'Campaigns & Social', '5': 'Campaigns & Social' };
+    // Mariana 05/12: each cassette opens its own page when there is one.
+    const es = document.documentElement.lang === 'es';
+    const pages = es ? { sb: '/diseno-de-marca/', '0': '/diseno-de-marca/', '2': '/diseno-web/' } : { sb: '/branding/', '0': '/branding/', '2': '/web/' };
     const labels = { Brand: 'Explore brand projects', 'Web Design': 'Explore web projects', 'Campaigns & Social': 'Explore campaigns & social' };
     const update = () => {
       const selected = document.querySelector('.wk.on'); document.getElementById('service-title').textContent = selected.textContent;
       link.dataset.category = category[selected.dataset.i] || 'all';
       link.querySelector('span').textContent = labels[link.dataset.category] || 'Explore selected projects';
+      link.href = pages[selected.dataset.i] || (es ? '/es/#work' : '#work');
     };
     document.querySelectorAll('.wk').forEach(button => button.addEventListener('click', update));
     link.addEventListener('click', () => {
+      if (pages[document.querySelector('.wk.on').dataset.i]) return;
       const filter = [...document.querySelectorAll('.chips button')].find(button => button.dataset.g === link.dataset.category);
       if (filter) filter.click();
     });
