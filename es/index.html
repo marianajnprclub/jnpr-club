@@ -2365,11 +2365,11 @@ html body .chromecta.cta-off, html body .chromecta.cta-wel, html body .chromecta
   <h2 class="motion-title">Motion<img src="img/ast/chrome.webp" alt="" width="171" height="180" loading="lazy"></h2>
   <div class="mstage">
     <div class="tv" id="tv"><div class="scr" id="scr"><video id="mvid" muted playsinline preload="none"></video><canvas id="mstatic" width="160" height="120" aria-hidden="true"></canvas><span class="ch" id="mch" aria-hidden="true">01</span></div>
-      <img loading="lazy" src="img/tv.webp" alt="Televisor cromado con una pieza de motion del lab de JNPR" width="1024" height="1536"><button type="button" class="scrfs" id="tvfs" style="left:80%;top:63.5%">See full screen</button>
+      <img loading="lazy" src="img/tv.webp" alt="Televisor cromado con una pieza de motion del lab de JNPR" width="1024" height="1536"><button type="button" class="scrfs" id="tvfs" style="left:80%;top:63.5%">Ver en pantalla completa</button>
       <button type="button" class="kb prev" id="mprev" aria-label="Vídeo anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5v14l-8-7zM11 5v14l-8-7z"/></svg></button><button type="button" class="kb play" id="mplay" aria-label="Pause"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button><button type="button" class="kb next" id="mnext" aria-label="Vídeo siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l8-7zM13 5v14l8-7z"/></svg></button><button type="button" class="kb snd" id="msnd" aria-pressed="false" aria-label="Con sonido"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9z"/><path class="i-wave" d="M15 8.5a5 5 0 0 1 0 7M17.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="i-mute" d="M16 9.5l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
     <div class="guide">
       <div class="now" aria-live="polite"><span class="k" id="mnum">Sonando · CH 01</span><b id="mwho"></b><i id="mwhat"></i></div>
-      <div class="chl" id="glist" role="group" aria-label="Channels"></div>
+      <div class="chl" id="glist" role="group" aria-label="Canales"></div>
     </div>
   </div>
 </section>
@@ -2392,7 +2392,7 @@ html body .chromecta.cta-off, html body .chromecta.cta-wel, html body .chromecta
     <img class="ml-img" loading="lazy" src="img/labs/machine.webp?v=4" alt="Máquina de JNPR Labs: webs, imagen IA y herramientas" width="934" height="1128">
     <div class="ml-bez" style="left:11.99%;top:7.62%;width:75.59%;height:51.68%"></div>
     <button type="button" class="ml-b" data-n="01" data-i="0" aria-label="Imágenes IA" title="Imágenes IA" style="left:23.13%;top:71.81%;width:9.40%"></button><button type="button" class="ml-b" data-n="02" data-i="1" aria-label="Campañas" title="Campañas" style="left:37.04%;top:71.81%;width:9.40%"></button><button type="button" class="ml-b" data-n="03" data-i="2" aria-label="Reels" title="Reels" style="left:50.75%;top:71.81%;width:9.40%"></button><button type="button" class="ml-b" data-n="04" data-i="3" aria-label="Webs" title="Webs" style="left:64.45%;top:71.81%;width:9.40%"></button><button type="button" class="ml-b" data-n="05" data-i="4" aria-label="Smart Branding" title="Smart Branding" style="left:78.16%;top:71.81%;width:9.40%"></button>
-    <button type="button" class="scrfs" id="mlfs">See full screen</button><div class="ml-paper" id="mlpaper" style="left:18.84%;width:62.50%;top:83.30%"></div>
+    <button type="button" class="scrfs" id="mlfs">Ver en pantalla completa</button><div class="ml-paper" id="mlpaper" style="left:18.84%;width:62.50%;top:83.30%"></div>
   </div>
 </section>
 
@@ -2871,7 +2871,7 @@ html body .chromecta.cta-off, html body .chromecta.cta-wel, html body .chromecta
     b.setAttribute('aria-label', `Channel ${pad(i)}: ${client}${title ? ', ' + title : ''}`); b.title = `${pad(i)} · ${client}${title ? ' · ' + title : ''}`;
     b.onclick = () => tune(i); glist.append(b); return b;
   });
-  { const h = document.createElement('p'); h.className = 'chl-hint'; h.textContent = `${MOTION.length} channels · swipe`; glist.before(h); }
+  { const h = document.createElement('p'); h.className = 'chl-hint'; h.textContent = `${MOTION.length} canales · desliza`; glist.before(h); }
   function noise() {
     const img = cx.createImageData(cv.width, cv.height);
     for (let k = 0; k < img.data.length; k += 4) { const n = Math.random() * 255; img.data[k] = img.data[k + 1] = img.data[k + 2] = n; img.data[k + 3] = 255; }
@@ -2885,7 +2885,7 @@ html body .chromecta.cta-off, html body .chromecta.cta-wel, html body .chromecta
     sync();
     $('mch').textContent = pad(i);
     rows.forEach((b, k) => b.classList.toggle('on', k === i)); { const on = rows[i], box = on && on.parentElement; if (box && box.scrollWidth > box.clientWidth) box.scrollTo({ left: on.offsetLeft - box.offsetLeft, behavior: 'smooth' }); }
-    $('mnum').textContent = `Now playing · CH ${pad(i)}`;
+    $('mnum').textContent = `Sonando · CH ${pad(i)}`;
     $('mwho').textContent = client;
     $('mwhat').textContent = [title, credit].filter(Boolean).join(' · ');
   }
@@ -2989,7 +2989,7 @@ html body .chromecta.cta-off, html body .chromecta.cta-wel, html body .chromecta
 (()=>{const c=document.querySelector('.chromecta');const rows=[...document.querySelectorAll('#services .wkeys, #glist, #more-r, .fgrid, .pf-go, .scrfs')];if(!c||!rows.length||!('IntersectionObserver' in window))return;const on=new Set();
 const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?on.add(e.target):on.delete(e.target));c.classList.toggle('cta-busy',on.size>0);},{rootMargin:'-82% 0px 0px 0px'});rows.forEach(r=>io.observe(r)); /* 11/11: only when the row reaches the bottom strip where Hire me sits */
 })();</script>
-<script src="analytics.js?v=0512n" defer></script>
+<script src="analytics.js?v=0512q" defer></script>
 <script>/* clean address: in-page links still scroll, but the #section never stays in the URL */
 (()=>{const strip=()=>{if(location.hash)history.replaceState(history.state,'',location.pathname+location.search);};
 addEventListener('hashchange',()=>setTimeout(strip,0));addEventListener('load',()=>setTimeout(strip,900));})();</script>

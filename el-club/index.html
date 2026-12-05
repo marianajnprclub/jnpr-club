@@ -39,7 +39,7 @@ td code { font-family: inherit; color: var(--red); white-space: nowrap; }
    the numbers on blue, and a red paper close with the chrome asterisk and a silver pill */
 .club .ofi-play { background: var(--blue); padding: 48px var(--pad) 96px; }
 .ofi-play { --pw: min(calc((100vw - 32px) * 1024 / 834), 640px); } /* phone: the console itself (834 of 1024 px in the photo) fills the width minus 16 px a side */
-@media (max-width: 899px) { .ofi-play .pocket { margin-inline: calc((100vw - 2 * var(--pad) - var(--pw)) / 2); margin-top: calc(-24px - var(--pw) * 1.5 * 81 / 1536); } /* 05/12: the photo has empty space above the console; cut it so the console sits 16 px under the text */ .club .ofi-play { overflow-x: clip; } }
+@media (max-width: 899px) { .ofi-play .pocket { margin-inline: calc((100vw - 2 * var(--pad) - var(--pw)) / 2); margin-top: calc(-16px - var(--pw) * 1.5 * 81 / 1536); } /* 05/12: the photo has empty space above the console; cut it so the console sits 24 px under the text */ .club .ofi-play { overflow-x: clip; } }
 .ofi-play .in { max-width: 1240px; margin: 0 auto; display: grid; gap: 40px; justify-items: center; }
 .ofi-title, .ofi-how { width: 100%; }
 .ofi-title h1 { font-family: 'MW'; font-weight: 400; text-transform: uppercase; color: var(--red); font-size: clamp(48px, 13vw, 176px); line-height: .9; margin: 0; white-space: nowrap; }
@@ -55,10 +55,12 @@ td code { font-family: inherit; color: var(--red); white-space: nowrap; }
   .ofi-title h1 { font-size: clamp(48px, 5.4vw, 96px); margin-top: -.06em; }
   .ofi-how { grid-column: 2; grid-row: 2; }
 }
-.ofi-how h2 { font-family: 'MW'; font-weight: 400; text-transform: uppercase; color: var(--red); font-size: clamp(20px, 2vw, 28px); line-height: 1; margin: 0 0 16px; }
-.ofi-how ul { list-style: none; margin: 0 0 24px; padding: 0; }
-.ofi-how li { display: flex; align-items: center; gap: 16px; padding: 8px 0; color: #123B4D; font-size: clamp(16px, 1.3vw, 20px); }
-.ofi-how p { margin: 0; color: #123B4D; font-size: clamp(16px, 1.2vw, 18px); max-width: 480px; }
+.ofi-how { box-sizing: border-box; display: block !important; min-width: 0; background: var(--w); border-radius: 24px; padding: 32px 24px; }
+@media (min-width: 900px) { .ofi-how { padding: 40px; } }
+.ofi-how h2 { font-family: 'MW'; font-weight: 400; text-transform: uppercase; color: var(--red); font-size: clamp(28px, 2.4vw, 40px); line-height: 1; margin: 0 0 24px; }
+.ofi-how ul { list-style: none; margin: 0 0 24px; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; }
+.ofi-how li { display: grid; justify-items: start; gap: 8px; color: #123B4D; font-size: 16px; line-height: 1.35; }
+.ofi-how p { margin: 0; padding-top: 24px; border-top: 2px solid var(--blue); color: #123B4D; font-size: clamp(16px, 1.2vw, 18px); max-width: 480px; }
 /* keys are the site's silver pills: dark text, no shadow */
 .ofi-how kbd { flex: none; width: 96px; height: 40px; display: inline-grid; place-items: center; background: url(../img/ast/pill-silver.webp) center / 100% 100% no-repeat; color: #1b1b1b; font: 12px 'MW'; letter-spacing: .08em; text-shadow: 0 1px 0 rgb(255 255 255 / .55); transition: transform .08s, filter .15s; }
 .ofi-how kbd.on { transform: translateY(2px) scale(.97); filter: brightness(.88); }
@@ -76,13 +78,20 @@ td code { font-family: inherit; color: var(--red); white-space: nowrap; }
 .ofi-pts li:nth-child(2) span, .ofi-pts li:nth-child(3) span { color: var(--w); }
 @media (max-width: 759px) { .ofi-pts li { padding: 32px 24px 80px; } .ofi-pts b { padding-right: 0; font-size: 28px; } .ofi-pts li::after { top: auto; bottom: 24px; right: 24px; width: 40px; height: 40px; } .ofi-pts li:nth-child(3) { background: var(--blue); } .ofi-pts li:nth-child(3) b { color: var(--red); } .ofi-pts li:nth-child(3) span { color: #123B4D; } .ofi-pts li:nth-child(4) { background: var(--red); } .ofi-pts li:nth-child(4) b, .ofi-pts li:nth-child(4) span { color: var(--w); } }
 @media (prefers-reduced-motion: reduce) { .ofi-pts li::after { animation: none; } }
-.ofi-kpis { background: var(--blue); padding: 96px var(--pad); }
+.ofi-kpis { background: var(--red); padding: 96px var(--pad); }
+.ofi-kpis .ofi-kh, .ofi-kpis .ofi-note { color: var(--w) !important; }
+.ofi-kpis .ofi-kh { margin: 0 0 48px !important; }
 .ofi-kh { font-family: 'MW'; font-weight: 400; text-transform: uppercase; color: var(--red); font-size: clamp(32px, 5vw, 72px); line-height: 1; margin: 0 0 48px; }
-.ofi-kpi { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 32px; }
+.ofi-kpi { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.ofi-kpi > div { min-width: 0; background: var(--w); border-radius: 24px; padding: 24px; display: grid; grid-template-columns: 112px minmax(0, 1fr); column-gap: 16px; align-items: center; }
+.ofi-kpi > div dd { margin: 0 !important; }
+@media (min-width: 900px) { .ofi-kpi > div { display: block; } .ofi-kpi > div dd { margin-top: 16px !important; } }
+@media (min-width: 900px) { .ofi-kpi { gap: 24px; } .ofi-kpi > div { padding: 40px 32px; } }
 @media (min-width: 900px) { .ofi-kpi { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 899px) { .ofi-kpi dt { font-size: 48px !important; } }
 .ofi-kpi dt { font: clamp(56px, 6.4vw, 112px)/.9 'MW'; color: var(--red); font-variant-numeric: tabular-nums; }
 .ofi-kpi dd { margin: 16px 0 0; font-size: clamp(18px, 1.5vw, 22px); line-height: 1.35; color: #123B4D; max-width: 260px; }
-.ofi-note { margin: 64px 0 0; max-width: 820px; font-size: clamp(16px, 1.2vw, 18px); line-height: 1.6; color: #123B4D; }
+.ofi-note { margin: 48px 0 0; max-width: 820px; font-size: clamp(16px, 1.2vw, 18px); line-height: 1.6; color: #123B4D; }
 .ofi-end { position: relative; overflow: hidden; background: var(--red) url(../img/papel-rojo.webp) 0 0 / 627px; color: var(--w); text-align: center; padding: 96px var(--pad) 112px; }
 .ofi-end-ast { display: block; width: clamp(120px, 16vw, 200px); height: auto; margin: 0 auto 32px; animation: ofispin 16s linear infinite; }
 .ofi-end p { font-family: 'MW'; text-transform: uppercase; font-size: clamp(36px, 7vw, 112px); line-height: .95; margin: 0 auto 48px; max-width: 1100px; text-wrap: balance; }
@@ -113,7 +122,7 @@ td code { font-family: inherit; color: var(--red); white-space: nowrap; }
 body:not(.hint) .tag{opacity:0}
 @media (prefers-reduced-motion:reduce){.hint .z::after,.hint #dpad{animation:none}}
 </style>
-<link rel="stylesheet" href="../site.css?v=0512n">
+<link rel="stylesheet" href="../site.css?v=0512p">
 <style id="ovs">html{background:#7ECAE4!important}html::before{content:"";position:absolute;left:0;right:0;top:-100vh;height:100vh;background:#F12009;pointer-events:none}html[data-side="B"]::before{background:#9B7EEA}</style><meta property="og:type" content="article">
 <meta property="og:url" content="https://jnpr-club.com/el-club/">
 <style>
@@ -357,7 +366,7 @@ body:not(.hint) .tag{opacity:0}
 <!--sh--><i class="tint-t" aria-hidden="true"></i><header class="sh" id="sh"><a class="sh-logo" href="../es/" aria-label="JNPR® Club, inicio"><img src="../img/jnpr-wordmark.svg" alt="JNPR®" width="661" height="163"></a><a class="sh-lang" href="../the-club/" hreflang="en" lang="en">EN</a><button type="button" class="sh-btn" aria-expanded="false" aria-controls="shnav">Menú</button><nav id="shnav"><p class="mk">Proyectos</p><a href="../portafolio/">Portafolio</a><a href="/diseno-de-marca/">Diseño de marca</a><a href="/diseno-web/">Diseño web</a><a href="/diseno-editorial/">Editorial</a><a href="/campanas/">Campañas</a><a href="/fotografia-ia/">Fotografía con IA</a><p class="mk">Estudio</p><a href="../es/#labs">Lab IA</a><a href="/webs/">Webs</a><a href="/sobre-mi/">Sobre mí</a><a href="/el-club/" aria-current="page">The Club</a><div class="mfoot"><a href="#contacto">Contacto</a><a href="../cv/Mariana-Ortega_CV.pdf" target="_blank" rel="noopener">CV</a><a href="https://www.linkedin.com/in/mariana-ortega-cardenas" target="_blank" rel="noopener">LinkedIn</a><a class="lang" href="../the-club/" hreflang="en">EN</a></div></nav></header><script>(()=>{const h=document.getElementById("sh"),b=h.querySelector(".sh-btn"),n=h.querySelector("nav"),R=document.documentElement;n.querySelectorAll("a").forEach((a,i)=>a.style.setProperty("--i",i+1));const s=o=>{if(o){const r=b.getBoundingClientRect(),q=h.getBoundingClientRect();h.style.setProperty("--shb",q.height+"px");n.style.setProperty("--mx",r.left+r.width/2+"px");n.style.setProperty("--my",r.top-q.top+r.height/2-q.height+"px");n.scrollTop=0}h.classList.toggle("open",o);R.classList.toggle("sh-lock",o);b.setAttribute("aria-expanded",o)};b.onclick=()=>s(!h.classList.contains("open"));n.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>s(false)));addEventListener("keydown",e=>{if(e.key==="Escape"&&h.classList.contains("open"))s(false)})})()</script><!--/sh-->
 <main class="edp club">
 <section class="ofi-play"><div class="in">
-<div class="ofi-title"><h1>The Club<img class="ofi-ast" src="../img/ast/chrome.webp" alt="" width="341" height="360"></h1><p class="lede">Mi equipo de agentes de IA, metido en una consola. Muévete por el club y habla con cada uno.</p><p class="lede why">¿Por qué una consola? Porque un equipo de agentes suena abstracto hasta que lo ves. Aquí cada agente es un personaje, y en un minuto entiendes cómo se reparte el trabajo en mi estudio.</p></div>
+<div class="ofi-title"><h1>The Club<img class="ofi-ast" src="../img/ast/chrome.webp" alt="" width="341" height="360"></h1><p class="lede">Mi equipo de agentes de IA, dentro de una consola. Recorre el club y habla con ellos: es la forma más rápida de ver cómo reparto el trabajo.</p></div>
 <div class="pocket">
  <img src="../img/oficina/consola-jnpr-pocket.webp" alt="" width="1024" height="1536">
  <canvas id="w" width="160" height="120" aria-label="The Club: el mundo de los agentes de JNPR"></canvas>
@@ -371,10 +380,10 @@ body:not(.hint) .tag{opacity:0}
  <span class="tag r" style="left:86%;top:65.5%">B</span>
  <span class="tag r" style="left:64%;top:80%">Start · tour</span>
 </div>
-<div class="ofi-how"><h2>Juega</h2><ul><li><kbd data-k="←↑↓→">←↑↓→</kbd>Muévete</li><li><kbd data-k="A">A</kbd>Habla con quien tengas cerca</li><li><kbd data-k="B">B</kbd>Cierra el globo</li><li><kbd data-k="Start">Start</kbd>Tour por el club</li></ul><p>En el celular toca los botones de la consola. En la computadora usa las flechas, A, B y la barra espaciadora.</p></div>
+<div class="ofi-how"><h2>Cómo se juega</h2><ul><li><kbd data-k="←↑↓→">←↑↓→</kbd>Muévete</li><li><kbd data-k="A">A</kbd>Habla con quien tengas cerca</li><li><kbd data-k="B">B</kbd>Cierra el globo</li><li><kbd data-k="Start">Start</kbd>Tour por el club</li></ul><p>En el celular, toca los botones de la consola. En la computadora, usa el teclado.</p></div>
 </div></section>
 <section class="ofi-work"><div class="in"><h2>Cómo trabajo con agentes</h2><ul class="ofi-pts"><li><b>Rapidez</b><span>Cada agente tiene un solo rol, así que trabajan en paralelo y nada espera en fila.</span></li><li><b>Información</b><span>Se pasan el trabajo con contexto y cada decisión queda escrita, así que nadie empieza de cero.</span></li><li><b>Calidad</b><span>Antes de que algo llegue a mí, un agente lo revisa sin saber cómo se hizo y otro lo ataca para buscar fallos.</span></li><li><b>Control</b><span>Yo dirijo y decido: nada se publica ni se envía sin mi sí.</span></li></ul></div></section>
-<section class="ofi-kpis"><div class="in"><p class="ofi-kh">Esta web, hecha así</p><dl class="ofi-kpi"><div><dt>8</dt><dd>agentes con un rol cada uno</dd></div><div><dt>209</dt><dd>actualizaciones en 7 semanas</dd></div><div><dt>37</dt><dd>páginas en inglés y español</dd></div><div><dt>2</dt><dd>revisiones antes de cada entrega</dd></div></dl><p class="ofi-note">Los nombres de los agentes están inspirados en The Legend of Zelda, porque soy fan. Los personajes son originales de JNPR y no son los de Nintendo. Link, Zelda, Purah, Impa, Navi, Beedle, Sheik, Yiga y The Legend of Zelda son marcas de Nintendo. Este sitio no está afiliado ni respaldado por Nintendo.</p></div></section>
+<section class="ofi-kpis"><div class="in"><p class="ofi-kh">Mis agentes, en números</p><dl class="ofi-kpi"><div><dt>8</dt><dd>agentes, un rol cada uno</dd></div><div><dt>209</dt><dd>actualizaciones en 7 semanas</dd></div><div><dt>37</dt><dd>páginas en inglés y español</dd></div><div><dt>2</dt><dd>revisiones antes de cada entrega</dd></div></dl><p class="ofi-note">Los nombres de los agentes están inspirados en The Legend of Zelda, porque soy fan. Los personajes son originales de JNPR y no son los de Nintendo. Link, Zelda, Purah, Impa, Navi, Beedle, Sheik, Yiga y The Legend of Zelda son marcas de Nintendo. Este sitio no está afiliado ni respaldado por Nintendo.</p></div></section>
 </main>
 
 <script>
@@ -600,7 +609,7 @@ addEventListener('keydown',e=>{off();const k=e.key.length===1?e.key.toLowerCase(
 const map={bA:'a',bB:'b',bSt:' ',bSel:' '};for(const id in map)document.getElementById(id).addEventListener('pointerdown',()=>{off();lit(map[id])});
 document.getElementById('dpad').addEventListener('pointerdown',off);document.getElementById('w').addEventListener('pointerdown',off);
 setTimeout(off,9000);}</script>
-<script>{/* 05/12: the numbers count up when they come into view */const D=[...document.querySelectorAll('.ofi-kpi dt')];const run=el=>{const n=+el.dataset.n,t0=performance.now(),T=1400;const f=t=>{const k=Math.min(1,(t-t0)/T),e=1-Math.pow(1-k,3);el.textContent=Math.round(n*e);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};D.forEach(el=>{el.dataset.n=el.textContent});if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){D.forEach(el=>el.textContent='0');const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){run(e.target);io.unobserve(e.target)}}),{threshold:.6});D.forEach(el=>io.observe(el))}}</script><script src="../analytics.js?v=0512n" defer></script>
+<style>.rv{opacity:0;transform:translateY(32px);transition:opacity .6s ease,transform .6s cubic-bezier(.22,1,.36,1)}.rv.in{opacity:1;transform:none}</style><script>{/* 05/12: blocks rise in as they come into view */if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){const R=[...document.querySelectorAll('.ofi-how,.ofi-work h2,.ofi-pts li,.ofi-kh,.ofi-kpi>div,.ofi-note')];R.forEach((el,i)=>{el.classList.add('rv');el.style.transitionDelay=(i%4)*80+'ms'});const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});R.forEach(el=>io.observe(el))}}</script><script>{/* 05/12: the numbers count up when they come into view */const D=[...document.querySelectorAll('.ofi-kpi dt')];const run=el=>{const n=+el.dataset.n,t0=performance.now(),T=1400;const f=t=>{const k=Math.min(1,(t-t0)/T),e=1-Math.pow(1-k,3);el.textContent=Math.round(n*e);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};D.forEach(el=>{el.dataset.n=el.textContent});if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){D.forEach(el=>el.textContent='0');const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){run(e.target);io.unobserve(e.target)}}),{threshold:.6});D.forEach(el=>io.observe(el))}}</script><script src="../analytics.js?v=0512q" defer></script>
 <!--sf--><footer class="sf" id="contacto"><a class="sf-brand" href="../es/" aria-label="JNPR® Club, inicio"></a><h2>Trabajemos juntos.<img class="sf-ast" src="../img/ast/chrome.webp" alt="" width="96" height="96" loading="lazy"></h2><div class="sf-doors"><a class="cta" href="mailto:mariana.jnprclub@gmail.com?subject=Trabajar%20contigo">Contrátame</a><a class="cta" href="mailto:mariana.jnprclub@gmail.com?subject=Mi%20web">Consigue tu web</a></div><div class="sf-reach"><a class="sf-in" href="https://www.linkedin.com/in/mariana-ortega-cardenas" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.83v1.54h.05c.53-1 1.84-2.06 3.79-2.06 4.05 0 4.83 2.67 4.83 6.13V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg></a><a class="sf-mail" href="mailto:mariana.jnprclub@gmail.com">mariana.jnprclub@gmail.com</a></div><div class="sf-fine"><span>© 2026 JNPR® Club · Madrid</span><a href="/aviso-legal/">Aviso legal</a><a href="/privacidad/">Privacidad</a><a href="/politica-de-cookies/">Cookies</a></div></footer><!--/sf-->
 </body>
 </html>

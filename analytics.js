@@ -63,7 +63,7 @@
 @media (max-width:520px){.cookie-note{right:12px;bottom:12px;left:auto}.cookie-note p{display:none}}
 @media (min-width:1024px){.cookie-note{flex-direction:column;align-items:stretch;white-space:normal;width:200px;border-radius:24px;padding:16px;gap:10px;text-align:center}.cookie-note .ck-h{justify-content:center}.cookie-note p{margin:0}.cookie-note .ck-b{display:flex;gap:8px}.cookie-note .ck-b button{flex:1;text-align:center}}
 @media (min-width:1024px) and (max-width:1120px){body.cookie-open .story>*{padding-right:72px}}`; // 28/11: on desktop a narrow card that fits in the right margin, clear of the text
-  st.textContent += `body.cookie-open{padding-bottom:calc(var(--cookie-h,56px) + 32px)}body.cookie-open .chromecta{bottom:calc(var(--cookie-h,56px) + 28px)!important}`; // 28/11: page ends clear of the bar; the floating Hire me sits above it
+  st.textContent += `body.cookie-open:not(:has(footer.sf,.contact)){padding-bottom:calc(var(--cookie-h,56px) + 32px)}body.cookie-open footer.sf,body.cookie-open .contact{padding-bottom:calc(var(--cookie-h,56px) + 64px)!important}body.cookie-open .chromecta{bottom:calc(var(--cookie-h,56px) + 28px)!important}`; // 28/11: page ends clear of the bar; the floating Hire me sits above it
   document.head.appendChild(st); document.body.appendChild(b);
   const fit = () => document.body.style.setProperty('--cookie-h', b.offsetHeight + 'px'); fit(); addEventListener('resize', fit);
   document.body.classList.add('cookie-open');
@@ -127,6 +127,9 @@ document.addEventListener('pointerdown', e => {
 /* 05/12: the menus scroll on short phone screens; iOS hides scrollbars, so draw one on the right while the menu is open */
 (() => {
   const bars = new Map();
+  const hide = document.createElement('style');
+  hide.textContent = 'html.sh-lock .cookie-note,body.mnav-open .cookie-note{visibility:hidden}.jsbar{position:fixed;right:6px;width:3px;border-radius:3px;background:rgb(252 252 252 / .28);z-index:2147483001;pointer-events:none;opacity:0;transition:opacity .2s}.jsbar.on{opacity:1}.jsbar b{position:absolute;left:0;right:0;border-radius:3px;background:#FCFCFC}';
+  document.head.appendChild(hide);
   const tick = () => {
     for (const el of document.querySelectorAll('.mnav, .sh nav')) {
       let bar = bars.get(el);
@@ -142,4 +145,27 @@ document.addEventListener('pointerdown', e => {
   };
   addEventListener('click', () => setTimeout(tick, 650), true); addEventListener('resize', tick);
   addEventListener('keydown', () => setTimeout(tick, 650));
+})();
+
+/* 05/12: the AI Lab and Motion lists swipe sideways on the phone; draw a bar under them so it reads as scrollable */
+(() => {
+  const css = document.createElement('style');
+  css.textContent = '.hbar{display:none;position:relative;height:4px;margin-top:16px;border-radius:4px;background:rgb(252 252 252 / .3);pointer-events:none}.hbar.on{display:block}.hbar b{position:absolute;top:0;bottom:0;border-radius:4px;background:#FCFCFC;transition:left .1s linear}';
+  document.head.appendChild(css);
+  const set = () => {
+    for (const el of document.querySelectorAll('.ml-list, .chl')) {
+      let bar = el.nextElementSibling;
+      if (!bar || !bar.classList.contains('hbar')) { bar = document.createElement('i'); bar.className = 'hbar'; bar.setAttribute('aria-hidden', 'true'); bar.appendChild(document.createElement('b')); el.after(bar); el.addEventListener('scroll', () => draw(el, bar), { passive: true }); }
+      draw(el, bar);
+    }
+  };
+  const draw = (el, bar) => {
+    const can = el.scrollWidth > el.clientWidth + 4 && el.offsetParent !== null;
+    bar.classList.toggle('on', can); if (!can) return;
+    const w = Math.max(.12, el.clientWidth / el.scrollWidth), x = el.scrollLeft / (el.scrollWidth - el.clientWidth);
+    bar.firstChild.style.width = w * 100 + '%'; bar.firstChild.style.left = x * (1 - w) * 100 + '%';
+  };
+  addEventListener('resize', set); addEventListener('click', () => setTimeout(set, 400), true);
+  if (document.readyState !== 'loading') set(); else addEventListener('DOMContentLoaded', set);
+  addEventListener('load', set);
 })();
