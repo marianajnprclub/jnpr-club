@@ -103,3 +103,11 @@ html.sh-lock .sh { position: fixed; top: 0; left: 0; right: 0; }
 .tint-t, .tint-b { position: fixed; left: 0; right: 0; height: 2px; z-index: 2147483000; pointer-events: none; background: #F12009; }
 .tint-t { top: 0; }
 .tint-b { bottom: 0; background: #7ECAE4; }
+
+/* 05/12 Sheik 2nd pass: grid of 8 on the phone for specialty heroes, sections and footer */
+@media (max-width: 760px) {
+  .ed-hero { padding-top: 128px !important; padding-bottom: 80px !important; }
+  .ed { padding-top: 80px !important; padding-bottom: 80px !important; }
+  .sf { padding-top: 80px !important; }
+}
+@media (max-width: 760px) { .pj { padding-top: 48px !important; padding-bottom: 32px !important; gap: 16px !important; } }
