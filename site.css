@@ -98,3 +98,8 @@ html.sh-lock .sh { position: fixed; top: 0; left: 0; right: 0; }
 .sh { padding-top: 16px !important; padding-bottom: 16px !important; }
 .sf { gap: 24px !important; }
 .snd, button.open { font-size: 12px !important; }
+
+/* 05/12: iOS 26 Safari tints its bars from fixed elements at the edges (theme-color is ignored): red top, blue bottom */
+.tint-t, .tint-b { position: fixed; left: 0; right: 0; height: 2px; z-index: 2147483000; pointer-events: none; background: #F12009; }
+.tint-t { top: 0; }
+.tint-b { bottom: 0; background: #7ECAE4; }
