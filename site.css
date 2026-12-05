@@ -88,3 +88,13 @@ html.sh-lock .sh { position: fixed; top: 0; left: 0; right: 0; }
 .sh nav .mfoot a { font-size: 11px !important; letter-spacing: .14em; padding: 0 !important; }
 .sh nav .mfoot .lang { margin-left: auto; padding: 0 !important; border: 0; }
 .sh nav .mk { opacity: 0; transition: opacity .2s ease; } .sh.open nav .mk { opacity: .75; transition: opacity .48s ease .16s; }
+
+/* 05/12 Sheik: grid of 8 on the phone (24 side margin, 16 header) and no text under 12px */
+@media (max-width: 760px) {
+  :root { --pad: 24px !important; }
+  .sh { padding: 16px 24px !important; }
+  .sf { padding-left: 24px !important; padding-right: 24px !important; padding-bottom: calc(32px + env(safe-area-inset-bottom)) !important; }
+}
+.sh { padding-top: 16px !important; padding-bottom: 16px !important; }
+.sf { gap: 24px !important; }
+.snd, button.open { font-size: 12px !important; }
