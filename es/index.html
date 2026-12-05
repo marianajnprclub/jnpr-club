@@ -2237,6 +2237,13 @@ html body .chromecta.cta-off, html body .chromecta.cta-wel, html body .chromecta
 }
 </style>
 <style>/* 05/12 Mariana: pulling past the end never shows white; the contact block paints its colour below itself */ .contact { box-shadow: 0 400px 0 var(--blue), 0 800px 0 var(--blue), 0 1200px 0 var(--blue); } html[data-side="B"] .contact { box-shadow: 0 400px 0 #9B7EEA, 0 800px 0 #9B7EEA, 0 1200px 0 #9B7EEA; }</style>
+<style>/* 05/12 Mariana: Download CV and See the portfolio side by side on the phone (stacked only on very narrow screens) */
+@media (max-width: 760px) {
+  .lead .lead-cta { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px !important; width: 100%; }
+  .lead .lead-cta .cta { display: flex !important; justify-content: center; align-items: center; text-align: center; white-space: nowrap; padding: 20px 0 !important; font-size: 12px !important; letter-spacing: 0 !important; line-height: 16px; }
+}
+@media (max-width: 339px) { .lead .lead-cta { grid-template-columns: 1fr; } }
+</style>
 <!--seo--><meta name="robots" content="max-image-preview:large, max-snippet:-1">
 <link rel="alternate" hreflang="en" href="https://jnpr-club.com/">
 <link rel="alternate" hreflang="es" href="https://jnpr-club.com/es/">
