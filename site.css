@@ -68,3 +68,7 @@ html.sh-lock .sh { position: fixed; top: 0; left: 0; right: 0; }
   .sh.open nav { clip-path: none; opacity: 1; transition: opacity .2s, visibility 0s; }
   .sh nav a, .sh.open nav a { opacity: 1; transform: none; transition: none; }
 }
+
+/* 05/12: footer fine print readable and in one clean row group */
+.sf-fine { justify-content: flex-start; gap: 8px 24px; font-size: 12px; }
+.sf-fine span { flex-basis: 100%; }
