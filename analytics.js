@@ -98,12 +98,15 @@ window.jnprHaptic = window.jnprHaptic || (() => {
   };
 })();
 const CHROME = '.wkey,.kb,.scrfs,.ml-b,.chromecta,.wel-more,#dpad,.z';
-document.addEventListener('pointerdown', e => {
+/* iOS only lets the switch tick inside a real tap (touchend / pointerup), not on pointerdown */
+['pointerdown', 'pointerup'].forEach(type => document.addEventListener(type, e => {
+  const ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (type !== (ios ? 'pointerup' : 'pointerdown')) return;
   if (e.pointerType === 'mouse' || !e.target.closest) return;
   const el = e.target.closest('a,button,[role=button],' + CHROME);
   if (!el) return;
   if (el.matches(CHROME) || /pill-silver|chrome/.test(getComputedStyle(el).backgroundImage)) window.jnprHaptic(8);
-}, { capture: true, passive: true });
+}, { capture: true, passive: true }));
 
 /* 05/12: on iPhone the page background shows under Safari's see-through bottom bar as a blue strip.
    Keep the page background equal to whatever section is at the bottom of the screen. */
@@ -162,7 +165,7 @@ document.addEventListener('pointerdown', e => {
   const draw = (el, bar) => {
     const can = el.scrollWidth > el.clientWidth + 4 && el.offsetParent !== null;
     bar.classList.toggle('on', can); if (!can) return;
-    const w = Math.max(.12, el.clientWidth / el.scrollWidth), x = el.scrollLeft / (el.scrollWidth - el.clientWidth);
+    const w = Math.max(.12, el.clientWidth / el.scrollWidth), x = Math.min(1, Math.abs(el.scrollLeft) / (el.scrollWidth - el.clientWidth));
     bar.firstChild.style.width = w * 100 + '%'; bar.firstChild.style.left = x * (1 - w) * 100 + '%';
   };
   addEventListener('resize', set); addEventListener('click', () => setTimeout(set, 400), true);
