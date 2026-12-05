@@ -50,6 +50,19 @@ td code { font-family: inherit; color: var(--red); white-space: nowrap; }
 .ofi-how li { display: flex; align-items: center; gap: 16px; padding: 12px 0 11px; border-bottom: 1px solid rgb(241 32 9 / .25); color: #123B4D; }
 .ofi-how p { margin: 0; color: #123B4D; font-size: 15px; }
 .ofi-how kbd { flex: none; min-width: 56px; height: 40px; padding: 0 12px; display: inline-grid; place-items: center; border-radius: 999px; background: var(--w); color: var(--red); font: 12px 'MW'; letter-spacing: .08em; box-shadow: 0 4px 0 rgb(18 59 77 / .2); transition: transform .08s, box-shadow .08s, background .2s, color .2s; }
+.ofi-pts { list-style: none; margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px; counter-reset: p; }
+.ofi-pts li { counter-increment: p; padding-top: 16px; border-top: 2px solid var(--red); font-size: clamp(16px, 1.3vw, 20px); line-height: 1.5; }
+.ofi-pts li::before { content: '0' counter(p); display: block; margin-bottom: 8px; font: 11px 'MW'; letter-spacing: .14em; color: var(--red); }
+@media (min-width: 900px) { .ofi-pts { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.ofi-pts li { color: var(--grey); }
+.ofi-pts b { display: block; margin-bottom: 8px; font: clamp(18px, 1.6vw, 24px)/1.1 'MW'; text-transform: uppercase; color: var(--red); }
+/* real numbers from this site's own history (git log, 05/12/2026) */
+.ofi-kh { margin: 64px 0 16px; font: 11px 'MW'; letter-spacing: .14em; text-transform: uppercase; color: var(--red); }
+.ofi-kpi { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+@media (min-width: 900px) { .ofi-kpi { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.ofi-kpi dt { font: clamp(48px, 6vw, 96px)/1 'MW'; color: var(--red); }
+.ofi-kpi dd { margin: 8px 0 0; font-size: 15px; color: var(--grey); }
+.ofi-note { margin: 48px 0 0; max-width: 720px; font-size: 13px; line-height: 1.6; color: var(--grey); }
 .ofi-how kbd.on { transform: translateY(3px); box-shadow: 0 1px 0 rgb(18 59 77 / .2); background: var(--red); color: var(--w); }
 /* the console photo is the frame; everything else is placed in % of its 1024x1536 pixels */
 .pocket{touch-action:pan-y;-webkit-user-select:none;user-select:none;position:relative;width:var(--pw);aspect-ratio:1024/1536}
@@ -335,7 +348,7 @@ body:not(.hint) .tag{opacity:0}
 </div>
 <div class="ofi-how"><h2>Play</h2><ul><li><kbd data-k="←↑↓→">←↑↓→</kbd>Move</li><li><kbd data-k="A">A</kbd>Talk to whoever is nearby</li><li><kbd data-k="B">B</kbd>Close the speech bubble</li><li><kbd data-k="Start">Start</kbd>Tour the club</li></ul><p>On your phone, tap the console buttons. On a computer, use the arrow keys, A, B and the space bar.</p></div>
 </div></section>
-<section class="ed"><div class="in"><h2>What you are seeing</h2><p class="gsub">Behind JNPR there is a team of AI agents that designs, builds and reviews with me. I direct, and nothing is published without my yes.</p></div></section>
+<section class="ed"><div class="in"><h2>How I work with agents</h2><ol class="ofi-pts"><li><b>Speed</b>Each agent has a single role, so they work in parallel and nothing waits in line.</li><li><b>Information</b>They hand work to each other with context and every decision is written down, so nobody starts from scratch.</li><li><b>Quality</b>Before anything reaches me, one agent reviews it without knowing how it was made and another attacks it to find weak spots.</li><li><b>Control</b>I direct and decide: nothing is published or sent without my yes.</li></ol><p class="ofi-kh">This website, made this way</p><dl class="ofi-kpi"><div><dt>8</dt><dd>agents, one role each</dd></div><div><dt>209</dt><dd>updates in 7 weeks</dd></div><div><dt>37</dt><dd>pages in English and Spanish</dd></div><div><dt>2</dt><dd>reviews before every delivery</dd></div></dl><p class="ofi-note">The agents’ names are inspired by The Legend of Zelda, because I am a fan. The characters are original to JNPR and are not Nintendo’s. Link, Zelda, Purah, Impa, Navi, Beedle, Sheik, Yiga and The Legend of Zelda are trademarks of Nintendo. This site is not affiliated with or endorsed by Nintendo.</p></div></section>
 <section class="ed-end"><p>Want to work with me?</p><a href="#contacto">Let’s talk</a></section>
 </main>
 
