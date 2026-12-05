@@ -106,7 +106,7 @@ html.sh-lock .sh { position: fixed; top: 0; left: 0; right: 0; }
 
 /* 05/12 Sheik 2nd pass: grid of 8 on the phone for specialty heroes, sections and footer */
 @media (max-width: 760px) {
-  .ed-hero { padding-top: 128px !important; padding-bottom: 80px !important; }
+  .ed-hero { padding-top: 48px !important; padding-bottom: 48px !important; }
   .ed { padding-top: 80px !important; padding-bottom: 80px !important; }
   .sf { padding-top: 80px !important; }
 }
