@@ -39,12 +39,13 @@ td code { font-family: inherit; color: var(--red); white-space: nowrap; }
    the numbers on blue, and a red paper close with the chrome asterisk and a silver pill */
 .club .ofi-play { background: var(--blue); padding: 48px var(--pad) 96px; }
 .ofi-play { --pw: min(calc((100vw - 32px) * 1024 / 834), 640px); } /* phone: the console itself (834 of 1024 px in the photo) fills the width minus 16 px a side */
-@media (max-width: 899px) { .ofi-play .pocket { margin-inline: calc((100vw - 2 * var(--pad) - var(--pw)) / 2); margin-top: calc(-8px - var(--pw) * 1.5 * 81 / 1536); } /* 05/12: the photo has empty space above the console; cut it so the console sits 32 px under the text */ .club .ofi-play { overflow-x: clip; } }
+@media (max-width: 899px) { .ofi-play .pocket { margin-inline: calc((100vw - 2 * var(--pad) - var(--pw)) / 2); margin-top: calc(-24px - var(--pw) * 1.5 * 81 / 1536); } /* 05/12: the photo has empty space above the console; cut it so the console sits 16 px under the text */ .club .ofi-play { overflow-x: clip; } }
 .ofi-play .in { max-width: 1240px; margin: 0 auto; display: grid; gap: 40px; justify-items: center; }
 .ofi-title, .ofi-how { width: 100%; }
 .ofi-title h1 { font-family: 'MW'; font-weight: 400; text-transform: uppercase; color: var(--red); font-size: clamp(48px, 13vw, 176px); line-height: .9; margin: 0; white-space: nowrap; }
 .ofi-ast { height: .78em; width: auto; margin-left: .06em; vertical-align: -.02em; animation: ofispin 12s linear infinite; }
 @keyframes ofispin { to { transform: rotate(360deg); } }
+.ofi-title .why { margin-top: 16px !important; }
 .ofi-title .lede { margin: 24px 0 0; max-width: 560px; color: #123B4D; font-size: clamp(18px, 1.6vw, 24px); line-height: 1.45; }
 @media (min-width: 900px) {
   .ofi-play { --pw: min(54vw, 840px); }
@@ -64,11 +65,17 @@ td code { font-family: inherit; color: var(--red); white-space: nowrap; }
 .ofi-work { background: var(--w); padding: 96px var(--pad); }
 .ofi-work .in, .ofi-kpis .in { max-width: 1240px; margin: 0 auto; }
 .ofi-work h2 { font-family: 'MW'; font-weight: 400; text-transform: uppercase; color: var(--red); font-size: clamp(32px, 5vw, 72px); line-height: 1; margin: 0 0 48px; max-width: 900px; }
-.ofi-pts { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--red); }
-.ofi-pts li { display: grid; gap: 16px; padding: 40px 0; border-bottom: 2px solid var(--red); align-items: baseline; }
-@media (min-width: 900px) { .ofi-pts li { grid-template-columns: minmax(0, 5fr) minmax(0, 4fr); column-gap: 64px; padding: 48px 0; } }
-.ofi-pts b { font: clamp(28px, min(9vw, 4.4vw + 8px), 64px)/.95 'MW'; font-weight: 400; text-transform: uppercase; color: var(--red); }
-.ofi-pts span { font-size: clamp(20px, 1.8vw, 28px); line-height: 1.4; color: #123B4D; max-width: 560px; }
+.ofi-pts { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+@media (min-width: 760px) { .ofi-pts { grid-template-columns: 1fr 1fr; gap: 24px; } }
+.ofi-pts li { position: relative; display: grid; align-content: start; gap: 16px; padding: 40px 32px 48px; border-radius: 24px; background: var(--blue); overflow: hidden; }
+.ofi-pts li:nth-child(2), .ofi-pts li:nth-child(3) { background: var(--red); }
+.ofi-pts li::after { content: ""; position: absolute; right: 24px; top: 32px; width: 48px; height: 48px; background: url(../img/ast/chrome.webp) center / contain no-repeat; animation: ofispin 24s linear infinite; }
+.ofi-pts b { position: relative; z-index: 1; font: clamp(28px, min(8vw, 2.8vw + 8px), 56px)/.95 'MW'; font-weight: 400; text-transform: uppercase; color: var(--red); padding-right: 56px; }
+.ofi-pts li:nth-child(2) b, .ofi-pts li:nth-child(3) b { color: var(--w); }
+.ofi-pts span { position: relative; z-index: 1; font-size: clamp(18px, 1.6vw, 24px); line-height: 1.4; color: #123B4D; }
+.ofi-pts li:nth-child(2) span, .ofi-pts li:nth-child(3) span { color: var(--w); }
+@media (max-width: 759px) { .ofi-pts li { padding: 32px 24px 80px; } .ofi-pts b { padding-right: 0; font-size: 28px; } .ofi-pts li::after { top: auto; bottom: 24px; right: 24px; width: 40px; height: 40px; } .ofi-pts li:nth-child(3) { background: var(--blue); } .ofi-pts li:nth-child(3) b { color: var(--red); } .ofi-pts li:nth-child(3) span { color: #123B4D; } .ofi-pts li:nth-child(4) { background: var(--red); } .ofi-pts li:nth-child(4) b, .ofi-pts li:nth-child(4) span { color: var(--w); } }
+@media (prefers-reduced-motion: reduce) { .ofi-pts li::after { animation: none; } }
 .ofi-kpis { background: var(--blue); padding: 96px var(--pad); }
 .ofi-kh { font-family: 'MW'; font-weight: 400; text-transform: uppercase; color: var(--red); font-size: clamp(32px, 5vw, 72px); line-height: 1; margin: 0 0 48px; }
 .ofi-kpi { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 32px; }
@@ -350,7 +357,7 @@ body:not(.hint) .tag{opacity:0}
 <!--sh--><i class="tint-t" aria-hidden="true"></i><header class="sh" id="sh"><a class="sh-logo" href="../" aria-label="JNPR® Club, home"><img src="../img/jnpr-wordmark.svg" alt="JNPR®" width="661" height="163"></a><a class="sh-lang" href="../el-club/" hreflang="es" lang="es">ES</a><button type="button" class="sh-btn" aria-expanded="false" aria-controls="shnav">Menu</button><nav id="shnav"><p class="mk">Work</p><a href="../work/">Portfolio</a><a href="/branding/">Brand Design</a><a href="/web/">Web Design</a><a href="/editorial/">Editorial</a><a href="/campaigns/">Campaigns</a><a href="/ai-photography/">AI Photography</a><p class="mk">Studio</p><a href="../#labs">AI Lab</a><a href="/websites/">Websites</a><a href="/about/">About</a><a href="/the-club/" aria-current="page">The Club</a><div class="mfoot"><a href="#contacto">Contact</a><a href="../cv/Mariana-Ortega_CV.pdf" target="_blank" rel="noopener">CV</a><a href="https://www.linkedin.com/in/mariana-ortega-cardenas" target="_blank" rel="noopener">LinkedIn</a><a class="lang" href="../el-club/" hreflang="es">ES</a></div></nav></header><script>(()=>{const h=document.getElementById("sh"),b=h.querySelector(".sh-btn"),n=h.querySelector("nav"),R=document.documentElement;n.querySelectorAll("a").forEach((a,i)=>a.style.setProperty("--i",i+1));const s=o=>{if(o){const r=b.getBoundingClientRect(),q=h.getBoundingClientRect();h.style.setProperty("--shb",q.height+"px");n.style.setProperty("--mx",r.left+r.width/2+"px");n.style.setProperty("--my",r.top-q.top+r.height/2-q.height+"px");n.scrollTop=0}h.classList.toggle("open",o);R.classList.toggle("sh-lock",o);b.setAttribute("aria-expanded",o)};b.onclick=()=>s(!h.classList.contains("open"));n.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>s(false)));addEventListener("keydown",e=>{if(e.key==="Escape"&&h.classList.contains("open"))s(false)})})()</script><!--/sh-->
 <main class="edp club">
 <section class="ofi-play"><div class="in">
-<div class="ofi-title"><h1>The Club<img class="ofi-ast" src="../img/ast/chrome.webp" alt="" width="341" height="360"></h1><p class="lede">My team of AI agents, inside a console. Walk around the club and talk to each of them.</p></div>
+<div class="ofi-title"><h1>The Club<img class="ofi-ast" src="../img/ast/chrome.webp" alt="" width="341" height="360"></h1><p class="lede">My team of AI agents, inside a console. Walk around the club and talk to each of them.</p><p class="lede why">Why a console? Because a team of AI agents sounds abstract until you see it. Here each agent is a character, and in a minute you understand how the work is shared in my studio.</p></div>
 <div class="pocket">
  <img src="../img/oficina/consola-jnpr-pocket.webp" alt="" width="1024" height="1536">
  <canvas id="w" width="160" height="120" aria-label="The Club: the world of the JNPR agents"></canvas>
@@ -371,7 +378,7 @@ body:not(.hint) .tag{opacity:0}
 </main>
 
 <script>
-const W=128,H=224,HUD=16,VW=160,VH=120,OX=16,WW=W+OX*2;let cam=60;
+const W=128,H=224,HUD=21,VW=160,VH=120,OX=16,WW=W+OX*2;let cam=60;
 const cv=document.getElementById('w'),sc=cv.getContext('2d');const wc=document.createElement('canvas');wc.width=WW;wc.height=H;const c=wc.getContext('2d');c.translate(OX,0);
 const O='#3A2A26';
 // ---------- seeded random
@@ -538,9 +545,9 @@ function drawNavi(a){const t=fr/20;a.x=a.cx+Math.round(Math.cos(t*.7)*10);a.y=a.
  // sparkle trail
  const s=(fr>>2)%6;c.fillStyle='#FFF3B0';c.fillRect(x+5-Math.round(Math.cos(t*.7)*2)-s,y+10+s%2,1,1);}
 function hud(){const c=sc;c.fillStyle='#7ECAE4';c.fillRect(0,0,VW,HUD);c.fillStyle='#5FB4E0';c.fillRect(0,HUD-1,VW,1);
- txt(c,'THE CLUB',4,3,'#F12009');txt(c,'JNPR CLUB',4,10,'#FCFCFC');
+ txt(c,'THE CLUB',6,4,'#F12009');txt(c,'JNPR CLUB',6,12,'#FCFCFC');
  const HEART=['.RR.RR.','RWRRRRR','RWRRRRR','.RRRRr.','..RRr..','...r...'];
- for(let k=0;k<8;k++){const hx=92+k*8,hy=5;for(let j=0;j<6;j++)for(let i=0;i<7;i++){const ch=HEART[j][i];if(ch=='.')continue;c.fillStyle=ch=='R'?'#F2453A':ch=='r'?'#A5261A':'#FFD6D0';c.fillRect(hx+i,hy+j,1,1);}}}
+ for(let k=0;k<8;k++){const hx=90+k*8,hy=7;for(let j=0;j<6;j++)for(let i=0;i<7;i++){const ch=HEART[j][i];if(ch=='.')continue;c.fillStyle=ch=='R'?'#F2453A':ch=='r'?'#A5261A':'#FFD6D0';c.fillRect(hx+i,hy+j,1,1);}}}
 function drawBubble(){if(!bubble||bubble.t<=0)return;if(bubble.a.y<cam+HUD+8||bubble.a.y>cam+VH+12)return;const a=bubble.a,s=bubble.say||bubble.a.say,w=tw(s)+6;
  let bx=Math.round(a.x-w/2),by=Math.round(a.y)-(a.navi?18:26);bx=Math.max(-OX+2,Math.min(W+OX-w-2,bx));by=Math.max((cam|0)+HUD+2,by);
  c.fillStyle=O;c.fillRect(bx-1,by,w+2,9);c.fillRect(bx,by-1,w,11);c.fillStyle='#FFF8EC';c.fillRect(bx,by,w,9);
