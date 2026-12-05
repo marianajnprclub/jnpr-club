@@ -44,7 +44,8 @@ a { color: inherit; }
 @media (prefers-reduced-motion: reduce) { .hero h1 img { animation: none; } }
 .photo { position: relative; isolation: isolate; }
 .photo .ast { position: absolute; z-index: -1; pointer-events: none; width: 70%; right: -14%; top: -6%; animation: spin 24s linear infinite; }
-@media (max-width: 760px) { .photo .ast { width: 96%; left: 2%; right: auto; top: 2%; } } /* 05/12 Mariana: big behind her on the phone, below the subtitle */
+@media (max-width: 760px) { .photo .ast { width: 32%; right: 0; left: auto; top: 0; } } /* 05/12 Mariana: small, top right, clear of the text */
+.photo .ast, .photo .me { opacity: 0; transition: opacity .5s ease; } .photo.ok .ast, .photo.ok .me { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .photo .ast { animation: none; } }
 </style>
 <style>/* 10/11/2026: no black box when tapping or clicking buttons (keyboard focus still visible) */
@@ -52,7 +53,7 @@ a,button,summary,[role=tab]{-webkit-tap-highlight-color:transparent}
 a:focus:not(:focus-visible),button:focus:not(:focus-visible),summary:focus:not(:focus-visible),[role=tab]:focus:not(:focus-visible){outline:none!important}
 </style>
 <link rel="stylesheet" href="../site.css?v=0512a">
-<style id="ovs">html{background:#7ECAE4!important}html::before{content:"";position:absolute;left:0;right:0;top:-100vh;height:100vh;background:#F12009;pointer-events:none}html[data-side="B"]::before{background:#9B7EEA}</style>
+<style>/* 05/12: header same red as the hero, no seam */ .sh{background:#FA2401!important}</style><style id="ovs">html{background:#7ECAE4!important}html::before{content:"";position:absolute;left:0;right:0;top:-100vh;height:100vh;background:#F12009;pointer-events:none}html[data-side="B"]::before{background:#9B7EEA}</style>
 <!--seo--><meta name="robots" content="max-image-preview:large, max-snippet:-1">
 <link rel="alternate" hreflang="en" href="https://jnpr-club.com/about/">
 <link rel="alternate" hreflang="es" href="https://jnpr-club.com/sobre-mi/">
@@ -81,7 +82,7 @@ a:focus:not(:focus-visible),button:focus:not(:focus-visible),summary:focus:not(:
       <h1>Mariana Ortega<img src="../img/ast/chrome.webp" alt="" width="341" height="360"></h1>
       <p class="role">Directora creativa · Marca e IA · Madrid</p>
     </div>
-    <figure class="photo"><img class="ast" src="../img/ast/chrome.webp" alt="" width="341" height="360"><img src="../img/mariana-cut.webp" alt="Mariana Ortega, directora creativa de JNPR® Club" width="1254" height="1254"></figure>
+    <figure class="photo"><img class="ast" src="../img/ast/chrome.webp" alt="" width="341" height="360"><img class="me" fetchpriority="high" onload="this.parentNode.classList.add('ok')" src="../img/mariana-cut.webp" alt="Mariana Ortega, directora creativa de JNPR® Club" width="1254" height="1254"></figure><script>(()=>{const i=document.querySelector(".photo .me");if(i&&i.complete)i.parentNode.classList.add("ok")})()</script>
   </div>
 </header>
 <main class="story">
