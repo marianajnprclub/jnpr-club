@@ -83,7 +83,12 @@ td code { font-family: inherit; color: var(--red); white-space: nowrap; }
 @media (prefers-reduced-motion: reduce) { .ofi-pts li::after { animation: none; } }
 .ofi-kpis { background: var(--red); padding: 96px var(--pad); }
 .ofi-kpis .ofi-kh, .ofi-kpis .ofi-note { color: var(--w) !important; }
-.ofi-kpis .ofi-kh { margin: 0 0 48px !important; }
+.ofi-kpis .ofi-kh { margin: 0 !important; }
+.ofi-work h2 { margin-bottom: 0 !important; }
+.ofi-pts, .ofi-kpi { margin-top: 48px !important; }
+.ofi-kpis .ofi-note { margin-top: 64px !important; }
+.ofi-kpi { grid-auto-rows: 1fr; }
+.ofi-kpi > div { box-sizing: border-box; height: 100%; }
 .ofi-kh { font-family: 'MW'; font-weight: 400; text-transform: uppercase; color: var(--red); font-size: clamp(32px, 5vw, 72px); line-height: 1; margin: 0 0 48px; }
 .ofi-kpi { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
 .ofi-kpi > div { min-width: 0; background: var(--w); border-radius: 24px; padding: 24px; display: grid; grid-template-columns: 112px minmax(0, 1fr); column-gap: 16px; align-items: center; }
