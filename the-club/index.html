@@ -45,6 +45,8 @@ td code { font-family: inherit; color: var(--red); white-space: nowrap; }
 /* 05/12: no zoom, loupe or image menu when a finger rests on the console */
 .pocket, .pocket * { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
 .pocket img { pointer-events: none; }
+.pocket .z, .pocket .z:focus, .pocket .z:active, #dpad, #dpad:focus { outline: none !important; background-color: transparent !important; box-shadow: none !important; }
+.pocket .z:focus-visible { outline: 2px solid #F12009 !important; }
 .ofi-title h1 { font-family: 'MW'; font-weight: 400; text-transform: uppercase; color: var(--red); font-size: clamp(48px, 13vw, 176px); line-height: .9; margin: 0; white-space: nowrap; }
 .ofi-ast { height: .78em; width: auto; margin-left: .06em; vertical-align: -.02em; animation: ofispin 12s linear infinite; }
 @keyframes ofispin { to { transform: rotate(360deg); } }
@@ -61,8 +63,8 @@ td code { font-family: inherit; color: var(--red); white-space: nowrap; }
 .ofi-how { box-sizing: border-box; display: block !important; min-width: 0; background: var(--w); border-radius: 24px; padding: 32px 24px; }
 @media (min-width: 900px) { .ofi-how { padding: 40px; } }
 .ofi-how h2 { font-family: 'MW'; font-weight: 400; text-transform: uppercase; color: var(--red); font-size: clamp(28px, 2.4vw, 40px); line-height: 1; margin: 0 0 24px; }
-.ofi-how ul { list-style: none; margin: 0 0 24px; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; }
-.ofi-how li { display: grid; justify-items: start; gap: 8px; color: #123B4D; font-size: 16px; line-height: 1.35; }
+.ofi-how ul { list-style: none; margin: 0 0 24px; padding: 0; display: grid; gap: 16px; }
+.ofi-how li { display: grid; grid-template-columns: 96px minmax(0, 1fr); column-gap: 16px; align-items: center; min-height: 40px; color: #123B4D; font-size: 16px; line-height: 1.4; }
 .ofi-how p { margin: 0; padding-top: 24px; border-top: 2px solid var(--blue); color: #123B4D; font-size: clamp(16px, 1.2vw, 18px); max-width: 480px; }
 /* keys are the site's silver pills: dark text, no shadow */
 .ofi-how kbd { flex: none; width: 96px; height: 40px; display: inline-grid; place-items: center; background: url(../img/ast/pill-silver.webp) center / 100% 100% no-repeat; color: #1b1b1b; font: 12px 'MW'; letter-spacing: .08em; text-shadow: 0 1px 0 rgb(255 255 255 / .55); transition: transform .08s, filter .15s; }
@@ -130,7 +132,7 @@ td code { font-family: inherit; color: var(--red); white-space: nowrap; }
 body:not(.hint) .tag{opacity:0}
 @media (prefers-reduced-motion:reduce){.hint .z::after,.hint #dpad{animation:none}}
 </style>
-<link rel="stylesheet" href="../site.css?v=0512p">
+<link rel="stylesheet" href="../site.css?v=0512s">
 <style id="ovs">html{background:#7ECAE4!important}html::before{content:"";position:absolute;left:0;right:0;top:-100vh;height:100vh;background:#F12009;pointer-events:none}html[data-side="B"]::before{background:#9B7EEA}</style><meta property="og:type" content="article">
 <meta property="og:url" content="https://jnpr-club.com/the-club/">
 <style>

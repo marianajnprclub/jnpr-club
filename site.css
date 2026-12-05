@@ -139,3 +139,6 @@ html.sh-lock .sh { position: fixed; top: 0; left: 0; right: 0; }
 .sf-fine { padding-top: 16px !important; }
 .sf-ast { margin-left: 8px !important; }
 @media (min-width: 761px) { .sf-doors { gap: 8px !important; } }
+
+/* 05/12 Mariana: pulling past the end of the page must never show white. The footer paints its blue below itself (shadows don't add scroll) */
+footer.sf { box-shadow: 0 400px 0 #7ECAE4, 0 800px 0 #7ECAE4, 0 1200px 0 #7ECAE4; }
