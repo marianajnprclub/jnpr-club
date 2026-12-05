@@ -28,11 +28,11 @@ a:focus:not(:focus-visible), button:focus:not(:focus-visible) { outline: none; }
 .prog { position: fixed; inset: 0 0 auto; height: 3px; z-index: 30; background: var(--w); transform-origin: 0 50%; transform: scaleX(0); }
 
 /* hero */
-.hero { min-height: calc(100svh - 64px); display: grid; grid-template-rows: 1fr auto auto; padding-top: 40px; overflow: hidden; position: relative; }
+.hero { min-height: calc(100svh - 64px); display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr auto auto; padding-top: 40px; overflow: hidden; position: relative; }
 .wall { display: grid; gap: 14px; align-content: center; transform: rotate(-6deg) scale(1.2); opacity: .95; }
 .wall .row { display: flex; gap: 12px; width: max-content; animation: run 60s linear infinite; }
 .wall .row:nth-child(2) { animation-direction: reverse; animation-duration: 75s; }
-.wall .row img { height: clamp(130px, 25vh, 280px); width: auto; border-radius: 16px; display: block; }
+.wall .row img { height: clamp(130px, 25vh, 280px); width: auto; border-radius: 22px; display: block; }
 @keyframes run { to { transform: translateX(-50%); } }
 .hero::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 70% 45% at 50% 50%, rgb(241 32 9 / .7), rgb(241 32 9 / .15) 75%, transparent); pointer-events: none; }
 .hero h1 { z-index: 2; position: absolute; inset: 0; display: grid; place-content: center; text-align: center; margin: 0; pointer-events: none;
@@ -42,7 +42,7 @@ a:focus:not(:focus-visible), button:focus:not(:focus-visible) { outline: none; }
 @keyframes up { to { transform: none; opacity: 1; } }
 .hero p, .chips { position: relative; z-index: 2; }
 .hero p { color: var(--w); font: 12px 'MW', system-ui; text-transform: uppercase; letter-spacing: .14em; margin: 0; padding: 18px var(--pad) 0; text-align: center; }
-.chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 18px var(--pad) 44px; margin-bottom: -20px; justify-content: center; }
+.chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 18px var(--pad) 44px; margin-bottom: -20px; justify-content: safe center; overscroll-behavior-x: contain; touch-action: pan-x pan-y; }
 .chips::-webkit-scrollbar { display: none; }
 .chips button { all: unset; cursor: pointer; flex: none; font: 11px 'MW', system-ui; text-transform: uppercase; letter-spacing: .12em; background: var(--blue); color: var(--red); box-shadow: 0 12px 26px -10px rgb(20 70 90 / .55); border-radius: 99px; padding: 12px 16px; }
 .chips button.on { background: var(--w); color: var(--red); }
@@ -75,7 +75,8 @@ a:focus:not(:focus-visible), button:focus:not(:focus-visible) { outline: none; }
 .strip::-webkit-scrollbar { display: none; }
 .strip.drag { scroll-snap-type: none; }
 @media (max-width: 760px) { .strip { overflow-y: hidden; transition: height .35s ease; } }
-.strip figure { margin: 0; flex: none; scroll-snap-align: start; border-radius: 22px; overflow: hidden; box-shadow: 0 34px 60px -30px rgb(80 10 0 / .6); position: relative; }
+.strip figure { margin: 0; flex: none; scroll-snap-align: start; border-radius: 22px; overflow: hidden; box-shadow: 0 34px 60px -30px rgb(80 10 0 / .6); position: relative; isolation: isolate; }
+.strip figure > img, .strip figure > video { border-radius: inherit; }
 .strip img, .strip video { height: clamp(300px, 58svh, 760px); width: auto; max-width: 92vw; object-fit: contain; display: block; user-select: none; -webkit-user-drag: none; }
 .pj.full .strip figure { width: calc(100vw - 2 * var(--pad)); height: 78svh; }
 .pj.full .strip video { width: 100%; height: 100%; max-width: none; max-height: none; object-fit: cover; }
@@ -100,7 +101,7 @@ a:focus:not(:focus-visible), button:focus:not(:focus-visible) { outline: none; }
 @media (max-width: 760px) { .strip img, .strip video { height: auto; max-height: 62svh; width: auto; max-width: calc(100vw - 2 * var(--pad)); } .pj.full .strip figure { width: calc(100vw - 2 * var(--pad)); height: 70svh; } .ttl h2, .ttl .h2 { font-size: 14vw; } .wall .row img { height: 19svh; } }
 @media (prefers-reduced-motion: reduce) { .wall .row, .ttl div, .ttl h2::after, .ttl .h2::after { animation: none; } .hero h1 span { animation: none; transform: none; opacity: 1; } }
 </style>
-<link rel="stylesheet" href="../site.css?v=2011a">
+<link rel="stylesheet" href="../site.css?v=0512a">
 <script src="../vv.js?v=1211b" defer></script>
 <style>/* 12/11: chrome asterisk centred between tags (same space each side, middle of the text) */
 .pj .g span { display: inline-flex; align-items: center; }
@@ -137,7 +138,7 @@ a:focus:not(:focus-visible), button:focus:not(:focus-visible) { outline: none; }
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://jnpr-club.com/"}, {"@type": "ListItem", "position": 2, "name": "Portfolio", "item": "https://jnpr-club.com/work/"}]}]}</script><!--/seo-->
 </head>
 <body>
-<!--sh--><header class="sh" id="sh"><a class="sh-back" href="../" aria-label="Back" onclick="if(document.referrer.indexOf(location.origin)===0&&history.length>1){history.back();return false}"></a><a class="sh-logo" href="../" aria-label="JNPR® Club, home"><img src="../img/jnpr-wordmark.svg" alt="JNPR®" width="661" height="163"></a><button type="button" class="sh-btn" aria-expanded="false" aria-controls="shnav">Menu</button><nav id="shnav"><a href="../work/" aria-current="page">Portfolio</a><a href="../#labs">AI Lab</a><a href="/websites/">Websites <em>Service · 01</em></a><a href="/branding/">Brand Design <em>Service · 02</em></a><a href="/ai-photography/">AI Photography <em>Service · 03</em></a><a href="/about/">About</a><a href="#contacto">Contact</a><a href="../cv/Mariana-Ortega_CV.pdf" target="_blank" rel="noopener">CV</a><a class="lang" href="../portafolio/" hreflang="es">ES</a></nav></header><script>(()=>{const h=document.getElementById("sh"),b=h.querySelector(".sh-btn");b.onclick=()=>{const o=h.classList.toggle("open");b.setAttribute("aria-expanded",o)};h.querySelectorAll("nav a").forEach(a=>a.addEventListener("click",()=>{h.classList.remove("open");b.setAttribute("aria-expanded",false)}))})()</script><!--/sh-->
+<!--sh--><header class="sh" id="sh"><a class="sh-back" href="../" aria-label="Back" onclick="if(document.referrer.indexOf(location.origin)===0&&history.length>1){history.back();return false}"></a><a class="sh-logo" href="../" aria-label="JNPR® Club, home"><img src="../img/jnpr-wordmark.svg" alt="JNPR®" width="661" height="163"></a><button type="button" class="sh-btn" aria-expanded="false" aria-controls="shnav">Menu</button><nav id="shnav"><a href="../work/" aria-current="page">Portfolio</a><a href="../#labs">AI Lab</a><a href="/websites/">Websites <em>Service · 01</em></a><a href="/branding/">Brand Design <em>Service · 02</em></a><a href="/ai-photography/">AI Photography <em>Service · 03</em></a><a href="/about/">About</a><a href="#contacto">Contact</a><a href="../cv/Mariana-Ortega_CV.pdf" target="_blank" rel="noopener">CV</a><a class="lang" href="../portafolio/" hreflang="es">ES</a></nav></header><script>(()=>{const h=document.getElementById("sh"),b=h.querySelector(".sh-btn"),n=h.querySelector("nav"),R=document.documentElement;n.querySelectorAll("a").forEach((a,i)=>a.style.setProperty("--i",i+1));const s=o=>{if(o){const r=b.getBoundingClientRect(),q=h.getBoundingClientRect();h.style.setProperty("--shb",q.height+"px");n.style.setProperty("--mx",r.left+r.width/2+"px");n.style.setProperty("--my",r.top-q.top+r.height/2-q.height+"px");n.scrollTop=0}h.classList.toggle("open",o);R.classList.toggle("sh-lock",o);b.setAttribute("aria-expanded",o)};b.onclick=()=>s(!h.classList.contains("open"));n.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>s(false)));addEventListener("keydown",e=>{if(e.key==="Escape"&&h.classList.contains("open"))s(false)})})()</script><!--/sh-->
 
 
 <div class="prog" id="prog"></div>
@@ -188,7 +189,8 @@ a:focus:not(:focus-visible), button:focus:not(:focus-visible) { outline: none; }
   const poster = s => s.replace('video/', 'img/motion/p/').replace('.mp4', '.webp');
   const media = (src, alt) => isV(src)
     ? `<video data-src="../${src}" data-poster="../${poster(src)}" muted loop autoplay playsinline preload="none" aria-label="${esc(alt)}"></video>`
-    : `<img src="../${src}" alt="${esc(alt)}" loading="lazy" decoding="async">`;
+    : `<img src="../${src}" alt="${esc(alt)}"${DIM[src] ? ` width="${DIM[src][1]}" height="${DIM[src][2]}"` : ''} loading="lazy" decoding="async">`;
+  const DIM = {}; P.forEach(p => (p.img || []).forEach(x => { if (x[1]) DIM[x[0]] = x; }));  // width/height from the home data
   const seen = new Set();
   const m = document.getElementById('m');
   list.push(...ai);
@@ -265,13 +267,29 @@ a:focus:not(:focus-visible), button:focus:not(:focus-visible) { outline: none; }
     const fs = [...st.children], n = fs.length, z = x => String(x).padStart(2, '0');
     const idx = () => { const x = st.scrollLeft + 2; let k = 0; fs.forEach((f, j) => { if (f.offsetLeft - st.offsetLeft - parseFloat(getComputedStyle(st).paddingLeft) <= x) k = j; }); return st.scrollLeft + st.clientWidth >= st.scrollWidth - 4 ? n - 1 : k; };
     // Phone: the strip takes the height of the piece on screen, so short pieces don't leave a hole
-    const fit = () => { if (!matchMedia('(max-width: 760px)').matches) { st.style.height = ''; return; } const cs = getComputedStyle(st); st.style.height = (fs[idx()].offsetHeight + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom)) + 'px'; };
+    const fit = () => { if (!matchMedia('(max-width: 760px)').matches) { st.style.height = ''; return; } const cs = getComputedStyle(st), sr = st.getBoundingClientRect(); const hMax = Math.max(fs[idx()].offsetHeight, ...fs.filter(f => { const r = f.getBoundingClientRect(); return r.right > sr.left && r.left < sr.right; }).map(f => f.offsetHeight)); st.style.height = (hMax + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom)) + 'px'; };
     let ft; st.addEventListener('scroll', () => { clearTimeout(ft); ft = setTimeout(fit, 90); }, { passive: true });
-    st.addEventListener('load', fit, true); addEventListener('resize', fit, { passive: true }); fit();
+    st.addEventListener('load', fit, true); st.addEventListener('loadedmetadata', fit, true); addEventListener('resize', fit, { passive: true }); fit();
     const up = () => { const k = idx(); nv.querySelector('.sn').textContent = z(k + 1) + ' / ' + z(n); nv.querySelector('.sbar b').style.width = ((k + 1) / n * 100) + '%'; nv.querySelector('.prev').disabled = k === 0; nv.querySelector('.next').disabled = k === n - 1; };
     const to = d => { const k = Math.max(0, Math.min(n - 1, idx() + d)); st.scrollTo({ left: fs[k].offsetLeft - st.offsetLeft - parseFloat(getComputedStyle(st).paddingLeft), behavior: 'smooth' }); };
     nv.querySelector('.prev').onclick = () => to(-1); nv.querySelector('.next').onclick = () => to(1);
-    st.addEventListener('scroll', up, { passive: true }); addEventListener('resize', up, { passive: true }); up();
+    st.addEventListener('scroll', up, { passive: true }); st.addEventListener('load', up, true); st.addEventListener('loadedmetadata', up, true); addEventListener('resize', up, { passive: true }); up();
+  });
+
+  // Images: a whole section loads when it gets near, so no picture stays blank inside a sideways strip
+  const lio = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; lio.unobserve(e.target); e.target.querySelectorAll('img[loading="lazy"]').forEach(i => { i.loading = 'eager'; }); }), { rootMargin: '100% 0px' });
+  document.querySelectorAll('.pj').forEach(s => lio.observe(s));
+  // A very wide picture is never letterboxed inside its rounded card
+  const wide = i => { if (i.naturalWidth && i.clientHeight && i.clientHeight * i.naturalWidth / i.naturalHeight > i.clientWidth + 1) i.style.height = 'auto'; };
+  m.addEventListener('load', e => { if (e.target.tagName === 'IMG') wide(e.target); }, true);
+  m.querySelectorAll('.strip img').forEach(i => { if (i.complete) wide(i); });
+  // Back button (page restored from memory): reload any picture that failed and wake up the videos on screen
+  addEventListener('pageshow', e => {
+    if (!e.persisted) return;
+    m.querySelectorAll('.strip img').forEach(i => { if (i.complete && !i.naturalWidth) { const s = i.src; i.removeAttribute('src'); i.src = s; } });
+    document.querySelectorAll('.pj').forEach(s => { lio.unobserve(s); lio.observe(s); });
+    document.querySelectorAll('.strip figure').forEach(f => { io.unobserve(f); io.observe(f); });
+    dispatchEvent(new Event('resize'));
   });
 
   // Scroll progress

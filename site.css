@@ -51,3 +51,20 @@ html body .chromecta { box-shadow: 0 5px 9px -5px rgb(40 0 0 / .4) !important; b
 .sh nav a[aria-current] { opacity: 1; }
 .sh nav .lang { border: 0; font-size: 12px; letter-spacing: .14em; padding: 20px 0 0; }
 @media (max-width: 600px) { .sh nav a em { display: none; } }
+
+/* 05/12/26: menu grows from the button, links stagger in, it scrolls, page locked behind */
+.sh nav { --mx: calc(100% - 44px); --my: -28px; --me: cubic-bezier(.76,0,.24,1); display: flex !important; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 48px clamp(24px, 4vw, 64px) 48px; visibility: hidden; clip-path: circle(0 at var(--mx) var(--my)); transition: clip-path .56s var(--me), visibility 0s .56s; }
+.sh.open nav { visibility: visible; clip-path: circle(150% at var(--mx) var(--my)); transition: clip-path .56s var(--me), visibility 0s; }
+.sh nav > * { flex-shrink: 0; }
+.sh nav { position: fixed; top: var(--shb, 64px); bottom: 0; height: auto; }
+.sh nav a { font-size: clamp(30px, 9vw, 44px); }
+.sh nav a { opacity: 0; transform: translateY(24px); transition: opacity .2s ease, transform .3s var(--me); }
+.sh.open nav a { opacity: 1; transform: none; transition: opacity .48s cubic-bezier(.22,1,.36,1) calc(.16s + var(--i, 0) * 40ms), transform .56s cubic-bezier(.22,1,.36,1) calc(.16s + var(--i, 0) * 40ms); }
+.sh.open nav a[aria-current] { opacity: .7; }
+html.sh-lock, html.sh-lock body { overflow: hidden !important; }
+html.sh-lock .sh { position: fixed; top: 0; left: 0; right: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .sh nav { clip-path: none; opacity: 0; transition: opacity .2s, visibility 0s .2s; }
+  .sh.open nav { clip-path: none; opacity: 1; transition: opacity .2s, visibility 0s; }
+  .sh nav a, .sh.open nav a { opacity: 1; transform: none; transition: none; }
+}

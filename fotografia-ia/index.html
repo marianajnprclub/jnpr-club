@@ -6,85 +6,246 @@
 <title>Fotografía de producto con IA en Madrid | JNPR® Club</title>
 <meta name="description" content="Fotos de producto y lifestyle hechas con IA y con dirección de arte de Mariana Ortega, como toda la gama Pocoyo Early Years de Animaj. Mira ejemplos.">
 <link rel="canonical" href="https://jnpr-club.com/fotografia-ia/">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://jnpr-club.com/fotografia-ia/">
 <meta name="theme-color" content="#F12009">
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <style>
-@font-face{font-family:MW;src:url(../fonts/PPMonumentWide-Regular.woff2) format('woff2'), url(../fonts/PPMonumentWide-Regular.otf) format('opentype');font-display:swap}
-@font-face{font-family:MN;src:url(../fonts/PPMonumentNormal-Regular.woff2) format('woff2'), url(../fonts/PPMonumentNormal-Regular.otf) format('opentype');font-display:swap}
-:root{--red:#F12009;--blue:#7ECAE4;--paper:#F4F1EA;--w:#FCFCFC;--pad:clamp(16px,4vw,64px)}
-*{box-sizing:border-box}
-html{background:var(--red);overflow-x:hidden}
-body{margin:0;background:var(--red);color:var(--red);font:15px/1.5 MN,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-a,button{-webkit-tap-highlight-color:transparent}
-a:focus:not(:focus-visible),button:focus:not(:focus-visible){outline:none}
-.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-/* project sections: same language as the portfolio */
-.pj{padding:clamp(36px,6vh,64px) 0 clamp(24px,4vh,44px);display:grid;gap:clamp(10px,1.8vh,18px);position:relative;overflow:hidden;color:var(--w);background:var(--red) url(../img/papel-rojo.webp) center/627px}
-.pj.alt{background:var(--blue);color:var(--red)}
-.ttl{overflow:hidden;white-space:nowrap}
-.ttl div{display:inline-flex;width:max-content;animation:run var(--t,22s) linear infinite}
-.ttl h2,.ttl .h2{font:400 clamp(60px,11vw,200px)/.95 MW,system-ui;text-transform:uppercase;margin:0;padding-right:.35em}
-.ttl h2::after,.ttl .h2::after{content:'';display:inline-block;width:.62em;height:.62em;vertical-align:.08em;margin-left:.35em;background:url(../img/ast/chrome.webp) center/contain no-repeat;animation:spin 9s linear infinite}
-@keyframes spin{to{rotate:360deg}}
-@keyframes run{to{transform:translateX(-50%)}}
-.pj-h{padding:0 var(--pad);display:grid;justify-items:start;gap:14px}
-.g{display:flex;flex-wrap:wrap;align-items:center;gap:6px 0;margin:0}
-.g span{display:inline-flex;align-items:center;font:12px MW,system-ui;text-transform:uppercase;letter-spacing:.16em}
-.g span+span::before{content:'';display:inline-block;width:12px;height:12px;margin:0 10px 0 calc(4px - .16em);background:url(../img/ast/chrome.webp) center/contain no-repeat}
-.pill{position:relative;display:inline-flex;align-items:center;justify-content:center;height:42px;aspect-ratio:1719/385;font:10px MW,system-ui;text-transform:uppercase;letter-spacing:.14em;text-decoration:none;white-space:nowrap;color:#1b1b1b;text-shadow:0 1px 0 rgb(255 255 255/.6);background:url(../img/ast/pill-silver.webp) center/contain no-repeat;border:0;padding:0;cursor:pointer;border-radius:999px;box-shadow:0 12px 18px -10px rgb(40 0 0/.45);transition:transform .2s}
-.pill:hover{transform:scale(1.04)}
-.case{padding:0 var(--pad);display:grid;gap:14px;justify-items:start;max-width:62ch}
-.case[hidden]{display:none}
-.case p{margin:0;font:400 clamp(16px,1.4vw,20px)/1.45 MW,system-ui}
-.strip{display:flex;gap:clamp(10px,1.4vw,20px);overflow-x:auto;scroll-snap-type:x mandatory;padding:30px var(--pad) 90px;margin:-24px 0 -60px;scroll-padding:0 var(--pad);scrollbar-width:none;align-items:flex-start}
-.strip::-webkit-scrollbar{display:none}
-.strip.drag{scroll-snap-type:none}
-.strip figure{margin:0;flex:none;scroll-snap-align:start;border-radius:22px;overflow:hidden;box-shadow:0 34px 60px -30px rgb(80 10 0/.6)}
-.strip img{aspect-ratio:var(--r);height:clamp(300px,58svh,760px);width:auto;max-width:92vw;object-fit:contain;display:block;user-select:none;-webkit-user-drag:none}
-.snav{display:flex;align-items:center;gap:6px;padding:0 var(--pad);margin-top:6px}
-.sbar{flex:1;height:2px;position:relative;overflow:hidden;background:rgb(252 252 252/.35)}
-.pj.alt .sbar{background:rgb(241 32 9/.25)}
-.sbar b{position:absolute;top:0;bottom:0;left:0;width:0;background:currentColor;transition:width .3s}
-.sn{font:11px MW,system-ui;letter-spacing:.12em;margin:0 6px 0 10px}
-.sc{all:unset;cursor:pointer;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:inherit}
-.sc::before{content:'';width:11px;height:11px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:translateX(-2px) rotate(45deg)}
-.sc.prev::before{transform:translateX(2px) rotate(-135deg)}
-.sc[disabled]{opacity:.35;cursor:default}
-/* hero: 8pt scale, proximity */
-.hero{--sayfs:clamp(20px,2.2vw,34px);--top:80px;--t2s:48px;--s2i:80px;--i2n:24px;--end:80px;gap:0;padding:0 0 var(--end)}
-.hero .ttl h2,.ttl .h2{line-height:.74;padding-top:var(--top)}
-.h2b{padding:0 var(--pad);margin-top:calc(var(--t2s) - 6px - .16*var(--sayfs));display:flex;justify-content:space-between;align-items:center;gap:32px}
-.say{margin:0;font:400 var(--sayfs)/1.08 MW;text-transform:uppercase;max-width:26ch}
-.pill.qq{height:58px;font-size:12px;flex:none}
-.hero .strip{padding:var(--s2i) var(--pad) 72px;margin:0 0 calc(-72px + var(--i2n))}
-.hero .strip img{height:clamp(260px,46svh,560px)}
-.hero .snav{margin-top:0;position:relative}
-/* what you get */
-.lead{color:var(--w);background:var(--red) url(../img/papel-rojo.webp) center/627px}
-.lead .pj{background:none}
-.get{padding:0 var(--pad) 80px;display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
-.get h2{font:400 clamp(32px,4vw,56px)/.95 MW;text-transform:uppercase;margin:0;padding-top:15px}
-.get ol{list-style:none;margin:0;padding:0;font:400 clamp(20px,2vw,30px)/1 MW;text-transform:uppercase}
-.get li{display:grid;grid-template-columns:3.2em 1fr;align-items:baseline;padding:18px 0;border-top:1.5px solid currentColor}
-.get li:last-child{border-bottom:1.5px solid currentColor}
-@media(max-width:760px){
-.hero{--sayfs:22px;--top:48px;--t2s:32px;--s2i:56px;--i2n:16px;--end:56px}
-.h2b{flex-direction:column;align-items:flex-start;gap:16px}
-.pill.qq{height:50px}
-.strip{overflow-y:hidden;transition:height .35s ease}
-.strip img{width:auto;height:min(62svh,calc((100vw - 2*var(--pad))/var(--r)));max-height:none;max-width:none}
-.hero .strip img{height:auto;width:calc(100vw - 2*var(--pad) - 40px);max-width:none;max-height:none}
-.ttl h2,.ttl .h2{font-size:14vw}
-.get{grid-template-columns:1fr;padding:0 var(--pad) 56px;gap:24px}.get ol{font-size:20px}.get li{padding:16px 0}}
-@media(prefers-reduced-motion:reduce){.ttl div,.ttl h2::after,.ttl .h2::after{animation:none}}
+@font-face { font-family: 'MW'; src: url('../fonts/PPMonumentWide-Regular.woff2') format('woff2'), url('../fonts/PPMonumentWide-Regular.otf') format('opentype'); font-display: swap; }
+@font-face { font-family: 'MN'; src: url('../fonts/PPMonumentNormal-Regular.woff2') format('woff2'), url('../fonts/PPMonumentNormal-Regular.otf') format('opentype'); font-display: swap; }
+:root { --red: #F12009; --blue: #7ECAE4; --w: #FCFCFC; --grey: #6E6660; --pad: clamp(20px, 6vw, 96px); }
+* { box-sizing: border-box; }
+html { background: linear-gradient(var(--w) 50%, var(--blue) 50%); }
+body { margin: 0; background: var(--w); color: var(--grey); font-family: 'MN', system-ui, sans-serif; font-size: clamp(16px, 1.15vw, 19px); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+a { color: var(--red); }
+.legal { max-width: 860px; margin: 0 auto; padding: clamp(110px, 16vh, 170px) var(--pad) clamp(70px, 12vh, 130px); }
+.legal .k { font-family: 'MW'; text-transform: uppercase; letter-spacing: .14em; font-size: 11px; color: var(--red); margin: 0 0 14px; }
+.legal h1 { font-family: 'MW'; font-weight: 400; text-transform: uppercase; color: var(--red); font-size: clamp(34px, 5vw, 72px); line-height: 1; margin: 0 0 clamp(26px, 4vh, 44px); }
+.legal h2 { font-family: 'MW'; font-weight: 400; text-transform: uppercase; color: var(--red); font-size: clamp(15px, 1.3vw, 19px); letter-spacing: .04em; margin: clamp(34px, 5vh, 52px) 0 10px; }
+.legal p, .legal li { margin: 0 0 12px; }
+.legal ul { padding-left: 1.1em; }
+.tbl { background: #fff; border-radius: 22px; box-shadow: 0 20px 50px -28px rgb(0 0 0 / .3), 0 4px 14px rgb(0 0 0 / .05); padding: 6px clamp(16px, 2.4vw, 28px); margin: 16px 0; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .9em; min-width: 520px; }
+th, td { text-align: left; vertical-align: top; padding: 14px 12px 14px 0; border-bottom: 1px solid rgb(241 32 9 / .15); }
+tr:last-child td { border-bottom: 0; }
+th { font-family: 'MW'; font-weight: 400; text-transform: uppercase; letter-spacing: .1em; font-size: 10px; color: var(--red); }
+td code { font-family: inherit; color: var(--red); white-space: nowrap; }
+.ck-btn { all: unset; cursor: pointer; display: inline-block; margin: 6px 0 4px; padding: 15px 24px; border-radius: 99px; background: var(--red); color: var(--w); font-family: 'MW'; text-transform: uppercase; letter-spacing: .14em; font-size: 11px; }
+.ck-btn:hover { opacity: .88; }
+.ck-btn:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+.upd { margin-top: clamp(40px, 6vh, 60px); font-size: .85em; }
 </style>
-<link rel="stylesheet" href="../site.css?v=2011a">
-<style>/* tags: no ✱ at the start of a wrapped line */.pj .g span::before{content:''!important;display:inline-block!important;flex:none;width:12px!important;height:12px!important;margin:0 10px 0 2.08px!important;vertical-align:0!important;background:url(../img/ast/chrome.webp) center/contain no-repeat!important}.pj .g{margin-left:-24.08px!important;clip-path:inset(-8px -8px -8px 24.08px);row-gap:6px!important;column-gap:0!important}</style>
-<style id="ovs">html{background:#7ECAE4!important}html::before{content:"";position:absolute;left:0;right:0;top:-100vh;height:100vh;background:#F12009;pointer-events:none}html[data-side="B"]::before{background:#9B7EEA}</style>
+<link rel="stylesheet" href="../site.css?v=0512a">
+<style id="ovs">html{background:#7ECAE4!important}html::before{content:"";position:absolute;left:0;right:0;top:-100vh;height:100vh;background:#F12009;pointer-events:none}html[data-side="B"]::before{background:#9B7EEA}</style><meta property="og:type" content="article">
+<meta property="og:url" content="https://jnpr-club.com/fotografia-ia/">
+<style>
+.case-p { max-width: 1240px; margin: 0 auto; padding: clamp(64px, 8vh, 110px) var(--pad) clamp(70px, 12vh, 130px); }
+.case-p .k { font-family: 'MW'; text-transform: uppercase; letter-spacing: .14em; font-size: 11px; color: var(--red); margin: 0 0 14px; }
+.case-p h1 { font-family: 'MW'; font-weight: 400; text-transform: uppercase; color: var(--red); font-size: clamp(48px, 9vw, 150px); line-height: .95; margin: 0 0 clamp(24px, 4vh, 40px); }
+.case-p h2 { font-family: 'MW'; font-weight: 400; text-transform: uppercase; color: var(--red); font-size: clamp(18px, 1.8vw, 26px); letter-spacing: .04em; margin: clamp(48px, 8vh, 88px) 0 16px; }
+.case-p .txt { max-width: 760px; } .case-p .txt p { margin: 0 0 14px; }
+.case-p .txt b { color: var(--red); font-weight: 400; font-family: 'MW'; text-transform: uppercase; letter-spacing: .06em; font-size: .85em; }
+.gal { columns: 3 300px; column-gap: 16px; margin-top: 24px; }
+.gal img { break-inside: avoid; margin: 0 0 16px; width: 100%; height: auto; display: block; border-radius: 22px; background: #fff; box-shadow: 0 20px 50px -28px rgb(0 0 0 / .3), 0 4px 14px rgb(0 0 0 / .05); }
+.back { display: inline-block; margin-top: clamp(40px, 6vh, 64px); padding: 15px 24px; border-radius: 99px; background: var(--red); color: var(--w); text-decoration: none; font-family: 'MW'; text-transform: uppercase; letter-spacing: .14em; font-size: 11px; text-align: center; }
+.back:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+.note { margin-top: 24px; font-size: .85em; }
+</style>
+<style id="sn">
+.sn { --r:#F12009; --b:#7ECAE4; --w:#FCFCFC; color: var(--w); overflow-x: clip; }
+.sn h1,.sn h2,.sn .big { font-family:'MW'; font-weight:400; text-transform:uppercase; line-height:.95; margin:0; }
+.sn .k { font-family:'MW'; text-transform:uppercase; letter-spacing:.14em; font-size:11px; margin:0 0 16px; }
+.sn p { margin:0; }
+/* 1 hero: title, then the film grows to full screen */
+.sn-hero { background: var(--r); height: 260vh; position: relative; }
+.sn-hero .st { position: sticky; top: 0; height: 100vh; height: 100svh; display: grid; place-items: center; overflow: hidden; }
+.sn-hero .ttl { position:absolute; inset:0; display:grid; align-content:center; justify-items:center; text-align:center; padding: 0 var(--pad); }
+.sn-hero h1 { font-size: clamp(56px, 13vw, 230px); }
+.sn-hero .sub { max-width: 620px; margin-top: 22px; font-size: clamp(16px,1.3vw,20px); }
+.sn-hero .film { position: relative; width: 100vw; height: 100svh; transform: translateY(var(--y,55vh)) scale(var(--s,.3)); border-radius: calc(80px * (1 - var(--p,0))); overflow:hidden; will-change: transform; }
+.sn-hero video { width:100%; height:100%; object-fit: cover; display:block; }
+.sn-hero .snd { position:absolute; right:24px; bottom:24px; all:unset; position:absolute; right:24px; bottom:24px; cursor:pointer; padding:14px 22px; border-radius:99px; background:var(--w); color:var(--r); font-family:'MW'; text-transform:uppercase; letter-spacing:.14em; font-size:11px; text-align:center; opacity: var(--p,0); }
+/* 2 the night: one line per screen */
+.sn-night { background: var(--w); color: var(--r); }
+.sn-night .ln { min-height: 100svh; display:grid; align-content:center; padding: 0 var(--pad); max-width: 1400px; margin: 0 auto; }
+.sn-night .big { font-size: clamp(40px, 7.4vw, 128px); line-height:1; opacity:0; transform: translateY(24px); transition: opacity .7s, transform .7s; }
+.sn-night .ln.on .big, .sn-night .ln.on small { opacity:1; transform:none; }
+.sn-night .big s { text-decoration-thickness: .08em; color: #6E6660; }
+.sn-night .ln small { display:block; margin-top:16px; opacity:0; transition: opacity .7s .2s; font-size: clamp(18px,1.7vw,28px); line-height:1.35; max-width: 900px; color:#6E6660; }
+/* 3 storyboard: horizontal while you scroll down */
+.sn-sb { background: var(--b); color: var(--r); position: relative; }
+.sn-sb .st { position: sticky; top:0; height:100svh; overflow:hidden; display:flex; flex-direction:column; justify-content:center; padding-top:56px; }
+.sn-sb .hd { padding: 0 var(--pad); margin-bottom: clamp(20px,4vh,40px); }
+.sn-sb h2 { font-size: clamp(36px, 6vw, 100px); }
+.sn-sb .row { display:flex; gap: 20px; padding: 0 var(--pad); width:max-content; transform: translateX(var(--x,0)); will-change: transform; }
+.sn-sb .row img { height: clamp(200px, 48vh, 520px); width:auto; border-radius: 22px; box-shadow: 0 30px 60px -30px rgb(0 0 0 / .4); }
+.sn-sb .sbn { padding: clamp(20px,4vh,36px) var(--pad) 0; font-size: clamp(13px,1vw,16px); color:#1F1140; }
+/* 4 chapters with big pieces */
+.sn-ch { background: var(--r); padding: clamp(80px,14vh,160px) var(--pad); }
+.sn-ch.bl { background: var(--b); color: var(--r); }
+.sn-ch.wh { background: var(--w); color: var(--r); }
+.sn-ch .in { max-width: 1240px; margin: 0 auto; }
+.sn-ch h2 { font-size: clamp(36px, 6vw, 100px); margin-bottom: 20px; }
+.sn-ch .lede { max-width: 640px; font-size: clamp(16px,1.3vw,20px); margin-bottom: clamp(36px,6vh,64px); }
+.sn-ch.bl .lede, .sn-ch.wh .lede { color:#6E6660; }
+.rv { opacity:0; transform: translateY(70px) scale(.96); transition: opacity .9s, transform .9s cubic-bezier(.2,.7,.2,1); }
+.rv.on { opacity:1; transform:none; }
+.sn img { display:block; }
+.duo { display:grid; grid-template-columns: 1fr 1fr; gap: clamp(16px,2.4vw,32px); align-items: center; }
+.duo img, .stack img, .one img { width:100%; height:auto; border-radius: 22px; box-shadow: 0 30px 60px -30px rgb(0 0 0 / .45); }
+.one { max-width: 520px; margin: 0 auto; }
+.refs { display:grid; grid-template-columns: repeat(5,1fr); gap: 12px; }
+.refs figure { margin:0; }
+.refs img { width:100%; height:auto; border-radius: 14px; }
+.refs figcaption { font-size: 12px; margin-top: 8px; }
+/* funnel: cards that stack */
+.stack { display:grid; gap: 0; }
+.stack figure { position: sticky; top: calc(72px + var(--i) * 14px); margin: 0 auto 50vh; width:100%; height: calc(100svh - 110px); background: var(--b); display:flex; flex-direction:column; align-items:center; padding-top: 6px; }
+.stack figure img { width:auto !important; max-width:100%; max-height: calc(100% - 40px); object-fit: contain; }
+.stack figure:last-child { margin-bottom: 0; }
+.stack figcaption { align-self:flex-start; font-family:'MW'; text-transform:uppercase; letter-spacing:.12em; font-size:11px; margin: 0 0 10px; }
+/* the web: screens change as you scroll */
+.sn-web { background: var(--w); color: var(--r); position: relative; height: 400vh; }
+.sn-web .st { position: sticky; top:0; height:100svh; display:grid; grid-template-columns: minmax(260px, 1fr) 1.6fr; gap: clamp(24px,4vw,64px); align-items:center; padding: 56px var(--pad) 0; max-width: 1500px; margin: 0 auto; }
+.sn-web h2 { font-size: clamp(32px, 4.6vw, 80px); margin-bottom: 18px; }
+.sn-web .lede { color:#6E6660; font-size: clamp(15px,1.15vw,19px); }
+.sn-web .scr { position: relative; aspect-ratio: 16/9; border-radius: 22px; overflow:hidden; box-shadow: 0 40px 80px -40px rgb(0 0 0 / .45), 0 0 0 1px rgb(0 0 0 / .05); background:#fff; }
+.sn-web .scr img { position:absolute; inset:0; width:100%; height:100%; object-fit: cover; opacity:0; transition: opacity .6s; }
+.sn-web .scr img.on { opacity:1; }
+.sn-web .dots { display:flex; gap:8px; margin-top:20px; }
+.sn-web .dots i { width:28px; height:4px; border-radius:4px; background: rgb(241 32 9 / .2); }
+.sn-web .dots i.on { background: var(--r); }
+.tools2 { display:flex; flex-wrap:wrap; gap:8px; margin-top: 28px; padding:0; list-style:none; }
+.tools2 li { font-family:'MW'; text-transform:uppercase; font-size: 12px; letter-spacing:.04em; border:1px solid currentColor; border-radius:99px; padding:.6em 1.1em; line-height:1; }
+.sn-end { background: var(--r); padding: clamp(80px,14vh,160px) var(--pad); text-align:center; }
+.sn-end .big { font-size: clamp(34px, 5.4vw, 92px); max-width: 1100px; margin: 0 auto 32px; }
+.sn-end .note { font-size: 13px; opacity: .8; margin-top: 28px; }
+.sn-end .back { display:inline-block; padding:15px 24px; border-radius:99px; background:var(--w); color:var(--r); text-decoration:none; font-family:'MW'; text-transform:uppercase; letter-spacing:.14em; font-size:11px; }
+@media (max-width: 760px) {
+  .sn-hero .film { height: 56.25vw; border-radius: calc(40px * (1 - var(--p,0))); }
+  .sn-sb .row img { height: 30vh; }
+  .duo { grid-template-columns: 1fr; }
+  .refs { grid-template-columns: repeat(2,1fr); }
+  .sn-web { height: 360vh; } .sn-web .st { grid-template-columns: 1fr; align-content: center; gap: 24px; }
+  .stack figure { top: calc(72px + var(--i) * 12px); margin-bottom: 30vh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sn-night .ln small { opacity:1; transition:none; }
+  .sn-hero { height:auto; } .sn-hero .st { position:static; height:auto; display:block; padding: 120px var(--pad) 60px; } .sn-hero .ttl { position:static; } .sn-hero .film { transform:none; width:100%; height:auto; aspect-ratio:16/9; margin-top:40px; border-radius:22px; } .sn-hero .snd { opacity:1; }
+  .sn-night .big, .rv { opacity:1; transform:none; transition:none; }
+  .sn-sb { height:auto !important; } .sn-sb .st { position:static; height:auto; padding: 80px 0; } .sn-sb .row { width:auto; overflow-x:auto; transform:none; }
+}
+
+/* no pinned scroll: everything flows */
+.sn-hero { height:auto; padding: clamp(110px,16vh,170px) var(--pad) clamp(60px,10vh,110px); }
+.sn-hero .st { position:static; height:auto; display:block; overflow:visible; }
+.sn-hero .ttl { position:static; padding:0; }
+.sn-hero .film { width:100%; max-width:1240px; height:auto; aspect-ratio:16/9; margin: clamp(40px,7vh,72px) auto 0; transform:none; border-radius:22px; box-shadow: 0 40px 80px -40px rgb(0 0 0 / .5); }
+.sn-hero .snd { opacity:1; }
+.sn-night .ln { min-height:0; padding-top: clamp(48px,9vh,96px); }
+.sn-night .ln:last-child { padding-bottom: clamp(60px,11vh,120px); }
+.sn-sb { padding: clamp(80px,14vh,160px) 0; }
+.sn-sb .st { position:static; height:auto; overflow:visible; padding:0; }
+.sn-sb .row { width:auto; transform:none; display:grid; grid-template-columns: repeat(4,1fr); gap:16px; max-width:1240px; margin:0 auto; }
+.sn-sb .hd, .sn-sb .sbn { max-width:1240px; margin-left:auto; margin-right:auto; box-sizing:content-box; }
+.sn-sb .row img { height:auto; width:100%; }
+.stack { grid-template-columns: repeat(5,1fr); gap:16px; align-items:start; }
+.stack figure { position:static; height:auto; margin:0; background:none; padding:0; display:block; }
+.stack figure img { width:100% !important; max-height:none; }
+.sn-web { height:auto; padding: clamp(80px,14vh,160px) var(--pad); }
+.sn-web .st { position:static; height:auto; padding:0; }
+.sn-web .scr { aspect-ratio:auto; display:grid; grid-template-columns:1fr 1fr; gap:12px; background:none; box-shadow:none; overflow:visible; border-radius:0; }
+.sn-web .scr img { position:static; opacity:1; height:auto; border-radius:14px; box-shadow: 0 20px 40px -24px rgb(0 0 0 / .4), 0 0 0 1px rgb(0 0 0 / .05); }
+.sn-web .dots { display:none; }
+@media (max-width: 760px) {
+  .sn-night .big { font-size: 30px; }
+  .sn-night .ln { padding-top: 40px; }
+  .sn-night .ln small { font-size: 16px; margin-top: 10px; }
+  .sn-hero h1 { font-size: 64px; }
+  .sn-hero .snd { right: 10px; bottom: 10px; padding: 9px 14px; font-size: 9px; }
+  .refs { grid-template-columns: 1fr 1fr; }
+  .refs figure:first-child { grid-column: span 2; }
+  .sn-ch h2, .sn-sb h2 { font-size: 34px; }
+  .sn-ch, .sn-sb, .sn-web, .sn-end { padding-top: 64px; padding-bottom: 64px; }
+  .sn-ch .lede { margin-bottom: 28px; }
+  .sn-end .big { font-size: 28px; }
+  .sn-hero .film { height:auto; border-radius:16px; }
+  .sn-sb .row { grid-template-columns: 1fr 1fr; padding: 0 var(--pad); }
+  .stack { grid-template-columns: 1fr 1fr; }
+  .sn-web .scr { grid-template-columns: 1fr; }
+}
+.sn-des { background: var(--w); color: var(--r); padding: clamp(80px,14vh,160px) var(--pad); }
+.sn-des .in { max-width: 1240px; margin: 0 auto; }
+.sn-des h2 { font-size: clamp(36px, 6vw, 100px); }
+.gsub { color:#6E6660; margin-top: 12px !important; }
+.gls { margin-top: clamp(40px,6vh,64px); }
+.gls h3 { font-family:'MW'; font-weight:400; text-transform:uppercase; letter-spacing:.08em; font-size: clamp(14px,1.2vw,18px); margin:0; }
+.glg { display:grid; grid-template-columns: repeat(var(--c,4), minmax(0,1fr)); gap: 16px; margin-top: 16px; }
+.gli { all:unset; cursor:pointer; display:flex; flex-direction:column; gap:10px; padding: 8px 8px 16px; border-radius: 20px; background:#fff; box-shadow: 0 0 0 1px rgb(0 0 0 / .06); transition: box-shadow .2s, transform .2s; text-align:center; }
+.gli:hover { transform: translateY(-3px); box-shadow: 0 0 0 1px rgb(0 0 0 / .06), 0 16px 32px -16px rgb(0 0 0 / .2); }
+.gli:focus-visible { outline: 2px solid var(--r); outline-offset: 3px; }
+.gli span { --h: 240px; display:grid; place-items:center; height: var(--h); border-radius: 14px; background: #f4f4f5; overflow:hidden; }
+.gli span img, .gli span video { max-width: 86%; max-height: calc(var(--h) * .86); width:auto; height:auto; border-radius: 8px; display:block; }
+.gli b { font-weight:400; font-size: 15px; line-height:1.3; color:#1F1140; padding: 0 8px; }
+.gli small { font-size: 12px; color:#6E6660; margin-top:-6px; }
+.glg.web { grid-template-columns: 1fr 1fr; margin-top:0; }
+.glg.web .gli { padding: 8px; }
+.glg.web .gli span { height: auto; aspect-ratio: 16/9; }
+.glg.web .gli span img { width: 100%; max-width: 100%; max-height: none; border-radius: 10px; }
+.lbx { position: fixed; inset: 0; z-index: 100; background: rgb(252 252 252 / .96); display:grid; place-items:center; padding: 64px 16px 16px; }
+.lbx[hidden] { display:none; }
+.lbx .lbc img, .lbx .lbc video { max-width: min(1200px, 100%); max-height: calc(100svh - 96px); border-radius: 12px; box-shadow: 0 30px 60px -30px rgb(0 0 0 / .4); display:block; }
+.lbx .x { all:unset; cursor:pointer; position:absolute; top:16px; right:16px; width:44px; height:44px; border-radius:99px; background: var(--r); color: var(--w); display:grid; place-items:center; font-size:16px; }
+@media (max-width: 1000px) { .glg { grid-template-columns: repeat(3, minmax(0,1fr)); } .glg.web { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 760px) { .glg { grid-template-columns: 1fr 1fr; gap: 12px; } .gli span { --h: 152px; border-radius: 12px; } .gli b { font-size: 14px; } .sn-des { padding: 64px var(--pad); } .sn-des h2 { font-size: 34px; } .glg.web { grid-template-columns: 1fr 1fr; } }
+</style>
+<style id="ed">
+.edp, .pv, .lbx { --r:#F12009; --b:#7ECAE4; --w:#FCFCFC; }
+.glg [data-p="editorial"] { grid-column: span 2; }
+.ed-hero { background: var(--r); color: var(--w); padding: clamp(120px,18vh,190px) var(--pad) clamp(64px,10vh,110px); }
+.ed-hero .in, .ed .in { max-width: 1240px; margin: 0 auto; }
+.ed-hero h1 { font-family:'MW'; font-weight:400; text-transform:uppercase; font-size: clamp(48px, 9vw, 150px); line-height:.95; margin:0; }
+.ed-hero .lede { max-width: 640px; margin-top: 24px; font-size: clamp(16px,1.3vw,20px); }
+.ed { background: var(--w); color: var(--r); padding: clamp(64px,10vh,120px) var(--pad); }
+.ed.bl { background: var(--b); }
+.ed h2 { font-family:'MW'; font-weight:400; text-transform:uppercase; font-size: clamp(30px, 4.6vw, 72px); line-height:.95; margin:0; }
+.ed .gsub { color:#6E6660; margin-top: 12px; }
+.ed.bl .gsub { color: #1F1140; }
+.feat { display:grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 32px; }
+.fc { display:flex; flex-direction:column; gap:14px; padding: 10px 10px 22px; border-radius: 24px; background:#fff; box-shadow: 0 0 0 1px rgb(0 0 0 / .06); text-decoration:none; color:#1F1140; transition: transform .2s, box-shadow .2s; }
+.fc:hover { transform: translateY(-3px); box-shadow: 0 0 0 1px rgb(0 0 0 / .06), 0 20px 40px -20px rgb(0 0 0 / .25); }
+.fc:focus-visible { outline: 2px solid var(--r); outline-offset: 3px; }
+.fc span { --h: clamp(240px, 30vw, 400px); display:grid; place-items:center; height: var(--h); border-radius: 16px; background:#f4f4f5; overflow:hidden; }
+.fc span img { max-width: 88%; max-height: calc(var(--h) * .88); width:auto; height:auto; border-radius: 8px; }
+.fc b { font-family:'MW'; font-weight:400; text-transform:uppercase; color: var(--r); font-size: clamp(18px,1.6vw,24px); padding: 0 12px; }
+.fc small { padding: 0 12px; font-size: 15px; color:#6E6660; margin-top:-6px; }
+.fc i { font-style:normal; align-self:flex-start; margin: 4px 12px 0; padding: 12px 20px; border-radius: 99px; background: var(--r); color: var(--w); font-family:'MW'; text-transform:uppercase; letter-spacing:.14em; font-size: 11px; text-align:center; }
+.pv { position: fixed; inset: 0; z-index: 90; background: #FCFCFC; overflow-y: auto; padding: 72px var(--pad) 48px; }
+.pv[hidden] { display:none; }
+.pv .in { max-width: 1240px; margin: 0 auto; color: var(--r); }
+.pv h3 { font-family:'MW'; font-weight:400; text-transform:uppercase; font-size: clamp(30px,4.6vw,64px); line-height:.95; margin: 0; }
+.pv .cl { color:#6E6660; margin: 10px 0 0; }
+.pv .tx { max-width: 720px; color:#6E6660; margin-top: 16px; }
+.pv .tx p { margin: 0 0 10px; }
+.pv .x, .lbx .x { all:unset; cursor:pointer; position:fixed; top:16px; right:16px; width:44px; height:44px; border-radius:99px; background: var(--r); color: var(--w); display:grid; place-items:center; font-size:16px; z-index: 2; }
+.lbx { z-index: 110; }
+.pv .vs { display:inline-block; margin-top: 8px; padding: 13px 22px; border-radius: 99px; background: var(--r); color: var(--w); text-decoration:none; font-family:'MW'; text-transform:uppercase; letter-spacing:.14em; font-size: 11px; text-align:center; }
+.feat.f3 { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 1000px) { .feat.f3 { grid-template-columns: 1fr; } }
+.ed-end { background: var(--r); color: var(--w); text-align:center; padding: clamp(64px,10vh,120px) var(--pad); }
+.ed-end p { font-family:'MW'; text-transform:uppercase; font-size: clamp(24px,3.4vw,52px); line-height:1; margin: 0 auto 28px; max-width: 900px; }
+.ed-end a { display:inline-block; padding:15px 24px; border-radius:99px; background:var(--w); color:var(--r); text-decoration:none; font-family:'MW'; text-transform:uppercase; letter-spacing:.14em; font-size:11px; text-align:center; }
+@media (max-width: 760px) { .glg .gli:last-child:nth-child(odd) { grid-column: span 2; } .glg [data-p="editorial"] { grid-column: span 2; } .feat { grid-template-columns: 1fr; } .fc span { --h: 240px; } .ed-hero h1 { font-size: 44px; } .ed h2 { font-size: 32px; } }
+.glg.webs .gli span{height:auto;aspect-ratio:1080/760;background:#fff}.glg.webs .gli span img{max-width:100%;max-height:100%;border-radius:0}
+@media (max-width:760px){.glg.webs{grid-template-columns:1fr 1fr}}
+/* 05/12 Mariana: spinning chrome asterisk on every speciality cover, after the title like About */
+.ed-ast { display: inline-block; height: .9em; width: auto; margin-left: .14em; vertical-align: -.06em; pointer-events: none; animation: edspin 24s linear infinite; }
+@keyframes edspin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .ed-ast { animation: none; } }
+.ed-hero h1 .nw { white-space: nowrap; }
+@media (min-width: 761px) { .ed-hero h1 { font-size: clamp(48px, 8.2vw, 140px); } }
+@media (max-width: 760px) { .ed-hero h1 { font-size: min(44px, 8.6vw) !important; } } /* 05/12 Sheik: the longest word and its asterisk fit on one line */
+</style>
 <!--seo--><meta name="robots" content="max-image-preview:large, max-snippet:-1">
 <link rel="alternate" hreflang="en" href="https://jnpr-club.com/ai-photography/">
 <link rel="alternate" hreflang="es" href="https://jnpr-club.com/fotografia-ia/">
@@ -104,56 +265,29 @@ a:focus:not(:focus-visible),button:focus:not(:focus-visible){outline:none}
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://jnpr-club.com/es/"}, {"@type": "ListItem", "position": 2, "name": "Fotografía con IA", "item": "https://jnpr-club.com/fotografia-ia/"}]}]}</script><!--/seo-->
 </head>
 <body>
-<!--sh--><header class="sh" id="sh"><a class="sh-back" href="../es/" aria-label="Volver" onclick="if(document.referrer.indexOf(location.origin)===0&&history.length>1){history.back();return false}"></a><a class="sh-logo" href="../es/" aria-label="JNPR® Club, inicio"><img src="../img/jnpr-wordmark.svg" alt="JNPR®" width="661" height="163"></a><button type="button" class="sh-btn" aria-expanded="false" aria-controls="shnav">Menú</button><nav id="shnav"><a href="../portafolio/">Portafolio</a><a href="../es/#labs">Lab IA</a><a href="/webs/">Webs <em>Servicio · 01</em></a><a href="/diseno-de-marca/">Diseño de marca <em>Servicio · 02</em></a><a href="/fotografia-ia/">Fotografía con IA <em>Servicio · 03</em></a><a href="/sobre-mi/">Sobre mí</a><a href="#contacto">Contacto</a><a href="../cv/Mariana-Ortega_CV.pdf" target="_blank" rel="noopener">CV</a><a class="lang" href="../ai-photography/" hreflang="en">EN</a></nav></header><script>(()=>{const h=document.getElementById("sh"),b=h.querySelector(".sh-btn");b.onclick=()=>{const o=h.classList.toggle("open");b.setAttribute("aria-expanded",o)};h.querySelectorAll("nav a").forEach(a=>a.addEventListener("click",()=>{h.classList.remove("open");b.setAttribute("aria-expanded",false)}))})()</script><!--/sh-->
-<main>
-<div class="lead"><section class="pj hero"><h1 class="vh">Fotografía con IA: producto y lifestyle</h1><div class="ttl"><div style="--t:30s"><span class="h2" aria-hidden="true">Fotografía con IA</span><span class="h2" aria-hidden="true">Fotografía con IA</span><span class="h2" aria-hidden="true">Fotografía con IA</span><span class="h2" aria-hidden="true">Fotografía con IA</span><span class="h2" aria-hidden="true">Fotografía con IA</span><span class="h2" aria-hidden="true">Fotografía con IA</span><span class="h2" aria-hidden="true">Fotografía con IA</span><span class="h2" aria-hidden="true">Fotografía con IA</span></div></div>
-<div class="h2b"><p class="say">Fotos de producto y lifestyle hechas con IA, con dirección de arte para que cada imagen se vea de tu marca.</p><a class="pill qq" href="mailto:mariana.jnprclub@gmail.com?subject=Presupuesto%20de%20fotograf%C3%ADa%20IA">Pide presupuesto</a></div>
-<div class="strip"><figure><img src="../img/labs/ai/pcy-p65_01.webp" alt="Fotografía con IA" width="1100" height="1375" style="--r:0.8000" decoding="async"></figure><figure><img src="../img/labs/mdc/h-kia.webp" alt="Fotografía con IA" width="1080" height="1350" style="--r:0.8000" decoding="async"></figure><figure><img src="../img/labs/ai/un41.webp" alt="Fotografía con IA" width="1500" height="844" style="--r:1.7773" decoding="async"></figure><figure><img src="../img/labs/ai/pcy12.webp" alt="Fotografía con IA" width="1058" height="1500" style="--r:0.7053" decoding="async"></figure><figure><img src="../img/labs/ai/pcy7.webp" alt="Fotografía con IA" width="1063" height="1480" style="--r:0.7182" decoding="async"></figure><figure><img src="../img/labs/mdc/h-rojo.webp" alt="Fotografía con IA" width="1122" height="1402" style="--r:0.8003" decoding="async"></figure></div>
-<div class="snav"><i class="sbar"><b></b></i><span class="sn">01 / 06</span><button type="button" class="sc prev" aria-label="Anterior" disabled></button><button type="button" class="sc next" aria-label="Siguiente"></button></div>
-</section>
-<section class="get"><h2>Lo que recibes</h2><ol><li><b>01</b>Fotos de producto</li><li><b>02</b>Fotos lifestyle</li><li><b>03</b>Escenas de campaña</li><li><b>04</b>Variantes a escala</li></ol></section></div>
-<section class="pj alt"><h2 class="vh">Pocoyo lifestyle</h2><div class="ttl"><div style="--t:35.2s"><span class="h2" aria-hidden="true">Pocoyo lifestyle</span><span class="h2" aria-hidden="true">Pocoyo lifestyle</span><span class="h2" aria-hidden="true">Pocoyo lifestyle</span><span class="h2" aria-hidden="true">Pocoyo lifestyle</span><span class="h2" aria-hidden="true">Pocoyo lifestyle</span><span class="h2" aria-hidden="true">Pocoyo lifestyle</span><span class="h2" aria-hidden="true">Pocoyo lifestyle</span><span class="h2" aria-hidden="true">Pocoyo lifestyle</span></div></div>
-<div class="pj-h"><p class="g"><span>Animaj</span><span>Lifestyle</span></p><button type="button" class="pill" aria-expanded="false" data-t="Cerrar">Leer el caso</button></div>
-<div class="case" hidden><p>Dirigí y generé con IA toda la fotografía lifestyle: cada colección puesta en bebés y niños pequeños, con la misma luz, sets, casting y mundo de color en toda la guía.</p></div>
-<div class="strip"><figure><img src="../img/labs/ai/pcy-p49_01.webp" alt="Pocoyo lifestyle" width="1024" height="1450" style="--r:0.7062" loading="lazy" decoding="async"></figure><figure><img src="../img/labs/ai/pcy1.webp" alt="Pocoyo lifestyle" width="1060" height="1484" style="--r:0.7143" loading="lazy" decoding="async"></figure><figure><img src="../img/labs/ai/pcy-p65_01.webp" alt="Pocoyo lifestyle" width="1100" height="1375" style="--r:0.8000" loading="lazy" decoding="async"></figure><figure><img src="../img/labs/ai/pcy7.webp" alt="Pocoyo lifestyle" width="1063" height="1480" style="--r:0.7182" loading="lazy" decoding="async"></figure><figure><img src="../img/labs/ai/pcy-p63_01.webp" alt="Pocoyo lifestyle" width="1100" height="1311" style="--r:0.8391" loading="lazy" decoding="async"></figure><figure><img src="../img/labs/ai/pcy6.webp" alt="Pocoyo lifestyle" width="1000" height="1500" style="--r:0.6667" loading="lazy" decoding="async"></figure><figure><img src="../img/labs/ai/pcy-p71_01.webp" alt="Pocoyo lifestyle" width="1024" height="1482" style="--r:0.6910" loading="lazy" decoding="async"></figure><figure><img src="../img/labs/ai/pcy8.webp" alt="Pocoyo lifestyle" width="1050" height="1498" style="--r:0.7009" loading="lazy" decoding="async"></figure><figure><img src="../img/labs/ai/pcy2.webp" alt="Pocoyo lifestyle" width="1077" height="1460" style="--r:0.7377" loading="lazy" decoding="async"></figure><figure><img src="../img/labs/ai/pcy-p33_01.webp" alt="Pocoyo lifestyle" width="1058" height="1500" style="--r:0.7053" loading="lazy" decoding="async"></figure><figure><img src="../img/labs/ai/pcy-p73_01.webp" alt="Pocoyo lifestyle" width="1088" height="1446" style="--r:0.7524" loading="lazy" decoding="async"></figure><figure><img src="../img/labs/ai/pcy5.webp" alt="Pocoyo lifestyle" width="859" height="1024" style="--r:0.8389" loading="lazy" decoding="async"></figure><figure><img src="../img/labs/ai/pcy0.webp" alt="Pocoyo lifestyle" width="843" height="1120" style="--r:0.7527" loading="lazy" decoding="async"></figure></div>
-<div class="snav"><i class="sbar"><b></b></i><span class="sn">01 / 13</span><button type="button" class="sc prev" aria-label="Anterior" disabled></button><button type="button" class="sc next" aria-label="Siguiente"></button></div>
-</section>
-<section class="pj"><h2 class="vh">Pocoyo producto</h2><div class="ttl"><div style="--t:34.0s"><span class="h2" aria-hidden="true">Pocoyo producto</span><span class="h2" aria-hidden="true">Pocoyo producto</span><span class="h2" aria-hidden="true">Pocoyo producto</span><span class="h2" aria-hidden="true">Pocoyo producto</span><span class="h2" aria-hidden="true">Pocoyo producto</span><span class="h2" aria-hidden="true">Pocoyo producto</span><span class="h2" aria-hidden="true">Pocoyo producto</span><span class="h2" aria-hidden="true">Pocoyo producto</span></div></div>
-<div class="pj-h"><p class="g"><span>Animaj</span><span>Producto</span></p><button type="button" class="pill" aria-expanded="false" data-t="Cerrar">Leer el caso</button></div>
-<div class="case" hidden><p>Generé y dirigí cada producto con IA, siguiendo los patrones y las historias de color de la guía y manteniendo coherentes la escala, los materiales y la luz.</p></div>
-<div class="strip"><figure><img src="../img/labs/ai/pcy-p68_01.webp" alt="Pocoyo producto" width="1000" height="1500" style="--r:0.6667" loading="lazy" decoding="async"></figure><figure><img src="../img/labs/ai/pcy12.webp" alt="Pocoyo producto" width="1058" height="1500" style="--r:0.7053" loading="lazy" decoding="async"></figure><figure><img src="../img/labs/ai/pcy17.webp" alt="Pocoyo producto" width="1054" height="1493" style="--r:0.7060" loading="lazy" decoding="async"></figure><figure><img src="../img/labs/ai/pcy18.webp" alt="Pocoyo producto" width="1024" height="1447" style="--r:0.7077" loading="lazy" decoding="async"></figure><figure><img src="../img/labs/ai/pcy10.webp" alt="Pocoyo producto" width="1121" height="1403" style="--r:0.7990" loading="lazy" decoding="async"></figure><figure><img src="../img/labs/ai/pcy13.webp" alt="Pocoyo producto" width="1024" height="1450" style="--r:0.7062" loading="lazy" decoding="async"></figure><figure><img src="../img/labs/ai/pcy15.webp" alt="Pocoyo producto" width="1024" height="1280" style="--r:0.8000" loading="lazy" decoding="async"></figure><figure><img src="../img/labs/ai/pcy11.webp" alt="Pocoyo producto" width="1122" height="1402" style="--r:0.8003" loading="lazy" decoding="async"></figure><figure><img src="../img/labs/ai/pcy19.webp" alt="Pocoyo producto" width="917" height="1024" style="--r:0.8955" loading="lazy" decoding="async"></figure><figure><img src="../img/labs/ai/pcy-p51_01.webp" alt="Pocoyo producto" width="1054" height="1493" style="--r:0.7060" loading="lazy" decoding="async"></figure><figure><img src="../img/labs/ai/pcy-p61_01.webp" alt="Pocoyo producto" width="1024" height="1450" style="--r:0.7062" loading="lazy" decoding="async"></figure><figure><img src="../img/labs/ai/pcy-p64_01.webp" alt="Pocoyo producto" width="1100" height="1288" style="--r:0.8540" loading="lazy" decoding="async"></figure><figure><img src="../img/labs/ai/pcy-p72_01.webp" alt="Pocoyo producto" width="1000" height="1500" style="--r:0.6667" loading="lazy" decoding="async"></figure><figure><img src="../img/labs/ai/pcy-p55_01.webp" alt="Pocoyo producto" width="1000" height="1500" style="--r:0.6667" loading="lazy" decoding="async"></figure><figure><img src="../img/labs/ai/pcy-p25_01.webp" alt="Pocoyo producto" width="1024" height="1327" style="--r:0.7717" loading="lazy" decoding="async"></figure><figure><img src="../img/labs/ai/pcy-p35_01.webp" alt="Pocoyo producto" width="1100" height="1310" style="--r:0.8397" loading="lazy" decoding="async"></figure></div>
-<div class="snav"><i class="sbar"><b></b></i><span class="sn">01 / 16</span><button type="button" class="sc prev" aria-label="Anterior" disabled></button><button type="button" class="sc next" aria-label="Siguiente"></button></div>
-</section>
-<section class="pj alt"><h2 class="vh">Mondocar</h2><div class="ttl"><div style="--t:25.6s"><span class="h2" aria-hidden="true">Mondocar</span><span class="h2" aria-hidden="true">Mondocar</span><span class="h2" aria-hidden="true">Mondocar</span><span class="h2" aria-hidden="true">Mondocar</span><span class="h2" aria-hidden="true">Mondocar</span><span class="h2" aria-hidden="true">Mondocar</span><span class="h2" aria-hidden="true">Mondocar</span><span class="h2" aria-hidden="true">Mondocar</span></div></div>
-<div class="pj-h"><p class="g"><span>Mondocar</span><span>Campaña</span></p><button type="button" class="pill" aria-expanded="false" data-t="Cerrar">Leer el caso</button></div>
-<div class="case" hidden><p>Creé el concepto y generé cada escena con IA, respetando el modelo, el color y los detalles reales de cada coche, y la adapté a banners web, stories, posts y anuncios.</p></div>
-<div class="strip"><figure><img src="../img/labs/mdc/bm-banner.webp" alt="Mondocar" width="3264" height="1440" style="--r:2.2667" loading="lazy" decoding="async"></figure><figure><img src="../img/labs/mdc/h-mini-verde.webp" alt="Mondocar" width="1080" height="1350" style="--r:0.8000" loading="lazy" decoding="async"></figure><figure><img src="../img/labs/mdc/h-mini.webp" alt="Mondocar" width="1080" height="1350" style="--r:0.8000" loading="lazy" decoding="async"></figure><figure><img src="../img/labs/mdc/h-kia.webp" alt="Mondocar" width="1080" height="1350" style="--r:0.8000" loading="lazy" decoding="async"></figure><figure><img src="../img/labs/mdc/h-rojo.webp" alt="Mondocar" width="1122" height="1402" style="--r:0.8003" loading="lazy" decoding="async"></figure><figure><img src="../img/labs/mdc/ig01.webp" alt="Mondocar" width="1080" height="1350" style="--r:0.8000" loading="lazy" decoding="async"></figure><figure><img src="../img/labs/mdc/ig02.webp" alt="Mondocar" width="1080" height="1350" style="--r:0.8000" loading="lazy" decoding="async"></figure><figure><img src="../img/labs/mdc/ig03.webp" alt="Mondocar" width="1080" height="1350" style="--r:0.8000" loading="lazy" decoding="async"></figure><figure><img src="../img/labs/mdc/ig04.webp" alt="Mondocar" width="1080" height="1350" style="--r:0.8000" loading="lazy" decoding="async"></figure><figure><img src="../img/labs/mdc/ig05.webp" alt="Mondocar" width="1080" height="1350" style="--r:0.8000" loading="lazy" decoding="async"></figure><figure><img src="../img/labs/mdc/ig06.webp" alt="Mondocar" width="1080" height="1350" style="--r:0.8000" loading="lazy" decoding="async"></figure><figure><img src="../img/labs/mdc/ig07.webp" alt="Mondocar" width="1080" height="1350" style="--r:0.8000" loading="lazy" decoding="async"></figure><figure><img src="../img/labs/mdc/ig08.webp" alt="Mondocar" width="1080" height="1350" style="--r:0.8000" loading="lazy" decoding="async"></figure><figure><img src="../img/labs/ai/fig_c.webp" alt="Mondocar" width="1080" height="1350" style="--r:0.8000" loading="lazy" decoding="async"></figure><figure><img src="../img/labs/ai/f_abre.webp" alt="Mondocar" width="1080" height="1350" style="--r:0.8000" loading="lazy" decoding="async"></figure><figure><img src="../img/labs/ai/fig_a1.webp" alt="Mondocar" width="1080" height="1350" style="--r:0.8000" loading="lazy" decoding="async"></figure></div>
-<div class="snav"><i class="sbar"><b></b></i><span class="sn">01 / 16</span><button type="button" class="sc prev" aria-label="Anterior" disabled></button><button type="button" class="sc next" aria-label="Siguiente"></button></div>
-</section>
-<section class="pj"><h2 class="vh">UNIR</h2><div class="ttl"><div style="--t:20.8s"><span class="h2" aria-hidden="true">UNIR</span><span class="h2" aria-hidden="true">UNIR</span><span class="h2" aria-hidden="true">UNIR</span><span class="h2" aria-hidden="true">UNIR</span><span class="h2" aria-hidden="true">UNIR</span><span class="h2" aria-hidden="true">UNIR</span><span class="h2" aria-hidden="true">UNIR</span><span class="h2" aria-hidden="true">UNIR</span></div></div>
-<div class="pj-h"><p class="g"><span>UNIR</span><span>A escala</span></p><button type="button" class="pill" aria-expanded="false" data-t="Cerrar">Leer el caso</button></div>
-<div class="case" hidden><p>Unas 2.000 portadas de titulaciones salidas de un flujo de generación que construí en Magnific, con variantes de género y nacionalidad que mantienen idénticos el encuadre, la mirada y la expresión.</p></div>
-<div class="strip"><figure><img src="../img/labs/ai/un37.webp" alt="UNIR" width="1500" height="844" style="--r:1.7773" loading="lazy" decoding="async"></figure><figure><img src="../img/labs/ai/un41.webp" alt="UNIR" width="1500" height="844" style="--r:1.7773" loading="lazy" decoding="async"></figure><figure><img src="../img/labs/ai/un39.webp" alt="UNIR" width="1500" height="844" style="--r:1.7773" loading="lazy" decoding="async"></figure><figure><img src="../img/labs/ai/un43.webp" alt="UNIR" width="1500" height="844" style="--r:1.7773" loading="lazy" decoding="async"></figure><figure><img src="../img/labs/ai/un46.webp" alt="UNIR" width="1500" height="844" style="--r:1.7773" loading="lazy" decoding="async"></figure><figure><img src="../img/labs/ai/un44.webp" alt="UNIR" width="1500" height="844" style="--r:1.7773" loading="lazy" decoding="async"></figure></div>
-<div class="snav"><i class="sbar"><b></b></i><span class="sn">01 / 06</span><button type="button" class="sc prev" aria-label="Anterior" disabled></button><button type="button" class="sc next" aria-label="Siguiente"></button></div>
-</section>
+<!--sh--><header class="sh" id="sh"><a class="sh-back" href="../es/" aria-label="Volver" onclick="if(document.referrer.indexOf(location.origin)===0&&history.length>1){history.back();return false}"></a><a class="sh-logo" href="../es/" aria-label="JNPR® Club, inicio"><img src="../img/jnpr-wordmark.svg" alt="JNPR®" width="661" height="163"></a><button type="button" class="sh-btn" aria-expanded="false" aria-controls="shnav">Menú</button><nav id="shnav"><a href="../portafolio/">Portafolio</a><a href="../es/#labs">Lab IA</a><a href="/webs/">Webs <em>Servicio · 01</em></a><a href="/diseno-de-marca/">Diseño de marca <em>Servicio · 02</em></a><a href="/fotografia-ia/">Fotografía con IA <em>Servicio · 03</em></a><a href="/sobre-mi/">Sobre mí</a><a href="#contacto">Contacto</a><a href="../cv/Mariana-Ortega_CV.pdf" target="_blank" rel="noopener">CV</a><a class="lang" href="../ai-photography/" hreflang="en">EN</a></nav></header><script>(()=>{const h=document.getElementById("sh"),b=h.querySelector(".sh-btn"),n=h.querySelector("nav"),R=document.documentElement;n.querySelectorAll("a").forEach((a,i)=>a.style.setProperty("--i",i+1));const s=o=>{if(o){const r=b.getBoundingClientRect(),q=h.getBoundingClientRect();h.style.setProperty("--shb",q.height+"px");n.style.setProperty("--mx",r.left+r.width/2+"px");n.style.setProperty("--my",r.top-q.top+r.height/2-q.height+"px");n.scrollTop=0}h.classList.toggle("open",o);R.classList.toggle("sh-lock",o);b.setAttribute("aria-expanded",o)};b.onclick=()=>s(!h.classList.contains("open"));n.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>s(false)));addEventListener("keydown",e=>{if(e.key==="Escape"&&h.classList.contains("open"))s(false)})})()</script><!--/sh-->
+<main class="edp">
+<section class="ed-hero"><div class="in"><h1>Fotografía<br><span class="nw">con IA<img class="ed-ast" src="../img/ast/chrome.webp" alt="" width="341" height="360"></span></h1></div></section>
+<section class="ed"><div class="in"><h2>Casos destacados</h2><p class="gsub">La historia completa, del brief a la última imagen.</p><div class="feat"><a class="fc" href="/guia-pocoyo/"><span><img src="../img/labs/ai/pcy3.webp" alt="Pocoyo Early Years" loading="lazy"></span><b>Pocoyo Early Years</b><small>Animaj · fotografía con IA para la guía de 80 páginas</small><i>Ver la guía</i></a><a class="fc" href="/caso-same-night/"><span><img src="../img/sq/samenight-case/samenight.webp" alt="Same Night" loading="lazy"></span><b>Same Night</b><small>InteractiveAI · comercial de 30 segundos con IA</small><i>Ver el caso</i></a></div></div></section>
+<section class="ed bl"><div class="in"><h2>Todos los proyectos</h2><p class="gsub">Toca un proyecto para ver todas sus piezas.</p><div class="glg" style="--c:4;margin-top:32px"><button class="gli" type="button" data-p="lab0" aria-label="Fotografía lifestyle con IA, ver todas las piezas"><span><img src="../img/labs/ai/pcy3.webp" alt="" loading="lazy" decoding="async"></span><b>Fotografía lifestyle con IA</b><small>17 piezas</small></button><button class="gli" type="button" data-p="lab1" aria-label="Fotografía de producto con IA, ver todas las piezas"><span><img src="../img/labs/ai/pcy-p68_01.webp" alt="" loading="lazy" decoding="async"></span><b>Fotografía de producto con IA</b><small>20 piezas</small></button><button class="gli" type="button" data-p="lab2" aria-label="Black Month, ver todas las piezas"><span><img src="../img/labs/mdc/r09.webp" alt="" loading="lazy" decoding="async"></span><b>Black Month</b><small>2 piezas</small></button><button class="gli" type="button" data-p="lab3" aria-label="Halloween, ver todas las piezas"><span><img src="../img/labs/mdc/h-mini-verde.webp" alt="" loading="lazy" decoding="async"></span><b>Halloween</b><small>4 piezas</small></button><button class="gli" type="button" data-p="lab4" aria-label="UNIR: titulaciones a escala, ver todas las piezas"><span><img src="../img/labs/ai/un37.webp" alt="" loading="lazy" decoding="async"></span><b>UNIR: titulaciones a escala</b><small>6 piezas</small></button><button class="gli" type="button" data-p="lab5" aria-label="Telo: de foto a personaje, ver todas las piezas"><span><img src="../img/labs/ai/telo47.webp" alt="" loading="lazy" decoding="async"></span><b>Telo: de foto a personaje</b><small>1 pieza</small></button></div></div></section>
+<section class="ed-end"><p>¿Quieres imágenes que se vean de tu marca?</p><a href="#contacto">Hablemos</a></section>
 </main>
+<div class="pv" id="pv" hidden role="dialog" aria-modal="true"><button class="x" type="button" aria-label="Cerrar">✕</button><div class="in"><h3></h3><p class="cl"></p><div class="tx"></div><div class="glg" style="--c:3;margin-top:28px"></div></div></div>
+<div class="lbx" id="lbx" hidden><button class="x" type="button" aria-label="Cerrar">✕</button><div class="lbc"></div></div>
 <script>
-document.querySelectorAll('.pill[aria-expanded]').forEach(b=>b.onclick=()=>{const c=b.closest('.pj').querySelector('.case'),o=c.hidden;c.hidden=!o;b.setAttribute('aria-expanded',o);[b.textContent,b.dataset.t]=[b.dataset.t,b.textContent]});
-document.querySelectorAll('.strip').forEach(s=>{let x0=0,l0=0,down=false,moved=false;
-s.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;down=true;moved=false;x0=e.clientX;l0=s.scrollLeft;e.preventDefault()});
-addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-x0;if(Math.abs(dx)>4){moved=true;s.classList.add('drag')}s.scrollLeft=l0-dx});
-addEventListener('pointerup',()=>{if(!down)return;down=false;s.classList.remove('drag')});
-s.addEventListener('click',e=>{if(moved)e.preventDefault()},true)});
-document.querySelectorAll('.pj').forEach(sec=>{const st=sec.querySelector('.strip'),nv=sec.querySelector('.snav');if(!nv)return;
-const fs=[...st.children],n=fs.length,z=x=>String(x).padStart(2,'0'),pl=()=>parseFloat(getComputedStyle(st).paddingLeft);
-const idx=()=>{const x=st.scrollLeft+2;let k=0;fs.forEach((f,j)=>{if(f.offsetLeft-st.offsetLeft-pl()<=x)k=j});return st.scrollLeft+st.clientWidth>=st.scrollWidth-4?n-1:k};
-const fit=()=>{if(!matchMedia('(max-width: 760px)').matches){st.style.height='';return}const cs=getComputedStyle(st);st.style.height=(fs[idx()].offsetHeight+parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom))+'px'};
-let ft;st.addEventListener('scroll',()=>{clearTimeout(ft);ft=setTimeout(fit,90)},{passive:true});st.addEventListener('load',fit,true);addEventListener('resize',fit,{passive:true});fit();
-const up=()=>{const k=idx();nv.querySelector('.sn').textContent=z(k+1)+' / '+z(n);nv.querySelector('.sbar b').style.width=((k+1)/n*100)+'%';nv.querySelector('.prev').disabled=k===0;nv.querySelector('.next').disabled=k===n-1};
-const to=d=>{const k=Math.max(0,Math.min(n-1,idx()+d));st.scrollTo({left:fs[k].offsetLeft-st.offsetLeft-pl(),behavior:'smooth'})};
-nv.querySelector('.prev').onclick=()=>to(-1);nv.querySelector('.next').onclick=()=>to(1);
-st.addEventListener('scroll',up,{passive:true});addEventListener('resize',up,{passive:true});up()});
+(()=>{const D={"lab0": {"n": "Fotografía lifestyle con IA", "c": "Pocoyo · Early Years (0–3) · Animaj", "t": ["Dirigí y generé con IA toda la fotografía lifestyle: cada colección puesta en bebés y niños pequeños, con la misma luz, sets, casting y mundo de color en toda la guía."], "i": ["img/labs/ai/pcy3.webp", "img/labs/ai/pcy1.webp", "img/labs/ai/pcy4.webp", "img/labs/ai/pcy7.webp", "img/labs/ai/pcy5.webp", "img/labs/ai/pcy9.webp", "img/labs/ai/pcy2.webp", "img/labs/ai/pcy8.webp", "img/labs/ai/pcy6.webp", "img/labs/ai/pcy-p33_01.webp", "img/labs/ai/pcy-p23_02.webp", "img/labs/ai/pcy-p49_01.webp", "img/labs/ai/pcy-p65_01.webp", "img/labs/ai/pcy-p67_02.webp", "img/labs/ai/pcy-p71_01.webp", "img/labs/ai/pcy-p73_01.webp", "img/labs/ai/pcy-p63_01.webp"], "u": ""}, "lab1": {"n": "Fotografía de producto con IA", "c": "Pocoyo · Early Years (0–3) · Animaj", "t": ["Generé y dirigí cada producto con IA, siguiendo los patrones y las historias de color de la guía y manteniendo coherentes la escala, los materiales y la luz."], "i": ["img/labs/ai/pcy-p68_01.webp", "img/labs/ai/pcy12.webp", "img/labs/ai/pcy17.webp", "img/labs/ai/pcy18.webp", "img/labs/ai/pcy10.webp", "img/labs/ai/pcy24.webp", "img/labs/ai/pcy25.webp", "img/labs/ai/pcy20.webp", "img/labs/ai/pcy28.webp", "img/labs/ai/pcy13.webp", "img/labs/ai/pcy15.webp", "img/labs/ai/pcy11.webp", "img/labs/ai/pcy19.webp", "img/labs/ai/pcy-p25_01.webp", "img/labs/ai/pcy-p35_01.webp", "img/labs/ai/pcy-p51_01.webp", "img/labs/ai/pcy-p55_01.webp", "img/labs/ai/pcy-p61_01.webp", "img/labs/ai/pcy-p64_01.webp", "img/labs/ai/pcy-p72_01.webp"], "u": ""}, "lab2": {"n": "Black Month", "c": "Mondocar · Campaña Q4 2026", "t": ["Creé el concepto y generé cada escena con IA, respetando el modelo, el color y los detalles reales de cada coche, y la adapté a banners web, stories, posts y anuncios."], "i": ["img/labs/mdc/r09.webp", "img/labs/mdc/bm-3posts.webp"], "u": ""}, "lab3": {"n": "Halloween", "c": "Mondocar · Campaña Q4 2026", "t": ["Un mundo oscuro y cinematográfico para web, anuncios en redes e Instagram, con el mismo sistema para cada coche."], "i": ["img/labs/mdc/h-mini-verde.webp", "img/labs/mdc/h-mini.webp", "img/labs/mdc/h-kia.webp", "img/labs/mdc/h-rojo.webp"], "u": ""}, "lab4": {"n": "UNIR: titulaciones a escala", "c": "UNIR · Imágenes de titulaciones para España y Latinoamérica", "t": ["Unas 2.000 portadas de titulaciones salidas de un flujo de generación que construí en Magnific, con variantes de género y nacionalidad que mantienen idénticos el encuadre, la mirada y la expresión."], "i": ["img/labs/ai/un37.webp", "img/labs/ai/un41.webp", "img/labs/ai/un39.webp", "img/labs/ai/un43.webp", "img/labs/ai/un46.webp", "img/labs/ai/un44.webp"], "u": ""}, "lab5": {"n": "Telo: de foto a personaje", "c": "TLOW · Marca propia", "t": ["Foto real, personaje de fieltro y hoja de personaje completa. Descarté el primer vídeo con IA porque cambiaba a Telo: la herramienta genera, la diseñadora decide qué está bien."], "i": ["img/labs/ai/telo47.webp"], "u": ""}};
+const pv=document.getElementById('pv'),L=document.getElementById('lbx'),C=L.querySelector('.lbc'),g=pv.querySelector('.glg');
+const lb=u=>{C.innerHTML='<img src="../'+u+'" alt="">';L.hidden=false;L.querySelector('.x').focus()};
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const p=D[b.dataset.p];pv.querySelector('h3').textContent=p.n;pv.querySelector('.cl').textContent=p.c;pv.querySelector('.tx').innerHTML=p.t.map(t=>'<p>'+t+'</p>').join('')+(p.u?'<p><a class="vs" href="'+p.u+'" target="_blank" rel="noopener">Visita la web</a></p>':'');
+ {const n=p.i.length;g.style.setProperty('--c',n<=2?n:n==4?2:n%3==1?4:3)}
+ g.innerHTML=p.i.map((u,k)=>'<button class="gli" type="button" data-u="'+u+'" aria-label="Pieza '+(k+1)+', tamaño completo"><span><img src="../'+u+'" alt="" loading="lazy"></span></button>').join('');
+ g.querySelectorAll('[data-u]').forEach(x=>x.onclick=()=>lb(x.dataset.u));pv.hidden=false;pv.scrollTop=0;document.body.style.overflow='hidden';pv.querySelector('.x').focus()});
+const cp=()=>{pv.hidden=true;document.body.style.overflow=''},cl=()=>{L.hidden=true;C.innerHTML=''};
+pv.querySelector('.x').onclick=cp;L.querySelector('.x').onclick=cl;L.onclick=e=>{if(e.target===L)cl()};
+document.querySelectorAll('.ed [data-u]').forEach(x=>x.onclick=()=>lb(x.dataset.u));
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!L.hidden)cl();else if(!pv.hidden)cp()});})();
 </script>
+
 <script src="../analytics.js?v=3011" defer></script>
 <!--sf--><footer class="sf" id="contacto"><a class="sf-brand" href="../es/" aria-label="JNPR® Club, inicio"></a><h2>Trabajemos juntos.</h2><div class="sf-doors"><a class="cta" href="mailto:mariana.jnprclub@gmail.com?subject=Trabajar%20contigo">Contrátame</a><a class="cta" href="mailto:mariana.jnprclub@gmail.com?subject=Mi%20web">Consigue tu web</a><a class="sf-in" href="https://www.linkedin.com/in/mariana-ortega-cardenas" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.83v1.54h.05c.53-1 1.84-2.06 3.79-2.06 4.05 0 4.83 2.67 4.83 6.13V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg></a></div><a class="sf-mail" href="mailto:mariana.jnprclub@gmail.com">mariana.jnprclub@gmail.com</a><div class="sf-fine"><span>© 2026 JNPR® Club · Madrid</span><a href="/aviso-legal/">Aviso legal</a><a href="/privacidad/">Privacidad</a><a href="/politica-de-cookies/">Cookies</a><a href="../es/">jnpr-club.com</a></div></footer><!--/sf-->
 </body>
