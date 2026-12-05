@@ -72,3 +72,19 @@ html.sh-lock .sh { position: fixed; top: 0; left: 0; right: 0; }
 /* 05/12: footer fine print readable and in one clean row group */
 .sf-fine { justify-content: flex-start; gap: 8px 24px; font-size: 12px; }
 .sf-fine span { flex-basis: 100%; }
+
+/* 05/12: menu items on one line on the phone; the button turns into an X when open */
+@media (max-width: 760px) { .sh nav a { font-size: min(8vw, 36px) !important; white-space: nowrap; } }
+.sh.open .sh-btn { background: none !important; position: relative; }
+.sh.open .sh-btn::before, .sh.open .sh-btn::after { content: ""; position: absolute; left: 50%; top: 50%; width: 16px; height: 1.5px; background: currentColor; transform: translate(-50%, -50%) rotate(45deg); }
+.sh.open .sh-btn::after { transform: translate(-50%, -50%) rotate(-45deg); }
+
+/* 05/12 Mariana chose B: menu in two groups (Work, Studio), medium size, small footer row */
+.sh nav { gap: 0 !important; }
+.sh nav a { display: block !important; font-size: clamp(22px, 6.2vw, 40px) !important; line-height: 1.05 !important; padding: 8px 0 !important; border: 0 !important; white-space: nowrap; }
+.sh nav .mk { font: 11px 'MW', system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; opacity: .75; margin: 40px 0 8px; color: #FCFCFC; }
+.sh nav .mk:first-child { margin-top: 0; }
+.sh nav .mfoot { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 0; padding-top: 48px; }
+.sh nav .mfoot a { font-size: 11px !important; letter-spacing: .14em; padding: 0 !important; }
+.sh nav .mfoot .lang { margin-left: auto; padding: 0 !important; border: 0; }
+.sh nav .mk { opacity: 0; transition: opacity .2s ease; } .sh.open nav .mk { opacity: .75; transition: opacity .48s ease .16s; }
