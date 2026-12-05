@@ -1725,12 +1725,21 @@
   html[data-side="B"], html[data-side="B"] body { background: #9B7EEA !important; }
   .ml, .ml * { --red: #9B7EEA; }
   .ml { background-image: linear-gradient(rgb(155 126 234 / .72), rgb(155 126 234 / .72)), url(img/papel-morado.webp) !important; background-size: auto, 627px !important; }
-  /* Labs categories: clear, tappable pills */
-  .ml-list { display: flex !important; flex-wrap: wrap; gap: 10px; }
+  /* 05/12: Labs categories use the same channel list as Motion (rows on desktop, swipe cards on phone) */
+  .ml-list { display: flex !important; flex-direction: column; flex-wrap: nowrap; gap: 0; max-width: 440px; border-top: 1px solid rgb(252 252 252 / .35); }
   .ml-list li { opacity: 1 !important; }
-  .ml-list button { display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 18px; border: 1px solid rgb(252 252 252 / .7); border-radius: 999px; font-size: 13px; letter-spacing: .08em; transition: background .2s, color .2s; }
-  .ml-list button::before { content: attr(data-n); font-size: 10px; opacity: .75; }
-  .ml-list li.on button, .ml-list button:hover { background: var(--w); color: #9B7EEA; border-color: var(--w); }
+  .ml-list button { box-sizing: border-box; display: grid; grid-template-columns: 2.6em 1fr; column-gap: 12px; align-items: baseline; width: 100%; padding: 12px 8px; border-bottom: 1px solid rgb(252 252 252 / .35); font-size: clamp(14px, 1.15vw, 17px); letter-spacing: .04em; opacity: .62; transition: opacity .2s, background .3s, color .3s, border-color .3s; -webkit-tap-highlight-color: transparent; }
+  .ml-list button::before { content: attr(data-n); font-family: inherit; font-size: 11px; letter-spacing: .1em; }
+  .ml-list button:hover { opacity: 1; }
+  .ml-list li.on button { opacity: 1; background: var(--w); color: #9B7EEA; }
+  .ml-list li.on button::before { content: '● ' attr(data-n); }
+  @media (max-width: 760px) {
+    .ml-list { flex-direction: row; max-width: none; overflow-x: auto; border-top: 0; gap: 8px; scroll-snap-type: x mandatory; padding-bottom: 8px; scrollbar-width: none; -webkit-mask: linear-gradient(90deg, #000 80%, transparent); mask: linear-gradient(90deg, #000 80%, transparent); }
+    .ml-list::-webkit-scrollbar { display: none; }
+    .ml-list li { flex: none; }
+    .ml-list button { width: 42vw; grid-template-columns: 1fr; row-gap: 4px; padding: 10px 12px; border: 1px solid rgb(252 252 252 / .35); border-radius: 12px; font-size: 13px; scroll-snap-align: start; }
+    .ml-list li.on button { border-color: var(--w); }
+  }
   /* TV buttons carry their number */
   .ml-b::after { content: attr(data-n); position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); text-shadow: 0 1px 0 rgb(255 255 255 / .7); font-family: 'MW'; font-size: clamp(9px, .8vw, 12px); letter-spacing: .08em; color: #3a2a6a; pointer-events: none; }
   /* Mobile menu: one clear button, full-screen list */
@@ -2953,7 +2962,7 @@ html body .chromecta.cta-off, html body .chromecta.cta-wel, html body .chromecta
 (()=>{const c=document.querySelector('.chromecta');const rows=[...document.querySelectorAll('#services .wkeys, #glist, #more-r, .fgrid, .pf-go, .scrfs')];if(!c||!rows.length||!('IntersectionObserver' in window))return;const on=new Set();
 const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?on.add(e.target):on.delete(e.target));c.classList.toggle('cta-busy',on.size>0);},{rootMargin:'-82% 0px 0px 0px'});rows.forEach(r=>io.observe(r)); /* 11/11: only when the row reaches the bottom strip where Hire me sits */
 })();</script>
-<script src="analytics.js?v=0512h" defer></script>
+<script src="analytics.js?v=0512i" defer></script>
 <script>/* clean address: in-page links still scroll, but the #section never stays in the URL */
 (()=>{const strip=()=>{if(location.hash)history.replaceState(history.state,'',location.pathname+location.search);};
 addEventListener('hashchange',()=>setTimeout(strip,0));addEventListener('load',()=>setTimeout(strip,900));})();</script>

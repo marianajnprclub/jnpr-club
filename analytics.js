@@ -77,8 +77,8 @@
   }
 })();
 
-/* 05/12: haptics on every page. Android vibrates; iOS 18+ Safari ticks via a hidden switch.
-   One listener for all links and buttons; a 60 ms throttle avoids double ticks. */
+/* 05/12: haptics only on the chrome pieces (TV keys, walkman keys, Game Boy, silver pills).
+   Android vibrates; iOS 18+ Safari ticks via a hidden switch. A 60 ms throttle avoids double ticks. */
 window.jnprHaptic = window.jnprHaptic || (() => {
   let l, t = 0;
   const ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -97,7 +97,10 @@ window.jnprHaptic = window.jnprHaptic || (() => {
     } catch (e) {}
   };
 })();
+const CHROME = '.wkey,.kb,.scrfs,.ml-b,.chromecta,.wel-more,#dpad,.z';
 document.addEventListener('pointerdown', e => {
-  if (e.pointerType === 'mouse') return;
-  if (e.target.closest && e.target.closest('a,button,summary,select,[role=button],[role=tab],input[type=checkbox],input[type=radio]')) window.jnprHaptic(8);
+  if (e.pointerType === 'mouse' || !e.target.closest) return;
+  const el = e.target.closest('a,button,[role=button],' + CHROME);
+  if (!el) return;
+  if (el.matches(CHROME) || /pill-silver|chrome/.test(getComputedStyle(el).backgroundImage)) window.jnprHaptic(8);
 }, { capture: true, passive: true });
