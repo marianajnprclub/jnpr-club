@@ -262,6 +262,142 @@ td code { font-family: inherit; color: var(--red); white-space: nowrap; }
 .fc i { font-size: 13px !important; }
 /* 05/12 Mariana: the same card shadow as the home's «I lead teams» cards */
 .fc { box-shadow: 0 30px 60px -30px rgb(31 17 64 / .35), 0 4px 14px rgb(31 17 64 / .06); }
+/* 06/12 Mariana: clean system. 8-grid spacing, grey text, one card = image + name + one grey line, aligned grids */
+.edp { --sec:96px; --t2c:32px; --gap:24px; --row:48px; --ink:#1F1140; --gr:#6E6660; }
+@media (max-width:760px){ .edp { --sec:64px; --t2c:24px; --gap:16px; --row:32px; } }
+.edp .ed { padding: var(--sec) var(--pad) !important; }
+.edp .ed .in { max-width: 1240px; }
+.edp .ed h2 { margin: 0; }
+.edp .ed .gsub { color: var(--gr); margin: 16px 0 0; max-width: 640px; font-size: 18px; line-height: 1.5; }
+.edp .ed.bl .gsub { color: #3F3A47; }
+.edp .feat, .edp .glg { margin-top: var(--t2c) !important; }
+/* featured cases: no frame, no inner box. The image is the card */
+.edp .feat { gap: var(--row) var(--gap); }
+.edp .fc { all: unset; display: flex; flex-direction: column; cursor: pointer; }
+.edp .fc span { display: block; height: auto; aspect-ratio: 4/3; padding: 0; background: #EDEAE6; border-radius: 24px; overflow: hidden; box-shadow: 0 30px 60px -30px rgb(31 17 64 / .35), 0 4px 14px rgb(31 17 64 / .06); }
+.edp .fc span img { display: block; width: 100%; height: 100%; max-width: none; max-height: none; object-fit: cover; border-radius: 0; transition: transform .4s; }
+.edp .fc:hover span img { transform: scale(1.03); }
+.edp .fc:focus-visible span { outline: 2px solid var(--r); outline-offset: 4px; }
+.edp .fc b { margin-top: 24px; padding: 0; font-family: 'MW'; font-weight: 400; text-transform: uppercase; color: var(--r); font-size: clamp(24px, 2.2vw, 32px); line-height: 1; }
+.edp .fc small { margin-top: 8px; padding: 0; color: var(--gr); font-size: 18px !important; line-height: 1.5; }
+.edp .fc i { margin: 16px 0 0; padding: 16px 24px; line-height: 16px; font-size: 13px !important; }
+/* all projects: the same tile for every project, 4 / 3 / 2 columns */
+.edp .glg { display: grid !important; columns: auto !important; grid-template-columns: repeat(var(--c,4), minmax(0,1fr)); gap: var(--row) var(--gap); }
+@media (max-width:1000px){ .edp .glg { grid-template-columns: repeat(3, minmax(0,1fr)); } }
+@media (max-width:760px){ .edp .glg { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+.edp .glg .gli { margin: 0 !important; grid-column: auto !important; display: flex !important; flex-direction: column; justify-content: flex-start; align-items: stretch; }
+.edp .glg .gli span { aspect-ratio: 1/1 !important; border-radius: 24px !important; overflow: hidden !important; background: #EDEAE6 !important; box-shadow: 0 30px 60px -30px rgb(31 17 64 / .35), 0 4px 14px rgb(31 17 64 / .06); }
+.edp .glg.webs .gli span { aspect-ratio: 4/3 !important; }
+.edp .glg .gli span img { width: 100% !important; height: 100% !important; object-fit: cover; border-radius: 0 !important; box-shadow: none !important; }
+.edp .glg .gli:hover span img { transform: scale(1.03); transition: transform .4s; }
+.edp .glg .gli b { margin-top: 16px; color: var(--ink); font-size: 20px !important; line-height: 1.3; font-weight: 500; }
+.edp .glg .gli small { margin-top: 4px; color: var(--gr); }
+.edp .ed.bl .glg .gli small { color: #3F3A47; }
+@media (max-width:760px){ .edp .glg .gli b { font-size: 18px !important; } }
+/* 06/12 Mariana: all projects on white like the featured cases, no line under the title */
+.edp .ed.bl { background: var(--w); padding-top: 0 !important; }
+.edp .ed.bl .gsub { display: none; }
+.edp .ed.bl .glg .gli small { color: var(--gr); }
+/* 06/12 Mariana: no cropping. Every image keeps its real shape, no frame or background around it */
+.edp .fc span { aspect-ratio: auto; background: none; }
+.edp .fc span img { height: auto; object-fit: initial; }
+.edp .glg { display: block !important; columns: var(--c,4) 220px !important; column-gap: var(--gap); }
+.edp .glg .gli { break-inside: avoid; margin: 0 0 var(--row) !important; width: 100%; }
+.edp .glg .gli span, .edp .glg.webs .gli span { aspect-ratio: auto !important; background: none !important; }
+.edp .glg .gli span img { height: auto !important; object-fit: initial; }
+@media (max-width:760px){ .edp .glg { columns: 2 !important; } }
+/* 06/12 Mariana: the case buttons sit on the same line */
+.edp .feat { align-items: stretch; }
+.edp .fc i { margin-top: auto !important; }
+.edp .fc small { margin-bottom: 24px; }
+/* 06/12 Mariana (premium): even grid. Each tile is a real piece in the page's common shape (chosen in build-specialty.py), quiet and aligned */
+.edp .glg { display: grid !important; columns: auto !important; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 56px 32px; }
+@media (max-width:1000px){ .edp .glg { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 40px 24px; } }
+@media (max-width:560px){ .edp .glg { grid-template-columns: minmax(0,1fr); gap: 40px; } }
+.edp .glg .gli { margin: 0 !important; }
+.edp .glg .gli span { aspect-ratio: var(--ar, 1.42) !important; border-radius: 16px !important; overflow: hidden !important; background: #F2F0ED !important; box-shadow: none !important; }
+.edp .glg .gli span img { width: 100% !important; height: 100% !important; object-fit: cover; border-radius: 0 !important; box-shadow: none !important; transition: transform .6s cubic-bezier(.2,.7,.2,1) !important; }
+.edp .glg .gli:hover span img { transform: scale(1.04) !important; }
+.edp .glg .gli b { margin-top: 16px; font-size: 18px !important; font-weight: 500; color: var(--ink); line-height: 1.3; }
+.edp .glg .gli small { margin-top: 4px; font-size: 16px !important; color: var(--gr); }
+/* featured cases: one per row, image and text side by side, nothing cropped */
+.edp .feat, .edp .feat.f3 { display: grid; grid-template-columns: minmax(0,1fr); gap: 96px; }
+.edp .fc { display: grid !important; grid-template-columns: minmax(0,7fr) minmax(0,5fr); column-gap: 64px; align-items: center; }
+.edp .fc:nth-child(even) { grid-template-columns: minmax(0,5fr) minmax(0,7fr); }
+.edp .fc:nth-child(even) span { order: 2; }
+.edp .fc span { grid-row: 1 / span 3; border-radius: 16px; box-shadow: none; background: none; }
+.edp .fc:nth-child(even) span { grid-column: 2; }
+.edp .fc span img { border-radius: 16px; }
+.edp .fc b, .edp .fc small, .edp .fc i { grid-column: 2; align-self: end; }
+.edp .fc:nth-child(even) b, .edp .fc:nth-child(even) small, .edp .fc:nth-child(even) i { grid-column: 1; }
+.edp .fc b { margin: 0; font-size: clamp(28px, 3vw, 44px); align-self: end; }
+.edp .fc small { margin: 16px 0 0; align-self: start; }
+.edp .fc i { margin-top: 32px !important; align-self: start; justify-self: start; }
+.edp .fc span { max-height: 640px; }
+.edp .fc span img { max-height: 640px; width: auto; max-width: 100%; margin: 0 auto; }
+@media (max-width:760px){
+  .edp .feat, .edp .feat.f3 { gap: 64px; }
+  .edp .fc, .edp .fc:nth-child(even) { display: flex !important; flex-direction: column; }
+  .edp .fc span, .edp .fc:nth-child(even) span { order: 0; }
+  .edp .fc b { margin-top: 24px; font-size: 28px; }
+  .edp .fc small { margin-top: 8px; }
+  .edp .fc i { margin-top: 24px !important; }
+}
+/* text block centred next to the image, no gap before the button */
+@media (min-width:761px){
+  .edp .fc, .edp .fc:nth-child(even) { grid-template-rows: 1fr auto auto auto 1fr; }
+  .edp .fc span { grid-row: 1 / span 5 !important; }
+  .edp .fc b { grid-row: 2; } .edp .fc small { grid-row: 3; } .edp .fc i { grid-row: 4; }
+  .edp .fc:nth-child(odd) span img { margin: 0 auto 0 0; }
+  .edp .fc:nth-child(even) span img { margin: 0 0 0 auto; }
+}
+.edp .glg .gli { gap: 0 !important; }
+@media (max-width:760px){ .edp .fc span img { max-height: 480px; } }
+/* 06/12 Mariana (ordered, not big/small): featured cases are the same even tiles as the projects, two or three a row */
+.edp .feat, .edp .feat.f3 { display: grid !important; grid-template-columns: repeat(2, minmax(0,1fr)) !important; gap: 56px 32px !important; }
+.edp .feat.f3 { grid-template-columns: repeat(3, minmax(0,1fr)) !important; }
+.edp .fc, .edp .fc:nth-child(even) { display: flex !important; flex-direction: column; grid-template-columns: none !important; grid-template-rows: none !important; }
+.edp .fc span, .edp .fc:nth-child(even) span { order: 0 !important; grid-row: auto !important; max-height: none !important; aspect-ratio: var(--far, 1.42) !important; border-radius: 16px; overflow: hidden; background: #F2F0ED; }
+.edp .fc span img, .edp .fc:nth-child(odd) span img, .edp .fc:nth-child(even) span img { width: 100% !important; height: 100% !important; max-height: none !important; max-width: none !important; margin: 0 !important; object-fit: cover; border-radius: 0; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.edp .fc:hover span img { transform: scale(1.04); }
+.edp .fc b { margin: 16px 0 0 !important; font-family: inherit !important; text-transform: none !important; color: var(--ink) !important; font-size: 24px !important; font-weight: 500; line-height: 1.3; letter-spacing: 0; }
+.edp .fc small { margin: 4px 0 0 !important; font-size: 16px !important; }
+.edp .fc i { display: none !important; }
+@media (max-width:760px){ .edp .feat, .edp .feat.f3 { grid-template-columns: minmax(0,1fr) !important; gap: 40px !important; } .edp .fc b { font-size: 20px !important; } }
+.edp .fc b, .edp .fc small { align-self: stretch !important; text-align: left !important; justify-self: stretch !important; }
+/* 06/12 Mariana: nothing is ever cropped. Tiles take the picture's own shape; the covers she picks share one shape so the grid stays even */
+.edp .fc span, .edp .fc:nth-child(even) span, .edp .glg .gli span, .edp .glg.webs .gli span { aspect-ratio: auto !important; height: auto !important; background: none !important; }
+.edp .fc span img, .edp .fc:nth-child(odd) span img, .edp .fc:nth-child(even) span img, .edp .glg .gli span img { height: auto !important; object-fit: initial !important; }
+.edp .glg, .edp .feat { align-items: start !important; }
+/* 06/12 Mariana: featured cases in one row, all the same height; each keeps its own shape (nothing cropped) */
+@media (min-width:761px){
+  .edp .feat, .edp .feat.f3 { display: flex !important; gap: 32px !important; align-items: flex-start !important; }
+  .edp .fc, .edp .fc:nth-child(even) { flex: var(--a) 1 0; min-width: 0; }
+}
+/* 06/12 Mariana: projects in justified rows. Same height per row, every picture whole (no crop, no white frame added) */
+.edp .glg { display: flex !important; flex-wrap: wrap; gap: 48px 24px !important; }
+.edp .glg .gli { flex: var(--a) 1 calc(var(--a) * 240px); min-width: 0; }
+.edp .glg::after { content: ""; flex: 10 1 0; }
+@media (max-width:560px){ .edp .glg .gli { flex-basis: 100%; } }
+/* 06/12 Mariana: on desktop every project photo has the same height in every row; verticals stay vertical, nothing cropped, rows reach both edges */
+@media (min-width:761px){
+  .edp .glg { justify-content: flex-start; }
+  .edp .glg::after { display: none; }
+  .edp .glg .gli { flex: 0 0 auto !important; width: calc(var(--a) * var(--rh, 320px)); }
+  .edp .glg .gli span { height: var(--rh, 320px) !important; }
+  .edp .glg .gli span img { height: 100% !important; width: 100% !important; }
+}
+@media (min-width:761px) and (max-width:1100px){ .edp .glg { --rh: 240px; } }
+/* 06/12 handoff: Purah's 4:5 covers. Even grid 4/3/2, same shape everywhere, name in ink + grey line */
+/*cv*/.edp .glg.cv, .edp .feat.cv, .edp .feat.f3.cv { display: grid !important; grid-template-columns: repeat(4, minmax(0,1fr)) !important; gap: 48px 24px !important; align-items: start !important; }
+.edp .glg.cv::after { display: none; }
+.edp .glg.cv .gli, .edp .feat.cv .fc { width: auto !important; flex: none !important; grid-column: auto !important; }
+.edp .glg.cv .gli span, .edp .feat.cv .fc span { height: auto !important; aspect-ratio: 4/5 !important; border-radius: 16px !important; overflow: hidden !important; background: #F2F0ED !important; max-height: none !important; }
+.edp .glg.cv .gli span img, .edp .feat.cv .fc span img { width: 100% !important; height: 100% !important; object-fit: cover !important; margin: 0 !important; }
+.edp .glg.cv .gli b, .edp .feat.cv .fc b { margin: 16px 0 0 !important; font-size: 18px !important; font-weight: 500; color: var(--ink) !important; line-height: 1.3; }
+.edp .glg.cv .gli small, .edp .feat.cv .fc small { margin: 4px 0 0 !important; font-size: 16px !important; color: var(--gr) !important; }
+@media (max-width:1100px){ .edp .glg.cv, .edp .feat.cv, .edp .feat.f3.cv { grid-template-columns: repeat(3, minmax(0,1fr)) !important; } }
+@media (max-width:760px){ .edp .glg.cv, .edp .feat.cv, .edp .feat.f3.cv { grid-template-columns: repeat(2, minmax(0,1fr)) !important; gap: 32px 16px !important; } }
 </style>
 <!--seo--><meta name="robots" content="max-image-preview:large, max-snippet:-1">
 <link rel="alternate" hreflang="en" href="https://jnpr-club.com/editorial/">
@@ -285,8 +421,8 @@ td code { font-family: inherit; color: var(--red); white-space: nowrap; }
 <!--sh--><i class="tint-t" aria-hidden="true"></i><header class="sh" id="sh"><a class="sh-back" href="../" aria-label="Back" onclick="if(document.referrer.indexOf(location.origin)===0&&history.length>1){history.back();return false}"></a><a class="sh-logo" href="../" aria-label="JNPR® Club, home"><img src="../img/jnpr-wordmark.svg" alt="JNPR®" width="661" height="163"></a><a class="sh-lang" href="../diseno-editorial/" hreflang="es" lang="es">ES</a><button type="button" class="sh-btn" aria-expanded="false" aria-controls="shnav">Menu</button><nav id="shnav"><p class="mk">Work</p><a href="../work/" aria-current="page">Portfolio</a><a href="/branding/">Brand Design</a><a href="/web/">Web Design</a><a href="/editorial/">Editorial</a><a href="/campaigns/">Campaigns</a><a href="/ai-photography/">AI Photography</a><p class="mk">Studio</p><a href="../#labs">AI Lab</a><a href="/websites/">Websites</a><a href="/about/">About</a><a href="/the-club/">The Club</a><div class="mfoot"><a href="#contacto">Contact</a><a href="../cv/Mariana-Ortega_CV.pdf" target="_blank" rel="noopener">CV</a><a href="https://www.linkedin.com/in/mariana-ortega-cardenas" target="_blank" rel="noopener">LinkedIn</a><a class="lang" href="../diseno-editorial/" hreflang="es">ES</a></div></nav></header><script>(()=>{const h=document.getElementById("sh"),b=h.querySelector(".sh-btn"),n=h.querySelector("nav"),R=document.documentElement;n.querySelectorAll("a").forEach((a,i)=>a.style.setProperty("--i",i+1));const s=o=>{if(o){const r=b.getBoundingClientRect(),q=h.getBoundingClientRect();h.style.setProperty("--shb",q.height+"px");n.style.setProperty("--mx",r.left+r.width/2+"px");n.style.setProperty("--my",r.top-q.top+r.height/2-q.height+"px");n.scrollTop=0}h.classList.toggle("open",o);R.classList.toggle("sh-lock",o);b.setAttribute("aria-expanded",o)};b.onclick=()=>s(!h.classList.contains("open"));n.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>s(false)));addEventListener("keydown",e=>{if(e.key==="Escape"&&h.classList.contains("open"))s(false)})})()</script><!--/sh-->
 <main class="edp">
 <section class="ed-hero"><div class="in"><h1>Editorial<br><span class="nw">&amp; Packaging<img class="ed-ast" src="../img/ast/chrome.webp" alt="" width="341" height="360"></span></h1></div></section>
-<section class="ed"><div class="in"><h2>Featured cases</h2><p class="gsub">The full story of each project, from the idea to print.</p><div class="feat"><a class="fc" href="/pocoyo/"><span><img src="../img/p/pocoyo/01.webp" alt="Pocoyo Early Years style guide" loading="lazy"></span><b>Pocoyo Early Years style guide</b><small>Animaj · 80-page guide</small><i>Read the guide</i></a><a class="fc" href="/the-clarity-protocol/"><span><img src="../img/sq/clarity/01.webp" alt="The Clarity Protocol" loading="lazy"></span><b>The Clarity Protocol</b><small>Naming, brand, book and website</small><i>Read the case</i></a></div></div></section>
-<section class="ed bl"><div class="in"><h2>All the projects</h2><p class="gsub">Tap any project to see all its pieces.</p><div class="glg" style="--c:4;margin-top:32px"><button class="gli" type="button" data-p="argen" aria-label="Espacio Argén, see all pieces"><span><img src="../img/sq/argen/01.webp" alt="" loading="lazy" decoding="async"></span><b>Espacio Argén</b><small>7 pieces</small></button><button class="gli" type="button" data-p="nuevarevista" aria-label="Nueva Revista, see all pieces"><span><img src="../img/p/nuevarevista/01.jpg" alt="" loading="lazy" decoding="async"></span><b>Nueva Revista</b><small>1 piece</small></button><button class="gli" type="button" data-p="popeyes" aria-label="Popeyes, see all pieces"><span><img src="../img/p/popeyes/01.webp" alt="" loading="lazy" decoding="async"></span><b>Popeyes</b><small>6 pieces</small></button><button class="gli" type="button" data-p="dany" aria-label="Dany+, see all pieces"><span><img src="../img/p/dany/01.webp" alt="" loading="lazy" decoding="async"></span><b>Dany+</b><small>3 pieces</small></button><button class="gli" type="button" data-p="ucles" aria-label="Monasterio de Uclés, see all pieces"><span><img src="../img/p/ucles/01.webp" alt="" loading="lazy" decoding="async"></span><b>Monasterio de Uclés</b><small>5 pieces</small></button><button class="gli" type="button" data-p="benedetto" aria-label="Benedetto, see all pieces"><span><img src="../img/p/benedetto/01.webp" alt="" loading="lazy" decoding="async"></span><b>Benedetto</b><small>1 piece</small></button><button class="gli" type="button" data-p="editorial" aria-label="More print work, see all pieces"><span><img src="../img/sq/editorial/10.webp" alt="" loading="lazy" decoding="async"></span><b>More print work</b><small>22 pieces</small></button></div></div></section>
+<section class="ed"><div class="in"><h2>Featured cases</h2><p class="gsub">The full story of each project, from the idea to print.</p><div class="feat cv" style="--far:0.800"><a class="fc" href="/pocoyo/" style="--a:0.800"><span><img src="../img/cov/pocoyo-editorial.webp" alt="Pocoyo Early Years style guide" loading="lazy"></span><b>Pocoyo Early Years style guide</b><small>Animaj · 80-page guide</small><i>Read the guide</i></a><a class="fc" href="/the-clarity-protocol/" style="--a:0.800"><span><img src="../img/cov/the-clarity-protocol.webp" alt="The Clarity Protocol" loading="lazy"></span><b>The Clarity Protocol</b><small>Naming, brand, book and website</small><i>Read the case</i></a></div></div></section>
+<section class="ed bl"><div class="in"><h2>All the projects</h2><p class="gsub">Tap any project to see all its pieces.</p><div class="glg cv" style="--c:4;--ar:1.421;margin-top:32px"><button class="gli" type="button" data-p="argen" aria-label="Espacio Argén, see all pieces" style="--a:0.800"><span><img src="../img/cov/argen.webp" alt="" loading="lazy" decoding="async"></span><b>Espacio Argén</b><small>7 pieces</small></button><button class="gli" type="button" data-p="nuevarevista" aria-label="Nueva Revista, see all pieces" style="--a:0.800"><span><img src="../img/cov/nuevarevista.webp" alt="" loading="lazy" decoding="async"></span><b>Nueva Revista</b><small>1 piece</small></button><button class="gli" type="button" data-p="popeyes" aria-label="Popeyes, see all pieces" style="--a:0.800"><span><img src="../img/cov/popeyes.webp" alt="" loading="lazy" decoding="async"></span><b>Popeyes</b><small>6 pieces</small></button><button class="gli" type="button" data-p="dany" aria-label="Dany+, see all pieces" style="--a:0.800"><span><img src="../img/cov/dany.webp" alt="" loading="lazy" decoding="async"></span><b>Dany+</b><small>3 pieces</small></button><button class="gli" type="button" data-p="ucles" aria-label="Monasterio de Uclés, see all pieces" style="--a:0.800"><span><img src="../img/cov/ucles.webp" alt="" loading="lazy" decoding="async"></span><b>Monasterio de Uclés</b><small>5 pieces</small></button><button class="gli" type="button" data-p="benedetto" aria-label="Benedetto, see all pieces" style="--a:0.800"><span><img src="../img/cov/benedetto.webp" alt="" loading="lazy" decoding="async"></span><b>Benedetto</b><small>1 piece</small></button><button class="gli" type="button" data-p="editorial" aria-label="More print work, see all pieces" style="--a:0.800"><span><img src="../img/cov/editorial.webp" alt="" loading="lazy" decoding="async"></span><b>More print work</b><small>22 pieces</small></button></div></div></section>
 <section class="ed"><div class="in"><h2>Final files</h2><p class="gsub">The files that went to print, with bleed, crop marks, colour bars and dielines.</p><div class="glg" style="--c:4;margin-top:32px"><button class="gli" type="button" data-u="img/sq/af/fortuny-salon-japones.webp" aria-label="Fortuny · Salón Japonés menu, full size"><span><img src="../img/sq/af/fortuny-salon-japones.webp" alt="" loading="lazy" decoding="async"></span><b>Fortuny · Salón Japonés menu</b><small>2 A2 sheets · 594 × 420 mm</small></button><button class="gli" type="button" data-u="img/sq/af/fortuny-henriette.webp" aria-label="Fortuny · Henriette cocktail menu, full size"><span><img src="../img/sq/af/fortuny-henriette.webp" alt="" loading="lazy" decoding="async"></span><b>Fortuny · Henriette cocktail menu</b><small>4 panels</small></button><button class="gli" type="button" data-u="img/sq/af/fortuny-vinos.webp" aria-label="Fortuny · Wine list, full size"><span><img src="../img/sq/af/fortuny-vinos.webp" alt="" loading="lazy" decoding="async"></span><b>Fortuny · Wine list</b><small>Print-ready file</small></button><button class="gli" type="button" data-u="img/sq/af/peleteiro-poster.webp" aria-label="Colexio M. Peleteiro · Posters, full size"><span><img src="../img/sq/af/peleteiro-poster.webp" alt="" loading="lazy" decoding="async"></span><b>Colexio M. Peleteiro · Posters</b><small>A3 · 297 × 420 mm</small></button><button class="gli" type="button" data-u="img/sq/af/peleteiro-carpeta.webp" aria-label="Colexio M. Peleteiro · Folders, full size"><span><img src="../img/sq/af/peleteiro-carpeta.webp" alt="" loading="lazy" decoding="async"></span><b>Colexio M. Peleteiro · Folders</b><small>420 × 297 mm</small></button><button class="gli" type="button" data-u="img/sq/af/peleteiro-diptico.webp" aria-label="Colexio M. Peleteiro · Diptych, full size"><span><img src="../img/sq/af/peleteiro-diptico.webp" alt="" loading="lazy" decoding="async"></span><b>Colexio M. Peleteiro · Diptych</b><small>600 × 415 mm</small></button><button class="gli" type="button" data-u="img/sq/af/roamer-portada.webp" aria-label="The Roamer Project × ProArte · Catalogue, full size"><span><img src="../img/sq/af/roamer-portada.webp" alt="" loading="lazy" decoding="async"></span><b>The Roamer Project × ProArte · Catalogue</b><small>Front and back cover</small></button><button class="gli" type="button" data-u="img/sq/af/roamer-interior.webp" aria-label="The Roamer Project × ProArte · Catalogue, full size"><span><img src="../img/sq/af/roamer-interior.webp" alt="" loading="lazy" decoding="async"></span><b>The Roamer Project × ProArte · Catalogue</b><small>Artist page</small></button></div></div></section>
 <!--end:Have something that needs to be printed?-->
 </main>
