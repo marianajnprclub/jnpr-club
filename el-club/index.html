@@ -361,6 +361,142 @@ body:not(.hint) .tag{opacity:0}
 .fc i { font-size: 13px !important; }
 /* 05/12 Mariana: the same card shadow as the home's «I lead teams» cards */
 .fc { box-shadow: 0 30px 60px -30px rgb(31 17 64 / .35), 0 4px 14px rgb(31 17 64 / .06); }
+/* 06/12 Mariana: clean system. 8-grid spacing, grey text, one card = image + name + one grey line, aligned grids */
+.edp { --sec:96px; --t2c:32px; --gap:24px; --row:48px; --ink:#1F1140; --gr:#6E6660; }
+@media (max-width:760px){ .edp { --sec:64px; --t2c:24px; --gap:16px; --row:32px; } }
+.edp .ed { padding: var(--sec) var(--pad) !important; }
+.edp .ed .in { max-width: 1240px; }
+.edp .ed h2 { margin: 0; }
+.edp .ed .gsub { color: var(--gr); margin: 16px 0 0; max-width: 640px; font-size: 18px; line-height: 1.5; }
+.edp .ed.bl .gsub { color: #3F3A47; }
+.edp .feat, .edp .glg { margin-top: var(--t2c) !important; }
+/* featured cases: no frame, no inner box. The image is the card */
+.edp .feat { gap: var(--row) var(--gap); }
+.edp .fc { all: unset; display: flex; flex-direction: column; cursor: pointer; }
+.edp .fc span { display: block; height: auto; aspect-ratio: 4/3; padding: 0; background: #EDEAE6; border-radius: 24px; overflow: hidden; box-shadow: 0 30px 60px -30px rgb(31 17 64 / .35), 0 4px 14px rgb(31 17 64 / .06); }
+.edp .fc span img { display: block; width: 100%; height: 100%; max-width: none; max-height: none; object-fit: cover; border-radius: 0; transition: transform .4s; }
+.edp .fc:hover span img { transform: scale(1.03); }
+.edp .fc:focus-visible span { outline: 2px solid var(--r); outline-offset: 4px; }
+.edp .fc b { margin-top: 24px; padding: 0; font-family: 'MW'; font-weight: 400; text-transform: uppercase; color: var(--r); font-size: clamp(24px, 2.2vw, 32px); line-height: 1; }
+.edp .fc small { margin-top: 8px; padding: 0; color: var(--gr); font-size: 18px !important; line-height: 1.5; }
+.edp .fc i { margin: 16px 0 0; padding: 16px 24px; line-height: 16px; font-size: 13px !important; }
+/* all projects: the same tile for every project, 4 / 3 / 2 columns */
+.edp .glg { display: grid !important; columns: auto !important; grid-template-columns: repeat(var(--c,4), minmax(0,1fr)); gap: var(--row) var(--gap); }
+@media (max-width:1000px){ .edp .glg { grid-template-columns: repeat(3, minmax(0,1fr)); } }
+@media (max-width:760px){ .edp .glg { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+.edp .glg .gli { margin: 0 !important; grid-column: auto !important; display: flex !important; flex-direction: column; justify-content: flex-start; align-items: stretch; }
+.edp .glg .gli span { aspect-ratio: 1/1 !important; border-radius: 24px !important; overflow: hidden !important; background: #EDEAE6 !important; box-shadow: 0 30px 60px -30px rgb(31 17 64 / .35), 0 4px 14px rgb(31 17 64 / .06); }
+.edp .glg.webs .gli span { aspect-ratio: 4/3 !important; }
+.edp .glg .gli span img { width: 100% !important; height: 100% !important; object-fit: cover; border-radius: 0 !important; box-shadow: none !important; }
+.edp .glg .gli:hover span img { transform: scale(1.03); transition: transform .4s; }
+.edp .glg .gli b { margin-top: 16px; color: var(--ink); font-size: 20px !important; line-height: 1.3; font-weight: 500; }
+.edp .glg .gli small { margin-top: 4px; color: var(--gr); }
+.edp .ed.bl .glg .gli small { color: #3F3A47; }
+@media (max-width:760px){ .edp .glg .gli b { font-size: 18px !important; } }
+/* 06/12 Mariana: all projects on white like the featured cases, no line under the title */
+.edp .ed.bl { background: var(--w); padding-top: 0 !important; }
+.edp .ed.bl .gsub { display: none; }
+.edp .ed.bl .glg .gli small { color: var(--gr); }
+/* 06/12 Mariana: no cropping. Every image keeps its real shape, no frame or background around it */
+.edp .fc span { aspect-ratio: auto; background: none; }
+.edp .fc span img { height: auto; object-fit: initial; }
+.edp .glg { display: block !important; columns: var(--c,4) 220px !important; column-gap: var(--gap); }
+.edp .glg .gli { break-inside: avoid; margin: 0 0 var(--row) !important; width: 100%; }
+.edp .glg .gli span, .edp .glg.webs .gli span { aspect-ratio: auto !important; background: none !important; }
+.edp .glg .gli span img { height: auto !important; object-fit: initial; }
+@media (max-width:760px){ .edp .glg { columns: 2 !important; } }
+/* 06/12 Mariana: the case buttons sit on the same line */
+.edp .feat { align-items: stretch; }
+.edp .fc i { margin-top: auto !important; }
+.edp .fc small { margin-bottom: 24px; }
+/* 06/12 Mariana (premium): even grid. Each tile is a real piece in the page's common shape (chosen in build-specialty.py), quiet and aligned */
+.edp .glg { display: grid !important; columns: auto !important; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 56px 32px; }
+@media (max-width:1000px){ .edp .glg { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 40px 24px; } }
+@media (max-width:560px){ .edp .glg { grid-template-columns: minmax(0,1fr); gap: 40px; } }
+.edp .glg .gli { margin: 0 !important; }
+.edp .glg .gli span { aspect-ratio: var(--ar, 1.42) !important; border-radius: 16px !important; overflow: hidden !important; background: #F2F0ED !important; box-shadow: none !important; }
+.edp .glg .gli span img { width: 100% !important; height: 100% !important; object-fit: cover; border-radius: 0 !important; box-shadow: none !important; transition: transform .6s cubic-bezier(.2,.7,.2,1) !important; }
+.edp .glg .gli:hover span img { transform: scale(1.04) !important; }
+.edp .glg .gli b { margin-top: 16px; font-size: 18px !important; font-weight: 500; color: var(--ink); line-height: 1.3; }
+.edp .glg .gli small { margin-top: 4px; font-size: 16px !important; color: var(--gr); }
+/* featured cases: one per row, image and text side by side, nothing cropped */
+.edp .feat, .edp .feat.f3 { display: grid; grid-template-columns: minmax(0,1fr); gap: 96px; }
+.edp .fc { display: grid !important; grid-template-columns: minmax(0,7fr) minmax(0,5fr); column-gap: 64px; align-items: center; }
+.edp .fc:nth-child(even) { grid-template-columns: minmax(0,5fr) minmax(0,7fr); }
+.edp .fc:nth-child(even) span { order: 2; }
+.edp .fc span { grid-row: 1 / span 3; border-radius: 16px; box-shadow: none; background: none; }
+.edp .fc:nth-child(even) span { grid-column: 2; }
+.edp .fc span img { border-radius: 16px; }
+.edp .fc b, .edp .fc small, .edp .fc i { grid-column: 2; align-self: end; }
+.edp .fc:nth-child(even) b, .edp .fc:nth-child(even) small, .edp .fc:nth-child(even) i { grid-column: 1; }
+.edp .fc b { margin: 0; font-size: clamp(28px, 3vw, 44px); align-self: end; }
+.edp .fc small { margin: 16px 0 0; align-self: start; }
+.edp .fc i { margin-top: 32px !important; align-self: start; justify-self: start; }
+.edp .fc span { max-height: 640px; }
+.edp .fc span img { max-height: 640px; width: auto; max-width: 100%; margin: 0 auto; }
+@media (max-width:760px){
+  .edp .feat, .edp .feat.f3 { gap: 64px; }
+  .edp .fc, .edp .fc:nth-child(even) { display: flex !important; flex-direction: column; }
+  .edp .fc span, .edp .fc:nth-child(even) span { order: 0; }
+  .edp .fc b { margin-top: 24px; font-size: 28px; }
+  .edp .fc small { margin-top: 8px; }
+  .edp .fc i { margin-top: 24px !important; }
+}
+/* text block centred next to the image, no gap before the button */
+@media (min-width:761px){
+  .edp .fc, .edp .fc:nth-child(even) { grid-template-rows: 1fr auto auto auto 1fr; }
+  .edp .fc span { grid-row: 1 / span 5 !important; }
+  .edp .fc b { grid-row: 2; } .edp .fc small { grid-row: 3; } .edp .fc i { grid-row: 4; }
+  .edp .fc:nth-child(odd) span img { margin: 0 auto 0 0; }
+  .edp .fc:nth-child(even) span img { margin: 0 0 0 auto; }
+}
+.edp .glg .gli { gap: 0 !important; }
+@media (max-width:760px){ .edp .fc span img { max-height: 480px; } }
+/* 06/12 Mariana (ordered, not big/small): featured cases are the same even tiles as the projects, two or three a row */
+.edp .feat, .edp .feat.f3 { display: grid !important; grid-template-columns: repeat(2, minmax(0,1fr)) !important; gap: 56px 32px !important; }
+.edp .feat.f3 { grid-template-columns: repeat(3, minmax(0,1fr)) !important; }
+.edp .fc, .edp .fc:nth-child(even) { display: flex !important; flex-direction: column; grid-template-columns: none !important; grid-template-rows: none !important; }
+.edp .fc span, .edp .fc:nth-child(even) span { order: 0 !important; grid-row: auto !important; max-height: none !important; aspect-ratio: var(--far, 1.42) !important; border-radius: 16px; overflow: hidden; background: #F2F0ED; }
+.edp .fc span img, .edp .fc:nth-child(odd) span img, .edp .fc:nth-child(even) span img { width: 100% !important; height: 100% !important; max-height: none !important; max-width: none !important; margin: 0 !important; object-fit: cover; border-radius: 0; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.edp .fc:hover span img { transform: scale(1.04); }
+.edp .fc b { margin: 16px 0 0 !important; font-family: inherit !important; text-transform: none !important; color: var(--ink) !important; font-size: 24px !important; font-weight: 500; line-height: 1.3; letter-spacing: 0; }
+.edp .fc small { margin: 4px 0 0 !important; font-size: 16px !important; }
+.edp .fc i { display: none !important; }
+@media (max-width:760px){ .edp .feat, .edp .feat.f3 { grid-template-columns: minmax(0,1fr) !important; gap: 40px !important; } .edp .fc b { font-size: 20px !important; } }
+.edp .fc b, .edp .fc small { align-self: stretch !important; text-align: left !important; justify-self: stretch !important; }
+/* 06/12 Mariana: nothing is ever cropped. Tiles take the picture's own shape; the covers she picks share one shape so the grid stays even */
+.edp .fc span, .edp .fc:nth-child(even) span, .edp .glg .gli span, .edp .glg.webs .gli span { aspect-ratio: auto !important; height: auto !important; background: none !important; }
+.edp .fc span img, .edp .fc:nth-child(odd) span img, .edp .fc:nth-child(even) span img, .edp .glg .gli span img { height: auto !important; object-fit: initial !important; }
+.edp .glg, .edp .feat { align-items: start !important; }
+/* 06/12 Mariana: featured cases in one row, all the same height; each keeps its own shape (nothing cropped) */
+@media (min-width:761px){
+  .edp .feat, .edp .feat.f3 { display: flex !important; gap: 32px !important; align-items: flex-start !important; }
+  .edp .fc, .edp .fc:nth-child(even) { flex: var(--a) 1 0; min-width: 0; }
+}
+/* 06/12 Mariana: projects in justified rows. Same height per row, every picture whole (no crop, no white frame added) */
+.edp .glg { display: flex !important; flex-wrap: wrap; gap: 48px 24px !important; }
+.edp .glg .gli { flex: var(--a) 1 calc(var(--a) * 240px); min-width: 0; }
+.edp .glg::after { content: ""; flex: 10 1 0; }
+@media (max-width:560px){ .edp .glg .gli { flex-basis: 100%; } }
+/* 06/12 Mariana: on desktop every project photo has the same height in every row; verticals stay vertical, nothing cropped, rows reach both edges */
+@media (min-width:761px){
+  .edp .glg { justify-content: flex-start; }
+  .edp .glg::after { display: none; }
+  .edp .glg .gli { flex: 0 0 auto !important; width: calc(var(--a) * var(--rh, 320px)); }
+  .edp .glg .gli span { height: var(--rh, 320px) !important; }
+  .edp .glg .gli span img { height: 100% !important; width: 100% !important; }
+}
+@media (min-width:761px) and (max-width:1100px){ .edp .glg { --rh: 240px; } }
+/* 06/12 handoff: Purah's 4:5 covers. Even grid 4/3/2, same shape everywhere, name in ink + grey line */
+/*cv*/.edp .glg.cv, .edp .feat.cv, .edp .feat.f3.cv { display: grid !important; grid-template-columns: repeat(4, minmax(0,1fr)) !important; gap: 48px 24px !important; align-items: start !important; }
+.edp .glg.cv::after { display: none; }
+.edp .glg.cv .gli, .edp .feat.cv .fc { width: auto !important; flex: none !important; grid-column: auto !important; }
+.edp .glg.cv .gli span, .edp .feat.cv .fc span { height: auto !important; aspect-ratio: 4/5 !important; border-radius: 16px !important; overflow: hidden !important; background: #F2F0ED !important; max-height: none !important; }
+.edp .glg.cv .gli span img, .edp .feat.cv .fc span img { width: 100% !important; height: 100% !important; object-fit: cover !important; margin: 0 !important; }
+.edp .glg.cv .gli b, .edp .feat.cv .fc b { margin: 16px 0 0 !important; font-size: 18px !important; font-weight: 500; color: var(--ink) !important; line-height: 1.3; }
+.edp .glg.cv .gli small, .edp .feat.cv .fc small { margin: 4px 0 0 !important; font-size: 16px !important; color: var(--gr) !important; }
+@media (max-width:1100px){ .edp .glg.cv, .edp .feat.cv, .edp .feat.f3.cv { grid-template-columns: repeat(3, minmax(0,1fr)) !important; } }
+@media (max-width:760px){ .edp .glg.cv, .edp .feat.cv, .edp .feat.f3.cv { grid-template-columns: repeat(2, minmax(0,1fr)) !important; gap: 32px 16px !important; } }
 </style>
 <!--seo--><meta name="robots" content="max-image-preview:large, max-snippet:-1">
 <link rel="alternate" hreflang="en" href="https://jnpr-club.com/the-club/">
@@ -627,7 +763,7 @@ addEventListener('keydown',e=>{off();const k=e.key.length===1?e.key.toLowerCase(
 const map={bA:'a',bB:'b',bSt:' ',bSel:' '};for(const id in map)document.getElementById(id).addEventListener('pointerdown',()=>{off();lit(map[id])});
 document.getElementById('dpad').addEventListener('pointerdown',off);document.getElementById('w').addEventListener('pointerdown',off);
 setTimeout(off,9000);}</script>
-<style>.rv{opacity:0;transform:translateY(32px);transition:opacity .6s ease,transform .6s cubic-bezier(.22,1,.36,1)}.rv.in{opacity:1;transform:none}</style><script>{/* 05/12: blocks rise in as they come into view */if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){const R=[...document.querySelectorAll('.ofi-how,.ofi-work h2,.ofi-pts li,.ofi-kh,.ofi-kpi>div,.ofi-note')];R.forEach((el,i)=>{el.classList.add('rv');el.style.transitionDelay=(i%4)*80+'ms'});const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});R.forEach(el=>io.observe(el))}}</script><script>{/* 05/12: the numbers count up when they come into view */const D=[...document.querySelectorAll('.ofi-kpi dt')];const run=el=>{const n=+el.dataset.n,t0=performance.now(),T=1400;const f=t=>{const k=Math.min(1,(t-t0)/T),e=1-Math.pow(1-k,3);el.textContent=Math.round(n*e);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};D.forEach(el=>{el.dataset.n=el.textContent});if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){D.forEach(el=>el.textContent='0');const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){run(e.target);io.unobserve(e.target)}}),{threshold:.6});D.forEach(el=>io.observe(el))}}</script><script>document.querySelector(".pocket")?.addEventListener("contextmenu",e=>e.preventDefault())</script><script src="../analytics.js?v=0612d" defer></script>
+<style>.rv{opacity:0;transform:translateY(16px);transition:opacity .4s ease,transform .4s cubic-bezier(.22,1,.36,1)}.rv.in{opacity:1;transform:none}</style><script>{/* 05/12: blocks rise in as they come into view */if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){const R=[...document.querySelectorAll('.ofi-how,.ofi-work h2,.ofi-pts li,.ofi-kh,.ofi-kpi>div,.ofi-note')];R.forEach((el,i)=>{el.classList.add('rv');el.style.transitionDelay=(i%4)*40+'ms'});const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px 20% 0px'});R.forEach(el=>io.observe(el))}}</script><script>{/* 05/12: the numbers count up when they come into view */const D=[...document.querySelectorAll('.ofi-kpi dt')];const run=el=>{const n=+el.dataset.n,t0=performance.now(),T=1400;const f=t=>{const k=Math.min(1,(t-t0)/T),e=1-Math.pow(1-k,3);el.textContent=Math.round(n*e);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};D.forEach(el=>{el.dataset.n=el.textContent});if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){D.forEach(el=>el.textContent='0');const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){run(e.target);io.unobserve(e.target)}}),{threshold:.6});D.forEach(el=>io.observe(el))}}</script><script>document.querySelector(".pocket")?.addEventListener("contextmenu",e=>e.preventDefault())</script><script src="../analytics.js?v=0612d" defer></script>
 <!--sf--><footer class="sf" id="contacto"><a class="sf-brand" href="../es/" aria-label="JNPR® Club, inicio"></a><h2>Trabajemos juntos.<img class="sf-ast" src="../img/ast/chrome.webp" alt="" width="96" height="96" loading="lazy"></h2><div class="sf-doors"><a class="cta" href="mailto:mariana.jnprclub@gmail.com?subject=Trabajar%20contigo">Contrátame</a><a class="cta" href="mailto:mariana.jnprclub@gmail.com?subject=Mi%20web">Consigue tu web</a></div><div class="sf-reach"><a class="sf-in" href="https://www.linkedin.com/in/mariana-ortega-cardenas" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.83v1.54h.05c.53-1 1.84-2.06 3.79-2.06 4.05 0 4.83 2.67 4.83 6.13V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg></a><a class="sf-mail" href="mailto:mariana.jnprclub@gmail.com">mariana.jnprclub@gmail.com</a></div><div class="sf-fine"><span>© 2026 JNPR® Club · Madrid</span><a href="/aviso-legal/">Aviso legal</a><a href="/privacidad/">Privacidad</a><a href="/politica-de-cookies/">Cookies</a></div></footer><!--/sf-->
 </body>
 </html>
