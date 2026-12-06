@@ -51,28 +51,33 @@
 
   const b = document.createElement('div');
   b.className = 'cookie-note'; b.setAttribute('role', 'dialog'); b.setAttribute('aria-label', es ? 'Cookies' : 'Cookies');
-  b.innerHTML = `<div class="ck-h"><img src="/img/ast/chrome.webp" alt="" width="30" height="30"><b>${es ? '¿Cookies?' : 'Cookies?'}</b></div><p>${es ? 'Solo para analítica.' : 'Only for analytics.'}</p>
-    <div class="ck-b"><button type="button" data-c="no">${es ? 'No' : 'No'}</button><button type="button" data-c="yes">${es ? 'Aceptar' : 'Accept'}</button></div>`;
+  b.innerHTML = `<div class="ck-h"><img src="/img/ast/chrome.webp" alt="" width="40" height="40"><p><b>${es ? 'Una pregunta rápida sobre cookies.' : 'A quick cookie question.'}</b>${es ? 'Solo uso cookies de analítica, para ver qué proyectos visitas.' : 'I only use analytics cookies, to see which projects you visit.'} <a href="${es ? '/politica-de-cookies/' : '/cookies/'}">${es ? 'Política de cookies' : 'Cookie policy'}</a></p></div>
+    <div class="ck-b"><button type="button" data-c="no">${es ? 'Rechazar' : 'Reject'}</button><button type="button" data-c="yes">${es ? 'Aceptar' : 'Accept'}</button></div>`;
   const st = document.createElement('style');
-  // 16/11: compact one-line bar, bottom right, so it never covers the projects or the portfolio button
-  st.textContent = `.cookie-note{position:fixed;right:16px;bottom:16px;z-index:9999;display:flex;align-items:center;gap:14px;background:#FCFCFC;color:#222;border-radius:99px;padding:8px 8px 8px 12px;box-shadow:0 30px 60px -30px rgb(0 0 0/.35),0 6px 18px rgb(0 0 0/.08);font:13px/1.2 'MN',system-ui,sans-serif;white-space:nowrap}
-.cookie-note .ck-h{display:flex;align-items:center;gap:8px;margin:0;padding:0;min-height:0;position:static;background:none}.cookie-note .ck-h img{width:24px;height:auto;animation:ck-spin 9s linear infinite;filter:drop-shadow(0 3px 5px rgb(0 0 0/.22))}.cookie-note .ck-h b{font-family:'MW',system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;font-size:12px;color:#F12009;font-weight:400}@keyframes ck-spin{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.cookie-note .ck-h img{animation:none}}.cookie-note{animation:ck-in .5s cubic-bezier(.2,1.4,.4,1) both}@keyframes ck-in{from{opacity:0;transform:translateY(16px) scale(.96)}}.cookie-note p{margin:0}.cookie-note .ck-b{display:flex;gap:6px}
-.cookie-note button{all:unset;cursor:pointer;font-family:'MW',system-ui,sans-serif;text-transform:uppercase;letter-spacing:.14em;font-size:12px;padding:12px 16px;border-radius:99px;background:#F12009;color:#FCFCFC}
-.cookie-note button[data-c="no"]{background:#FCFCFC;color:#F12009;box-shadow:inset 0 0 0 1.5px #F12009}
-.cookie-note button:focus-visible{outline:2px solid #F12009;outline-offset:2px}
-@media (max-width:520px){.cookie-note{right:12px;bottom:12px;left:auto}.cookie-note p{display:none}}
-@media (min-width:1024px){.cookie-note{flex-direction:column;align-items:stretch;white-space:normal;width:200px;border-radius:24px;padding:16px;gap:10px;text-align:center}.cookie-note .ck-h{justify-content:center}.cookie-note p{margin:0}.cookie-note .ck-b{display:flex;gap:8px}.cookie-note .ck-b button{flex:1;text-align:center}}
-@media (min-width:1024px) and (max-width:1120px){body.cookie-open .story>*{padding-right:72px}}`; // 28/11: on desktop a narrow card that fits in the right margin, clear of the text
-  st.textContent += `body.cookie-open:not(:has(footer.sf,.contact)){padding-bottom:calc(var(--cookie-h,56px) + 32px)}body.cookie-open footer.sf,body.cookie-open .contact{padding-bottom:calc(var(--cookie-h,56px) + 64px)!important}body.cookie-open .chromecta{bottom:calc(var(--cookie-h,56px) + 28px)!important}`; // 28/11: page ends clear of the bar; the floating Hire me sits above it
+  // 06/12 Mariana chose A2: frosted card, chrome asterisk, Reject and Accept the same size (no outline)
+  st.textContent = `.cookie-note{position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;box-sizing:border-box;padding:24px;border-radius:32px;background:rgb(252 252 252/.88);-webkit-backdrop-filter:blur(24px) saturate(1.4);backdrop-filter:blur(24px) saturate(1.4);box-shadow:inset 0 0 0 1px rgb(255 255 255/.6),0 32px 64px -32px rgb(31 17 64/.45);color:#1F1140;font:16px/1.5 'MN',system-ui,sans-serif;text-align:left}
+.cookie-note .ck-h{display:flex;gap:16px;align-items:flex-start;margin:0;padding:0;min-height:0;position:static;background:none}.cookie-note .ck-h img{width:40px;height:40px;object-fit:contain;flex:none;filter:drop-shadow(0 4px 8px rgb(31 17 64/.25))}
+.cookie-note p{margin:0;color:#4F4842;line-height:24px}.cookie-note p b{display:block;font-weight:400;font-size:18px;line-height:24px;color:#1F1140;margin-bottom:8px}.cookie-note a{color:#4F4842;text-decoration:underline!important;text-underline-offset:3px;white-space:nowrap}
+.cookie-note .ck-b{display:flex;gap:8px;margin-top:24px}
+.cookie-note button{all:unset;box-sizing:border-box;flex:1;height:48px;display:grid;place-items:center;text-align:center;cursor:pointer;font-family:'MW',system-ui,sans-serif;text-transform:uppercase;letter-spacing:.14em;font-size:12px;border-radius:99px;background:#F12009;color:#FCFCFC;box-shadow:0 8px 16px -8px rgb(241 32 9/.6)}
+.cookie-note button[data-c="no"]{background:#EDEAE6;color:#1F1140;box-shadow:none}
+.cookie-note button:focus-visible,.cookie-note a:focus-visible{outline:2px solid #F12009;outline-offset:2px}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.cookie-note{background:#FCFCFC}}
+@media (min-width:900px){.cookie-note{left:auto;right:24px;bottom:24px;width:400px}}`;
+  st.textContent += `body.cookie-open .chromecta{bottom:calc(var(--cookie-h,56px) + 32px)!important}@media (min-width:900px){body.cookie-open .chromecta{bottom:calc(var(--cookie-h,56px) + 40px)!important;right:24px!important}}`; // 06/12: the floating Hire me sits 16 px above the card, same right edge
   document.head.appendChild(st); document.body.appendChild(b);
-  const fit = () => document.body.style.setProperty('--cookie-h', b.offsetHeight + 'px'); fit(); addEventListener('resize', fit);
+  // 06/12 (Sheik): the last block of the page (usually the footer) gets room under it so nothing stays hidden behind the card
+  const last = [...document.body.children].reverse().find(x => x !== b && !/^(SCRIPT|STYLE|LINK|TEMPLATE)$/.test(x.tagName) && x.offsetHeight && getComputedStyle(x).position !== 'fixed');
+  const sp = document.createElement('div'); sp.setAttribute('aria-hidden', 'true');
+  if (last) { const bg = getComputedStyle(last).backgroundColor; sp.style.background = bg === 'rgba(0, 0, 0, 0)' ? getComputedStyle(document.body).backgroundColor : bg; last.after(sp); }
+  const fit = () => { document.body.style.setProperty('--cookie-h', b.offsetHeight + 'px'); sp.style.height = (b.offsetHeight + 32) + 'px'; }; fit(); addEventListener('resize', fit);
   document.body.classList.add('cookie-open');
   b.addEventListener('click', e => {
     const c = e.target.closest('button'); if (!c) return;
     try { localStorage.setItem(KEY, c.dataset.c); } catch (err) {}
     if (c.dataset.c === 'yes') load();
     else document.cookie.split(';').map(x => x.split('=')[0].trim()).filter(n => /^(_ga|_clck|_clsk)/.test(n)).forEach(n => { ['', '; domain=' + location.hostname.replace(/^www\./, ''), '; domain=.' + location.hostname.replace(/^www\./, '')].forEach(d => { document.cookie = n + '=; Max-Age=0; path=/' + d; }); }); // 11/11: declining removes Analytics cookies
-    b.remove(); document.body.classList.remove('cookie-open'); removeEventListener('resize', fit);
+    b.remove(); document.body.classList.remove('cookie-open'); removeEventListener('resize', fit); sp.remove();
   });
   }
 })();

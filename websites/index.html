@@ -126,7 +126,13 @@ a:focus:not(:focus-visible),button:focus:not(:focus-visible),summary:focus:not(:
 @media (max-width: 560px) { .top .top-r .bk { display: none; } .top .top-r .pill { padding-inline: 14px; } }
 </style>
 <link rel="stylesheet" href="../site.css?v=0612a">
-<style id="ovs">html{background:#7ECAE4!important}html::before{content:"";position:absolute;left:0;right:0;top:-100vh;height:100vh;background:#F12009;pointer-events:none}html[data-side="B"]::before{background:#9B7EEA}</style>
+<style id="ovs">html{background:#7ECAE4!important}html::before{content:"";position:absolute;left:0;right:0;top:-100vh;height:100vh;background:#F12009;pointer-events:none}html[data-side="B"]::before{background:#9B7EEA}
+/* 06/12 Mariana: no small labels; text 16 px and up */
+.step b { font-size: 18px; }
+.plan h3 { font-size: 18px; }
+.plan li { font-size: 16px; }
+.plan .once, .plan .amt small { font-family: inherit; text-transform: none; letter-spacing: 0; font-size: 16px; }
+</style>
 <!--seo--><meta name="robots" content="max-image-preview:large, max-snippet:-1">
 <link rel="alternate" hreflang="en" href="https://jnpr-club.com/websites/">
 <link rel="alternate" hreflang="es" href="https://jnpr-club.com/webs/">
@@ -163,7 +169,6 @@ a:focus:not(:focus-visible),button:focus:not(:focus-visible),summary:focus:not(:
 </header>
 
 <section id="como">
-  <p class="k">How it works</p>
   <h2>Four steps and it’s yours</h2>
   <div class="steps">
     <div class="step"><div class="top2"><i>01</i><img src="../img/ast/chrome.webp" alt="" width="341" height="360"></div><b>I copy your site</b><p>Your words, photos and style, rebuilt in clean code and faster. Want to improve it? We can.</p></div>
@@ -174,7 +179,6 @@ a:focus:not(:focus-visible),button:focus:not(:focus-visible),summary:focus:not(:
 </section>
 
 <section id="precio">
-  <p class="k">Pricing</p>
   <h2>Pay once and it’s yours</h2>
   <div class="plans">
     <article class="plan hot">
@@ -206,7 +210,6 @@ a:focus:not(:focus-visible),button:focus:not(:focus-visible),summary:focus:not(:
 </section>
 
 <section class="work" id="trabajo">
-  <p class="k">See what I’ve built</p>
   <h2>Websites that already belong to their owners</h2>
   <div class="shots">
     <a class="shot" href="https://jnpr-club.com/"><figure style="margin:0"><img src="../img/p/jnpr/live-d1.webp" alt="JNPR® Club website" loading="lazy"><figcaption>JNPR® Club · this site</figcaption></figure></a>
@@ -216,7 +219,7 @@ a:focus:not(:focus-visible),button:focus:not(:focus-visible),summary:focus:not(:
 </section>
 
 <section id="preguntas">
-  <p class="k">Questions</p>
+  <h2>Questions</h2>
   <div class="faq">
     <details open><summary>Do I lose my domain?</summary><p>No. Your domain stays yours and I connect it to your new site.</p></details>
     <details><summary>Do I need to know how to code?</summary><p>No. You get your own JNPR Labs panel to change text, photos and prices, and you preview everything before it goes live.</p></details>
@@ -230,7 +233,7 @@ a:focus:not(:focus-visible),button:focus:not(:focus-visible),summary:focus:not(:
   <p>Send me your site and I’ll show you how it would look.</p>
   <div class="cta-row"><a class="cta" href="../?hire=web">Get my website</a><a class="cta" href="https://wa.me/34666246479" target="_blank" rel="noopener">On WhatsApp</a></div>
 </section>
-<script src="../analytics.js?v=0612a" defer></script>
+<script src="../analytics.js?v=0612d" defer></script>
 <script>/* clean address: in-page links still scroll, but the #section never stays in the URL */
 (()=>{const strip=()=>{if(location.hash)history.replaceState(history.state,'',location.pathname+location.search);};
 addEventListener('hashchange',()=>setTimeout(strip,0));addEventListener('load',()=>setTimeout(strip,900));})();</script>
