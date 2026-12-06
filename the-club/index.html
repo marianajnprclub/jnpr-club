@@ -90,6 +90,7 @@ td code { font-family: inherit; color: var(--red); white-space: nowrap; }
 .ofi-pts, .ofi-kpi { margin-top: 48px !important; }
 .ofi-kpis .ofi-note { margin-top: 64px !important; }
 .ofi-kpi { grid-auto-rows: 1fr; }
+.ofi-kpi { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 24px !important; } @media (max-width: 900px) { .ofi-kpi { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 16px !important; } } @media (max-width: 560px) { .ofi-kpi { grid-template-columns: minmax(0, 1fr) !important; } } .ofi-kpi { justify-items: stretch !important; } .ofi-kpi > div { width: 100% !important; } /* 06/12 Mariana: the four boxes the same size */
 /* 05/12 Mariana: every card wears the shadow of the home's «I lead teams» cards */
 .ofi-how, .ofi-pts li, .ofi-kpi > div { box-shadow: 0 30px 60px -30px rgb(31 17 64 / .35), 0 4px 14px rgb(31 17 64 / .06); }
 .ofi-kpi > div { box-sizing: border-box; height: 100%; }
@@ -135,7 +136,7 @@ body:not(.hint) .tag{opacity:0}
 @media (prefers-reduced-motion:reduce){.hint .z::after,.hint #dpad{animation:none}}
 </style>
 <link rel="stylesheet" href="../site.css?v=0612a">
-<style id="ovs">html{background:#7ECAE4!important}html::before{content:"";position:absolute;left:0;right:0;top:-100vh;height:100vh;background:#F12009;pointer-events:none}html[data-side="B"]::before{background:#9B7EEA}</style><meta property="og:type" content="article">
+<style id="ovs">html{background:#7ECAE4!important;overscroll-behavior-y:none}html::before{content:"";position:absolute;left:0;right:0;top:-100vh;height:100vh;background:#F12009;pointer-events:none}html[data-side="B"]::before{background:#9B7EEA}</style><meta property="og:type" content="article">
 <meta property="og:url" content="https://jnpr-club.com/the-club/">
 <style>
 .case-p { max-width: 1240px; margin: 0 auto; padding: clamp(64px, 8vh, 110px) var(--pad) clamp(70px, 12vh, 130px); }
