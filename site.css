@@ -148,3 +148,32 @@ footer.sf .sf-doors .cta { display: flex !important; justify-content: center; al
 @media (max-width: 760px) { footer.sf .sf-doors { width: 100% !important; max-width: 100% !important; box-sizing: border-box; } }
 @media (max-width: 760px) { footer.sf { grid-template-columns: minmax(0, 1fr); } footer.sf h2 { font-size: min(34px, 9vw) !important; } }
 footer.sf .sf-mail { text-transform: none !important; letter-spacing: 0 !important; overflow-wrap: anywhere; }
+/* 06/12 Mariana: finer, cleaner header. No circles or outlines: a thin arrow, ES as plain text, two thin lines for the menu */
+.sh-back { background: none !important; color: #FCFCFC !important; width: 40px; height: 40px; margin-left: -12px; }
+.sh-back::before { width: 12px; height: 12px; border-top-width: 1.5px; border-right-width: 1.5px; }
+.sh-lang { border: 0 !important; padding: 0 8px !important; font-size: 14px !important; background: none !important; color: #FCFCFC !important; }
+.sh-lang:hover { text-decoration: underline; text-underline-offset: 6px; }
+.sh-btn { border: 0 !important; border-radius: 0 !important; margin-right: -8px;
+  background: linear-gradient(currentColor, currentColor) center calc(50% - 4px) / 22px 1.5px no-repeat, linear-gradient(currentColor, currentColor) center calc(50% + 4px) / 22px 1.5px no-repeat !important; }
+.sh.open .sh-btn { background: none !important; }
+/* 06/12 Mariana: clean system on the case pages (Pocoyo, Clarity; Same Night is being redone). No small labels: 16 px minimum, grey text, red only for titles and buttons, 24 px side margin on the phone */
+.story .k, .story p.hint { font-size: 16px !important; line-height: 1.4 !important; font-family: inherit !important; letter-spacing: 0 !important; text-transform: none !important; color: #6E6660 !important; }
+.story p.sub, .itxt p.sub, .intro p.sub { font-size: 18px !important; line-height: 1.5; color: #6E6660 !important; }
+.story figcaption, .story figcaption i { font-size: 16px !important; color: #6E6660; } .story figcaption b { font-size: 16px !important; color: #1F1140; }
+h1 small { font-size: 16px !important; }
+.story ol li { color: #1F1140 !important; }
+.hud { font-size: 16px !important; letter-spacing: .04em !important; }
+.after a { font-size: 13px !important; line-height: 16px; padding: 16px 24px !important; }
+@media (max-width: 760px) { .story { padding: 0 24px !important; } .after { padding-left: 24px !important; padding-right: 24px !important; } }
+/* 06/12 Mariana: portfolio with less going on. The project titles keep running (her signature); the asterisks in them stop spinning; labels and notes become calm, readable text */
+.pj .ttl h2::after, .pj .ttl .h2::after, .pj .ttl h2, .pj .ttl .h2 { animation-name: none !important; }
+.pj .ttl div > * { animation-name: none; }
+.pj .pj-h .g, .pj .pj-h .g span { font-family: inherit !important; font-size: 16px !important; letter-spacing: 0 !important; text-transform: none !important; }
+.pj .note { font-family: inherit !important; font-size: clamp(20px, 1.6vw, 24px) !important; line-height: 1.4 !important; text-transform: none !important; letter-spacing: 0 !important; max-width: 640px; }
+.pj .snav .sn { font-size: 16px !important; letter-spacing: 0 !important; }
+/* 06/12 Sheik pass: ES/EN 16 px; portfolio hero line 16 px; filter and case pills 13 px; a space before the asterisk between genres */
+.sh-lang { font-size: 16px !important; }
+.hero.paper > p { font-size: 16px !important; letter-spacing: .04em !important; }
+.chips button { font-size: 13px !important; }
+.pj .open { font-size: 13px !important; }
+.pj .pj-h .g span + span::before { margin-left: 8px !important; }

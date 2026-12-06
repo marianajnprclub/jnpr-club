@@ -172,3 +172,20 @@ const CHROME = '.wkey,.kb,.scrfs,.ml-b,.chromecta,.wel-more,#dpad,.z';
   if (document.readyState !== 'loading') set(); else addEventListener('DOMContentLoaded', set);
   addEventListener('load', set);
 })();
+
+/* 06/12 Mariana: accessibility without a button. If the phone or computer asks to reduce motion,
+   everything that loops stops (titles that run, spinning asterisks, autoplay videos). One-shot entrances (the intro) are never touched. */
+(() => {
+  const mq = matchMedia('(prefers-reduced-motion: reduce)');
+  const apply = () => {
+    if (!mq.matches) return;
+    for (const a of document.getAnimations ? document.getAnimations() : []) {
+      const t = a.effect && a.effect.getTiming ? a.effect.getTiming() : null;
+      if (t && t.iterations === Infinity) a.pause();
+    }
+    for (const v of document.querySelectorAll('video[autoplay], video[loop]')) v.pause();
+  };
+  if (document.readyState !== 'loading') apply(); else addEventListener('DOMContentLoaded', apply);
+  addEventListener('load', apply);
+  setInterval(apply, 1500); /* loops that start later (on scroll) stop too */
+})();

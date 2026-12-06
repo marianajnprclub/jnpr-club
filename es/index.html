@@ -2243,6 +2243,12 @@ html body .chromecta.cta-off, html body .chromecta.cta-wel, html body .chromecta
 }
 @media (max-width: 339px) { .lead .lead-cta { grid-template-columns: 1fr; } }
 </style>
+<style>/* 06/12 Mariana: finer, cleaner header. ES as plain text, two thin lines for the menu, no outlines */
+.lang-sw { border: 0 !important; padding: 0 8px !important; font-size: 14px !important; background: none !important; }
+.lang-sw:hover { background: none !important; color: inherit !important; text-decoration: underline; text-underline-offset: 6px; }
+.mbtn:not(#mclose) { border: 0 !important; border-radius: 0 !important; margin-right: -8px; background: linear-gradient(currentColor,currentColor) center calc(50% - 4px) / 22px 1.5px no-repeat, linear-gradient(currentColor,currentColor) center calc(50% + 4px) / 22px 1.5px no-repeat !important; }
+</style>
+<style>/* 06/12 Mariana: each vinyl takes a colour from its sleeve photo (tools/vinyl-colors.py) */ .vin{background:repeating-radial-gradient(circle,var(--vc,#7ECAE4) 0 3px,color-mix(in srgb,var(--vc,#7ECAE4) 86%,#1F1140) 3px 4px)!important}</style>
 <!--seo--><meta name="robots" content="max-image-preview:large, max-snippet:-1">
 <link rel="alternate" hreflang="en" href="https://jnpr-club.com/">
 <link rel="alternate" hreflang="es" href="https://jnpr-club.com/es/">
@@ -2618,11 +2624,12 @@ html body .chromecta.cta-off, html body .chromecta.cta-wel, html body .chromecta
   document.getElementById('cnext').onclick = () => stepCase(1);
   addEventListener('keydown', e => { if (!cs.classList.contains('on')) return; if (e.key === 'Escape') document.getElementById('cclose').click(); if (e.key === 'ArrowRight') stepCase(1); if (e.key === 'ArrowLeft') stepCase(-1); });
 
+  const VC = {"pocoyo": "#57C2F6", "miravia": "#67CCE6", "vandido": "#9D5838", "clarity": "#1D12B5", "proarte": "#2616E3", "fitz": "#7ECAE4", "argen": "#6D2F20", "baia": "#D08A67", "quantum": "#C98677", "camomilla": "#BBA99A", "gruposounds": "#59291A", "bonded": "#7A474F", "virtualarena": "#86CED5", "peleteiro": "#623416", "balcony": "#B62223", "popeyes": "#D3722B", "dany": "#479752", "ucles": "#7ECAE4", "benedetto": "#7ECAE4", "td7portfolio": "#86BDB1", "nuevarevista": "#35625F", "editorial": "#F80C0C", "social": "#B6A798", "cd-more": "#7ECAE4", "web-more": "#866D5E", "lab-web": "#AD907A"};
   // colección: una funda por proyecto + filtros por género
   const grid = document.getElementById('grid');
   PROJECTS.forEach((p, k) => { if(p.id==='nuevarevista'||p.lab)return;const d = document.createElement('div'); d.className = 'lp'; d.tabIndex = 0; d.setAttribute('role','group'); d.setAttribute('aria-label', p.name); d.dataset.g = p.genres.join('|');
     const dir = p.img[0][0].replace(/[^/]+$/, ''),texture=p.texture||`tex/${p.id}.webp`;
-    d.innerHTML = `<div class="crate"><div class="vin"><div class="vl" style="background-image:url(${texture})"></div></div>
+    d.innerHTML = `<div class="crate"><div class="vin" style="--vc:${VC[p.id]||'#7ECAE4'}"><div class="vl" style="background-image:url(${texture})"></div></div>
       <div class="sl" style="--img:url(${texture})"><i class="colbg" style="background-image:url(${p.img[0][0]})"></i><i class="paper"></i><span class="sl-k">JNPR® Club</span><div class="art"><img class="duo" ${document.documentElement.classList.contains('ld')?'src':'data-src'}="${p.cover||dir+'cover-duo.webp'}" alt="${p.name}" loading="lazy"><img class="col" ${document.documentElement.classList.contains('ld')?'src':'data-src'}="${p.img[0][0]}" alt="${p.name}" loading="lazy"></div><span class="sl-n">${p.name}</span></div><button type="button" class="project-open" aria-label="Ver el proyecto ${p.name}">Ver proyecto</button></div>
       <span class="gn"><b class="gn-name">${p.name}</b>${p.genres.join(' · ')}</span>`;
     d.querySelector('.project-open').onclick = e => { e.stopPropagation(); if (!recordDragged) openCase(k); }; grid.append(d); });
@@ -3011,7 +3018,7 @@ html body .chromecta.cta-off, html body .chromecta.cta-wel, html body .chromecta
 (()=>{const c=document.querySelector('.chromecta');const rows=[...document.querySelectorAll('#services .wkeys, #glist, #more-r, .fgrid, .pf-go, .scrfs')];if(!c||!rows.length||!('IntersectionObserver' in window))return;const on=new Set();
 const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?on.add(e.target):on.delete(e.target));c.classList.toggle('cta-busy',on.size>0);},{rootMargin:'-82% 0px 0px 0px'});rows.forEach(r=>io.observe(r)); /* 11/11: only when the row reaches the bottom strip where Hire me sits */
 })();</script>
-<script src="analytics.js?v=0512s" defer></script>
+<script src="analytics.js?v=0612a" defer></script>
 <script>/* clean address: in-page links still scroll, but the #section never stays in the URL */
 (()=>{const strip=()=>{if(location.hash)history.replaceState(history.state,'',location.pathname+location.search);};
 addEventListener('hashchange',()=>setTimeout(strip,0));addEventListener('load',()=>setTimeout(strip,900));})();</script>
