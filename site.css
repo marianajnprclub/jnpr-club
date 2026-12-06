@@ -142,3 +142,9 @@ html.sh-lock .sh { position: fixed; top: 0; left: 0; right: 0; }
 
 /* 05/12 Mariana: pulling past the end of the page must never show white. The footer paints its blue below itself (shadows don't add scroll) */
 footer.sf { box-shadow: 0 400px 0 #7ECAE4, 0 800px 0 #7ECAE4, 0 1200px 0 #7ECAE4; }
+
+/* 05/12 Sheik: some pages style .cta their own way; inside the footer the two buttons always share the row */
+footer.sf .sf-doors .cta { display: flex !important; justify-content: center; align-items: center; box-sizing: border-box; aspect-ratio: auto !important; height: auto !important; background-image: none !important; width: auto !important; min-width: 0 !important; max-width: none !important; margin: 0 !important; }
+@media (max-width: 760px) { footer.sf .sf-doors { width: 100% !important; max-width: 100% !important; box-sizing: border-box; } }
+@media (max-width: 760px) { footer.sf { grid-template-columns: minmax(0, 1fr); } footer.sf h2 { font-size: min(34px, 9vw) !important; } }
+footer.sf .sf-mail { text-transform: none !important; letter-spacing: 0 !important; overflow-wrap: anywhere; }

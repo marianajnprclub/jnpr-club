@@ -2319,7 +2319,7 @@ html body .chromecta.cta-off, html body .chromecta.cta-wel, html body .chromecta
       <fieldset class="step" data-step="2" hidden><legend>Your details</legend>
         <input class="fi" type="text" name="name" placeholder="Your name" autocomplete="name" required>
         <input class="fi" type="email" name="email" placeholder="Your email" autocomplete="email" required>
-        <p class="consent">Mariana Ortega uses your details only to reply to you. You can ask to see or delete them at any time. <a href="/privacy/" target="_blank">Privacy policy</a></p></fieldset>
+        <p class="consent">Mariana Ortega uses your details only to reply to you. You can ask to see or delete them at any time. <a href="/privacy/" target="_blank" rel="noopener">Privacy policy</a></p></fieldset>
       <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="nav"><button type="button" class="back" hidden>← Back</button><button type="button" class="next">Next</button><button type="submit" class="send" hidden>Send</button></div>
     </form>
@@ -2976,7 +2976,7 @@ html body .chromecta.cta-off, html body .chromecta.cta-wel, html body .chromecta
     sh.querySelector('.sh-x').onclick=close; sh.addEventListener('click',e=>{ if(e.target===sh) close(); }); addEventListener('keydown',e=>{ if(e.key==='Escape'&&!sh.hidden) close(); });
     f.addEventListener('submit',async e=>{ e.preventDefault(); if(!ok()||f.botcheck.checked) return;
       const d={ Need:val('need'), When:val('when')||'-', Company:f.company.value.trim()||'-', Note:f.note.value.trim()||'-', Name:f.name.value.trim(), Email:f.email.value.trim() };
-      send.textContent='Sending…'; try{ const r=await fetch('https://formsubmit.co/ajax/'+f.dataset.to,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'Working with you: '+d.Need,_replyto:d.Email,_template:'table',_captcha:'false',...d})}); const j=await r.json(); if(!(j.success===true||j.success==='true')) throw new Error(j.message||''); f.hidden=true; sh.querySelector('.done').hidden=false; }catch(err){ send.textContent='Send'; alert((err&&err.message)||('Something went wrong. Please write to '+f.dataset.to)); } });
+      send.textContent='Sending…'; try{ const r=await fetch('https://formsubmit.co/ajax/'+f.dataset.to,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'Working with you: '+d.Need,_replyto:d.Email,_template:'table',_captcha:'false',_honey:f.botcheck.checked?'bot':'',...d})}); const j=await r.json(); if(!(j.success===true||j.success==='true')) throw new Error(j.message||''); f.hidden=true; sh.querySelector('.done').hidden=false; }catch(err){ send.textContent='Send'; alert((err&&err.message)||('Something went wrong. Please write to mariana.jnprclub@gmail.com')); } });
     document.querySelectorAll('a.chromecta, .contact-doors a.cta, .lead-cta a.cta:not(.lead-cv)').forEach(a=>a.addEventListener('click',e=>{ e.preventDefault(); open(a.classList.contains('door-b')?'Website':''); }));
   } }
   /* Other sites always open in a new tab */
