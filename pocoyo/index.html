@@ -72,10 +72,20 @@ h1 small{display:block;font:400 clamp(14px,1.4vw,20px)/1.1 MW;letter-spacing:.02
 
 .close{font:clamp(16px,1.3vw,19px)/1.5 MN;max-width:40em;margin:0 0 var(--s);color:#6E6660}
 @media(max-width:760px){:root{--s:48px}.after{padding:8px 16px 40px}.stage{padding:0 0 76px}.story{padding:0 16px}.brief{grid-template-columns:1fr}.cols{grid-template-columns:1fr 1fr}.cols figure:last-child{grid-column:1/-1;max-width:60%}}
-</style><link rel="stylesheet" href="../site.css?v=0712a">
+</style><link rel="stylesheet" href="../site.css?v=0712c">
 <style id="ovs">html{background:#7ECAE4!important;overscroll-behavior-y:none}html::before{content:"";position:absolute;left:0;right:0;top:-100vh;height:100vh;background:#F12009;pointer-events:none}html[data-side="B"]::before{background:#9B7EEA}body{background-color:#F4F1EA}</style>
 <style id="g1fix">/* 06/12 Sheik group 1 */.after{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}.close a{color:#F12009}.hud{flex-wrap:wrap;row-gap:8px}#pg{white-space:nowrap}.hud{left:clamp(16px,4vw,64px);right:clamp(16px,4vw,64px)}@media(max-width:600px){.hud>span:last-child{flex-basis:100%}}.totop.ft{opacity:0;pointer-events:none;transform:translateY(12px)}</style>
 <style id="m24">/* 07/12 Sheik: same 24px phone margin as the other pages; no labels under 16px */html body .k{font-size:16px;text-wrap:balance}@media(max-width:600px){html body section.intro{padding-left:24px;padding-right:24px}}</style>
+<style id="ct">html body .ct-k{font:16px MW,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#F12009;margin:0 0 16px;text-wrap:balance}
+html body .ct-h{display:flex;gap:24px;align-items:baseline;font:400 clamp(32px,4vw,64px)/1 MW,system-ui,sans-serif;text-transform:uppercase;color:#F12009;margin:0 0 32px}html body .ct-h b{font:400 16px MW,system-ui,sans-serif;letter-spacing:.1em;flex:none}
+html body .brief{grid-template-columns:1fr;gap:0;border-top:1px solid rgb(241 32 9/.2);padding:64px 0}html body .story>.ct-h,html body .ct-wrap .ct-h{border-top:1px solid rgb(241 32 9/.2);padding-top:64px}
+html body .ct-wrap{max-width:1312px;margin:0 auto;padding:16px 32px 0;box-sizing:border-box}
+html body .after{display:block;max-width:1312px;margin:0 auto;padding:96px 32px 128px;box-sizing:border-box;text-align:left}html body .intro,html body .story{max-width:1312px}
+html body .ct-end{display:flex;flex-wrap:wrap;gap:16px;justify-content:flex-start;align-items:center}
+html body .after .ct-end a{display:inline-flex;align-items:center;justify-content:center;height:72px;box-sizing:border-box;font:13px MW,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;white-space:nowrap;border-radius:999px}
+html body .after .ct-end .back{background:#F12009;color:#FCFCFC;padding:0 32px}
+html body .after .ct-end .next{min-width:320px;padding:0 48px;color:#1b1b1b;text-shadow:0 1px 0 rgb(255 255 255/.6);background:url(../img/ast/pill-silver.webp) center/100% 100% no-repeat;box-shadow:0 12px 18px -10px rgb(40 0 0/.45)}
+@media(max-width:760px){html body .story,html body .ct-wrap{padding-left:24px;padding-right:24px}html body .brief{padding:48px 0}html body .story>.ct-h,html body .ct-wrap .ct-h{padding-top:48px}html body .ct-h{gap:16px}html body .after{padding:80px 24px}html body .ct-end{flex-direction:column;align-items:stretch}html body .after .ct-end a{width:100%;min-width:0}html body .after .ct-end .back{font-size:12px;letter-spacing:.04em}html body .after .ct-end .next{padding:0}}html body .hud:not(#x){left:max(32px,calc((100% - 1312px)/2 + 32px));right:max(32px,calc((100% - 1312px)/2 + 32px))}@media(max-width:760px){html body #mag{padding:0 8px}html body .stage:not(#x){padding-bottom:120px}html body .hud:not(#x){left:16px;right:16px}}</style>
 <style id="h1sz">html body h1{font-size:clamp(40px,8.4vw,120px)!important}</style><!--seo--><meta name="robots" content="max-image-preview:large, max-snippet:-1">
 <link rel="alternate" hreflang="en" href="https://jnpr-club.com/pocoyo/">
 <link rel="alternate" hreflang="es" href="https://jnpr-club.com/guia-pocoyo/">
@@ -96,16 +106,15 @@ h1 small{display:block;font:400 clamp(14px,1.4vw,20px)/1.1 MW;letter-spacing:.02
 </head><body>
 <!--sh--><i class="tint-t" aria-hidden="true"></i><header class="sh" id="sh"><a class="sh-back" href="../" aria-label="Back" onclick="if(document.referrer.indexOf(location.origin)===0&&history.length>1){history.back();return false}"></a><a class="sh-logo" href="../" aria-label="JNPR® Club, home"><img src="../img/jnpr-wordmark.svg" alt="JNPR®" width="661" height="163"></a><a class="sh-lang" href="../guia-pocoyo/" hreflang="es" lang="es">ES</a><button type="button" class="sh-btn" aria-expanded="false" aria-controls="shnav">Menu</button><nav id="shnav"><p class="mk">Work</p><a href="../work/" aria-current="page">Portfolio</a><a href="/branding/">Brand Design</a><a href="/web/">Web Design</a><a href="/editorial/">Editorial</a><a href="/campaigns/">Campaigns</a><a href="/ai-photography/">AI Photography</a><p class="mk">Studio</p><a href="../#labs">AI Lab</a><a href="/websites/">Websites</a><a href="/about/">About</a><a href="/the-club/">The Club</a><div class="mfoot"><a href="#contacto">Contact</a><a href="../cv/Mariana-Ortega_CV.pdf" target="_blank" rel="noopener">CV</a><a href="https://www.linkedin.com/in/mariana-ortega-cardenas" target="_blank" rel="noopener">LinkedIn</a><a class="lang" href="../guia-pocoyo/" hreflang="es">ES</a></div></nav></header><script>(()=>{const h=document.getElementById("sh"),b=h.querySelector(".sh-btn"),n=h.querySelector("nav"),R=document.documentElement;n.querySelectorAll("a").forEach((a,i)=>a.style.setProperty("--i",i+1));const s=o=>{if(o){const r=b.getBoundingClientRect(),q=h.getBoundingClientRect();h.style.setProperty("--shb",q.height+"px");n.style.setProperty("--mx",r.left+r.width/2+"px");n.style.setProperty("--my",r.top-q.top+r.height/2-q.height+"px");n.scrollTop=0}h.classList.toggle("open",o);R.classList.toggle("sh-lock",o);b.setAttribute("aria-expanded",o)};b.onclick=()=>s(!h.classList.contains("open"));n.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>s(false)));addEventListener("keydown",e=>{if(e.key==="Escape"&&h.classList.contains("open"))s(false)})})()</script><!--/sh-->
 <section class="intro">
- <div class="itxt">
-  <h1>Pocoyo<small>Early Years Guide 0–3</small></h1>
+ <div class="itxt"> <p class="ct-k">Animaj · Brand · Editorial &amp; Packaging</p><h1>Pocoyo<small>Early Years Guide 0–3</small></h1>
   <p class="sub">Animaj asked me to design the Pocoyo Early Years Guide 0–3: the 80-page book that licensees, agents and retailers use to create everything for babies and toddlers. Presented at Brand Licensing Europe, October 2026.</p>
   <p class="hint k"><i></i>Swipe or tap to turn the pages</p>
  </div>
  <div class="fan" aria-hidden="true"><img src="../img/p/pocoyo/guide-29.webp" alt="Pocoyo Early Years Guide 0–3 for Animaj, cover, designed by Mariana Ortega"><img src="../img/p/pocoyo/guide-39.webp" alt="Pocoyo Early Years Guide for Animaj, inside spread, designed by Mariana Ortega"><img src="../img/p/pocoyo/guide/p01.webp" alt="Lil' Pocoyo opening page, Pocoyo Early Years Guide by Mariana Ortega"></div>
 </section>
 <section class="story">
- <div class="brief"><p class="k">The brief</p><ol><li>Feel unmistakably 0–3.</li><li>Speak to the parents who grew up with Pocoyo.</li><li>Go far beyond clothes.</li></ol></div>
- <p class="k">Three collections</p>
+ <div class="brief"><h2 class="ct-h"><b>01</b>The brief</h2><ol><li>Feel unmistakably 0–3.</li><li>Speak to the parents who grew up with Pocoyo.</li><li>Go far beyond clothes.</li></ol></div>
+ <h2 class="ct-h"><b>02</b>Three collections</h2>
  <div class="cols">
   <figure><img src="../img/p/pocoyo/guide/p04.webp" alt="Lil' Pocoyo opening page, Pocoyo Early Years Guide by Mariana Ortega" loading="lazy"><figcaption><b>Lil' Pocoyo</b>Soft and pastel, like a lullaby.</figcaption></figure>
   <figure><img src="../img/p/pocoyo/guide/p26.webp" alt="Bright and Bold Expressions opening page, Pocoyo Early Years Guide by Mariana Ortega" loading="lazy"><figcaption><b>Bright and Bold Expressions</b>Full colour and full personality.</figcaption></figure>
@@ -113,10 +122,11 @@ h1 small{display:block;font:400 clamp(14px,1.4vw,20px)/1.1 MW;letter-spacing:.02
  </div>
  <p class="close">Inside each one, newborn pieces stay simple and toddler pieces get louder, just like kids do. From there came the patterns and palettes, the packaging and swing tags. I art-directed every product shot and every photo in the guide.</p>
 </section>
+<div class="ct-wrap"><h2 class="ct-h"><b>03</b>The guide</h2></div>
 <section id="mag"><div class="stage"><div class="clip"><div class="book" id="book"></div><div class="shadow"></div></div>
 <div class="hud"><span class="nav"><button type="button" id="pv" aria-label="Previous page">←</button><button type="button" id="nx" aria-label="Next page">→</button></span><span id="pg">01 / 76</span><span class="bar"><b id="bar"></b></span><span>Pocoyo™ © Animaj</span></div></div></section>
 <button type="button" class="totop" id="totop" aria-label="Back to top">↑</button>
-<section class="after"><a href="/work/">Back to all projects</a></section>
+<section class="after"><div class="ct-end"><a class="back" href="/work/">Back to all projects</a><a class="next" href="/the-clarity-protocol/">Next case: Clarity</a></div></section>
 <script>
 // 76 pages: colour-palette pages (5, 27, 57) and the commercial-contacts page (79) are left out
 const PAGES=[...Array(80)].map((_,i)=>i+1).filter(n=>![5,27,57,79].includes(n));
@@ -130,7 +140,7 @@ function build(){book.innerHTML='';leaves=[];L=mobile?N:N/2;S=mobile?4:9;
   for(let i=0;i<S;i++){const s=document.createElement('div');s.className='strip'+(i===0?' spine':'');s.innerHTML='<div class="f"></div><div class="b"></div>';parent.appendChild(s);strips.push({s,f:s.children[0],b:s.children[1]});parent=s;}
   leaves.push({d,strips,loaded:false,k});}}
 let pw,ph,mobile;
-function size(){mobile=innerWidth<760;if(mode!==mobile){mode=mobile;build();}const vh=innerHeight;ph=Math.min(vh*(mobile?.8:.8),(mobile?innerWidth-32:innerWidth*.46)*1.414);pw=ph/1.414;const w=pw/S;
+function size(){mobile=innerWidth<760;if(mode!==mobile){mode=mobile;build();}const vh=innerHeight;ph=Math.min(vh*(mobile?.8:.8),(mobile?innerWidth-48:innerWidth*.46)*1.414);pw=ph/1.414;const w=pw/S;
  book.style.width=2*pw+'px';book.style.height=ph+'px';
  clip.style.width=(mobile?pw:2*pw)+'px';clip.style.height=ph+'px';clip.style.overflow=mobile?'hidden':'visible';
  book.style.marginLeft=mobile?(-pw)+'px':'0';
