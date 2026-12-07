@@ -177,3 +177,6 @@ h1 small { font-size: 16px !important; }
 .chips button { font-size: 13px !important; }
 .pj .open { font-size: 13px !important; }
 .pj .pj-h .g span + span::before { margin-left: 8px !important; }
+
+/* 07/12 Mariana: no tiny labels; the menu headings read at 16px */
+.sh nav .mk { font-size: 16px; letter-spacing: .1em; }
