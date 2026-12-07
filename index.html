@@ -3094,5 +3094,7 @@ for(const[k,x,w,l]of K){const b=document.createElement('button');b.type='button'
   if(k==='rew')prev&&prev.click();else if(k==='ff')next&&next.click();else if(k==='play')deck&&deck.classList.add('playing');else deck&&deck.classList.remove('playing');};
  b.addEventListener('pointerdown',press);const up=()=>setTimeout(()=>b.classList.remove('down'),120);b.addEventListener('pointerup',up);b.addEventListener('pointerleave',up);b.addEventListener('pointercancel',up);
  b.addEventListener('click',e=>{e.stopPropagation();if(e.detail===0){press(e);up()}});}})();</script>
+<style id="offpause">.offs,.offs *,.offs *::before,.offs *::after{animation-play-state:paused!important}</style>
+<script id="offpause-js">(()=>{if(!('IntersectionObserver'in window))return;const io=new IntersectionObserver(es=>es.forEach(e=>{const o=!e.isIntersecting;e.target.classList.toggle('offs',o);e.target.querySelectorAll('video').forEach(v=>{if(o){if(!v.paused){v.dataset.op=1;v.pause()}}else if(v.dataset.op){delete v.dataset.op;v.play().catch(()=>{})}})}),{rootMargin:'200px 0px'});document.querySelectorAll('body>section,body>div>section,.hero,#contact,footer').forEach(el=>io.observe(el));})();</script>
 </body>
 </html>
