@@ -180,3 +180,7 @@ h1 small { font-size: 16px !important; }
 
 /* 07/12 Mariana: no tiny labels; the menu headings read at 16px */
 .sh nav .mk { font-size: 16px; letter-spacing: .1em; }
+
+/* 07/12 Mariana: footer fine print at 16 px, no tiny labels */
+.sf-fine { font-size: 16px; }
+html body .b-fine, html body .b-fine span, html body .b-fine a { font-size: 16px !important; }
