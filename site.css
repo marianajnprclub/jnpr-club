@@ -184,3 +184,8 @@ h1 small { font-size: 16px !important; }
 /* 07/12 Mariana: footer fine print at 16 px, no tiny labels */
 .sf-fine { font-size: 16px; }
 html body .b-fine, html body .b-fine span, html body .b-fine a { font-size: 16px !important; }
+/* 07/12 Mariana: menu small links at 16 px */
+html body .sh nav .mfoot a, html body .sh nav a em, html body .sh-lang { font-size: 16px !important; }
+/* 07/12 Sheik: menu bottom row fits on 360 px phones */
+html body .sh nav .mfoot { column-gap: 16px; } html body .sh nav .mfoot a { letter-spacing: .1em; }
+@media (max-width: 380px) { html body .sh nav .mfoot a { letter-spacing: .06em; } }
