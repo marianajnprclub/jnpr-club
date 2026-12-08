@@ -47,7 +47,7 @@ function mount(cv,o){
  function setMood(m,ms){mood=m;moodT=performance.now()+ms}
  function hit(l){bump[l]=1;if(!run||paused)return;const now=sec();
   const n=notes.find(n=>!n.st&&n.l===l&&Math.abs(n.t-now)<WIN);
-  if(!n){combo=0;upd();setMood('oops',400);return}
+  if(!n){combo=0;upd();setMood('oops',400);fx.push({l,t:performance.now(),x:1});return}
   n.st=1;hits++;combo++;best=Math.max(best,combo);score+=(Math.abs(n.t-now)<.05?100:60)*(1+Math.floor(combo/10));
   fx.push({l,t:performance.now(),g:n.g});if(n.g){unlocked.add(n.p);if(!demo){card(n.p);chime()}setMood('happy',1200)}
   const c=(T.combos||[]).find(c=>c[0]===combo);if(c){!demo&&say(c[1]);setMood('happy',1000)}upd()}
@@ -65,9 +65,9 @@ function mount(cv,o){
  function star(cx,cy,c,s=1){px(c,cx-s,cy-3*s,2*s,6*s);px(c,cx-3*s,cy-s,6*s,2*s);px(c,cx-2*s,cy-2*s,s,s);px(c,cx+s,cy-2*s,s,s);px(c,cx-2*s,cy+s,s,s);px(c,cx+s,cy+s,s,s)}
  function scene(Tm){
   px(WALL,0,0,SW,TOP);for(let i=0;i<SW;i+=8)px(WALL2,i,0,1,TOP);
-  const pL=Math.max(6,MX-80);px(INK,pL-1,5,22,22);px(R,pL,6,20,20);star(pL+10,16,W,2);
+  if(demo){const pL=Math.max(6,MX-80);px(INK,pL-1,5,22,22);px(R,pL,6,20,20);star(pL+10,16,W,2);
   const cX=Math.min(SW-14,MX+66);px(INK,cX-7,7,15,15);px(W,cX-6,8,13,13);px(INK,cX,10,1,5);px(INK,cX,14,4,1);
-  if(SW>220){px(W,8,6,34,22);px('#CFEFFA',10,8,30,18);px(W,24,8,2,18);px(W,10,16,30,2);px(W,12+((Tm/120)%26|0),10,6,2)}
+  if(SW>220){px(W,8,6,34,22);px('#CFEFFA',10,8,30,18);px(W,24,8,2,18);px(W,10,16,30,2);px(W,12+((Tm/120)%26|0),10,6,2)}}
   px(WOOD,0,TOP,SW,SH-TOP);for(let y=TOP+6;y<SH;y+=10)px(WOOD2,0,y,SW,1);px('#D9B597',0,TOP,SW,3);
   for(let l=0;l<4;l++){px('rgba(255,255,255,.18)',L0+l*LW+6,TOP+12,LW-12,HY-TOP-12);if(bump[l]>.05)px(`rgba(241,32,9,${bump[l]*.1})`,L0+l*LW+4,TOP+12,LW-8,HY-TOP-12)}
   const lx=L0-6;if(lx>24){px(R,lx-20,TOP+16,12,12);px(W,lx-18,TOP+18,8,8);px('#8B4B2A',lx-17,TOP+19,6,6);px(R,lx-8,TOP+19,3,6);
@@ -94,11 +94,11 @@ function mount(cv,o){
  function frame(){if(!visible)return;const Tm=performance.now(),now=run?sec():0;scene(Tm);
   if(run){for(const n of notes){if(n.st)continue;const d=n.t-now;
     if(demo&&d<.012&&d>-WIN&&Math.random()<.94){hit(n.l);continue}
-    if(d<-WIN){n.st=2;combo=0;upd();setMood('oops',350);continue}if(d>FALL)continue;
+    if(d<-WIN){n.st=2;combo=0;upd();setMood('oops',350);fx.push({l:n.l,t:Tm,x:1});continue}if(d>FALL)continue;
     const k=1-d/FALL,ex=L0+n.l*LW+LW/2;if(!n.th){n.th=1;throwT=Tm;throwL=n.l}
     sheet(ex,TOP+2+(HY-TOP+2)*k,n.g,n.r*(1-k),.75+.25*Math.min(1,k*3))}
    fx=fx.filter(p=>Tm-p.t<450);
-   for(const p of fx){const k=(Tm-p.t)/450,cx=L0+p.l*LW+LW/2;x.globalAlpha=1-k;for(let i=0;i<8;i++){const a=i/8*6.28;px([R,B,M,GOLD][i%4],cx+Math.cos(a)*(4+k*16),HY+2+Math.sin(a)*(3+k*12)-k*6,2,2)}x.globalAlpha=1}
+   for(const p of fx){const k=(Tm-p.t)/450,cx=L0+p.l*LW+LW/2;x.globalAlpha=1-k*k;if(p.x){const y=HY-10-k*6;for(let i=-4;i<=4;i++){px('#F12009',cx+i-1,y+i-1,3,3);px('#F12009',cx-i-1,y+i-1,3,3)}x.globalAlpha=1;continue}for(let i=0;i<8;i++){const a=i/8*6.28;px([R,B,M,GOLD][i%4],cx+Math.cos(a)*(4+k*16),HY+2+Math.sin(a)*(3+k*12)-k*6,2,2)}x.globalAlpha=1}
    if(now>endAt){if(demo){run=false;start('junior')}else{end();if(P)P.stop()}}}
   requestAnimationFrame(frame)}
  function end(){run=false;const tot=notes.length,pc=Math.round(hits/tot*100),r=T.results;

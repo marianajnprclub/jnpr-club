@@ -31,49 +31,61 @@ const SONGS={
  jnpr:{title:'JNPR Club',by:'Mariana Ortega',bpm:112,len:128,lead:()=>null,
   play(i,at,E){if(i%2)return;const s=i/2,e=60/112/2,MEL=[0,2,4,7,4,2,0,null,0,2,4,9,7,4,2,4,5,4,2,0,2,4,7,4,9,7,4,2,0,2,null,0],SC=[0,2,4,5,7,9,11,12,14,16],BASS=[0,0,5,5,3,3,4,4],m=MEL[s%32];
    if(s%2==0)E.kick(at,.4,40);else E.hat(at,.06);if(s%8==0)E.voice(45+[0,2,4,5,7,9,11][BASS[(s/8)%8]],at,e*7,{g:.14});if(m!=null)E.voice(69+SC[m]-12,at,e*.9,{type:'square',g:.035})}},
- /* Clarity (Junior): bright and warm, strummed chords that shimmer, tambourine, a sweet sung-like lead. For Pia. */
- clarity:{title:'Clarity',by:'Mariana Ortega',bpm:114,len:128,level:'junior',
-  lead:from8([[78,null,78,76,null,74,null,null],[73,null,null,76,null,78,null,null],[79,null,79,78,null,76,null,74],[76,null,null,null,73,null,null,null],
-              [78,null,78,76,null,74,null,null],[73,null,null,76,null,81,null,null],[79,null,78,null,76,null,74,null],[74,null,null,null,null,null,null,null]]),
-  play(i,at,E){const q=60/114,s16=q/4,bar=(i>>4)%8,k=i%16,c=bar%4,CH=[[62,66,69,74],[61,66,69,73],[59,62,67,71],[57,61,64,69]],ROOT=[38,42,43,45];
-   // strummed chord on every 8th, accented on the offbeat like a bright acoustic guitar
-   if(k%2==0){const acc=k%4==2;CH[c].forEach((n,j)=>E.voice(n,at+j*.012,q*.45,{type:'triangle',g:acc?.04:.025,wet:.5,det:j%2?8:-8}))}
-   // twinkle: a high bell arpeggio that sparkles
-   if(k%2==1)E.voice(CH[c][[3,2,1,2][(k>>1)%4]]+24,at,s16*2.5,{type:'sine',g:.03,wet:.9});
-   if(k%2==0)E.tamb(at,k%4==2?.07:.035);
-   if(k%8==0)E.kick(at,.55,42);if(k%8==4)E.snare(at,.2);if(k==14)E.kick(at,.3,42);
-   if(k%2==0)E.voice(ROOT[c]+(k%8==6?12:0),at,q*.42,{type:'sine',g:.22});
-   if(k==0)E.voice(CH[c][0]-12,at,4*q,{type:'sawtooth',g:.016,a:.5,wet:.9,cut:1200});
-   const m=this.lead(i);if(m!=null)E.voice(m,at,q*.8,{type:'square',g:.035,wet:.5,cut:3400})}},
- /* Domingo (Senior): a joyful township-jazz groove, bouncing bass, syncopated guitar plucks, brass riffs and claps */
- domingo:{title:'Domingo',by:'Mariana Ortega',bpm:124,len:128,level:'senior',
-  lead:from16([[72,null,null,76,null,null,79,null,77,null,76,null,74,null,72,null],[71,null,null,74,null,null,77,null,76,null,74,null,72,null,null,null],
-               [72,null,null,76,null,null,79,null,81,null,79,null,77,null,76,null],[74,null,72,null,71,null,72,null,null,null,null,null,null,null,null,null],
-               [72,null,76,null,79,null,76,null,77,null,null,76,null,74,null,null],[74,null,77,null,79,null,77,null,76,null,null,74,null,72,null,null],
-               [72,null,76,null,79,null,81,null,79,null,77,null,76,null,74,null],[72,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null]]),
-  play(i,at,E){const q=60/124,s16=q/4,bar=(i>>4)%8,k=i%16,PROG=[[48,52,55],[53,57,60],[48,52,55],[55,59,62]],c=PROG[bar%4],root=c[0]-12;
-   // bass that bounces: root, fifth, octave
-   const BL=[0,null,7,null,12,null,7,null,0,null,7,12,null,7,null,4];if(BL[k]!=null)E.voice(root+BL[k],at,s16*1.6,{type:'triangle',g:.24,cut:1200});
-   // guitar plucks on the upbeats
-   if([2,6,10,13].includes(k))c.forEach((n,j)=>E.voice(n+12,at+j*.008,s16*1.2,{type:'square',g:.022,cut:2600}));
-   // brass stab riff every 2 bars
-   if(bar%2==1&&(k==8||k==11))c.forEach(n=>E.voice(n+12,at,q*.35,{type:'sawtooth',g:.03,cut:1800,wet:.3}));
-   if(k%4==0)E.kick(at,.6,44);if(k%8==4)E.clap(at,.3);if(k%2==1)E.shaker(at,.04);if(k%4==2)E.hat(at,.05);
-   const m=this.lead(i);if(m!=null)E.voice(m,at,q*.45,{type:'square',g:.04,wet:.3,cut:3000})}},
+ /* Clarity (Junior): for Pia. Bright late-80s pop: a steady eighth-note bass, chiming arpeggios with echo, a warm pad and a sweet sung lead. */
+ clarity:{title:'Clarity',by:'Mariana Ortega',bpm:115,len:128,level:'junior',
+  lead:from8([[76,null,76,null,78,76,null,null],[75,null,null,73,null,71,null,null],[76,null,80,null,78,null,76,null],[78,null,null,null,75,null,null,null],
+              [80,null,80,78,null,76,null,78],[78,null,75,null,null,null,73,null],[76,null,75,null,73,null,71,null],[73,null,null,null,null,null,null,null]]),
+  play(i,at,E){const q=60/115,s16=q/4,bar=(i>>4)%8,k=i%16,C=[[64,68,71],[63,66,71],[64,68,71],[63,66,71],[64,68,71],[63,66,71],[61,64,68],[61,64,69]][bar],RT=[40,35,40,35,40,35,37,33][bar];
+   // driving bass: every eighth on the root, octave bounce on the last one
+   if(k%2==0)E.voice(RT+(k==14?12:0),at,q*.4,{type:'triangle',g:.26,cut:900});
+   // chiming 16th arpeggio up high, with a dotted-eighth echo
+   const n=C[[0,1,2,1,2,0,1,2,0,1,2,1,2,1,0,1][k]]+12;E.voice(n,at,s16*2,{type:'triangle',g:.03,wet:.6});E.voice(n+12,at+s16*3,s16*1.5,{type:'sine',g:.012,wet:.9});
+   // warm pad that swells at each bar
+   if(k==0)C.forEach((m,j)=>E.voice(m-12,at,4*q,{type:'sawtooth',g:.012,a:.35,wet:.9,cut:1300,det:j%2?7:-7}));
+   // drums: soft four-on-the-floor feel, big snare on 2 and 4, shimmer on the eighths
+   if(k%8==0)E.kick(at,.6,42);if(k==10)E.kick(at,.3,42);if(k%8==4){E.snare(at,.24);E.noise(at,.18,{g:.06,hp:3000})}if(k%2==0)E.hat(at,k%4==2?.05:.03);E.shaker(at,.02);
+   const m=this.lead(i);if(m!=null)E.voice(m,at,q*.85,{type:'square',g:.03,a:.02,wet:.55,cut:2800})}},
+ /* Domingo (Senior): warm South African jazz. Laid-back swing, electric piano, a walking bass, a picked guitar and a sung call with a two-voice answer. */
+ domingo:{title:'Domingo',by:'Mariana Ortega',bpm:108,len:128,level:'senior',
+  lead:from8([[72,null,72,74,null,72,null,69],[70,null,null,69,null,67,null,null],[72,null,76,null,74,72,null,null],[70,null,69,null,67,null,null,null],
+              [77,null,77,76,null,74,null,72],[74,null,null,72,null,70,null,null],[72,null,74,null,72,null,69,null],[67,null,null,null,65,null,null,null]]),
+  harm:from8([[null,null,null,null,null,null,null,null],[67,null,null,65,null,64,null,null],[null,null,null,null,null,null,null,null],[67,null,65,null,64,null,null,null],
+              [null,null,null,null,null,null,null,null],[70,null,null,69,null,67,null,null],[null,null,null,null,null,null,null,null],[64,null,null,null,60,null,null,null]]),
+  play(i,at,E){const q=60/108,s16=q/4,bar=(i>>4)%8,k=i%16,sw=k%4==2?s16*.28:0,C=[[65,69,72,76],[65,70,74,77],[60,65,69,72],[60,64,67,70]][bar%4],RT=[41,46,36,36][bar%4];
+   // walking bass: root, fifth, octave and a chromatic step into the next chord
+   const nx=[41,46,36,36][(bar+1)%4],BW={0:RT,4:RT+7,8:RT+12,12:RT+7,14:nx-1};if(BW[k]!=null)E.voice(BW[k],at+sw,q*.5,{type:'sine',g:.3,cut:700});
+   // electric piano on the offbeats, a little tremolo from two detuned voices
+   if(k==2||k==6||k==10||k==14)C.forEach((n,j)=>{E.voice(n,at+sw+j*.01,q*.6,{type:'sine',g:.035,wet:.4,det:6});E.voice(n+12,at+sw+j*.01,q*.3,{type:'triangle',g:.008,det:-6})});
+   // picked guitar: short high notes that repeat and skip
+   const G=[3,null,2,null,1,null,2,3,null,2,null,1,0,null,1,null][k];if(G!=null)E.voice(C[G]+12,at+sw,s16*.9,{type:'square',g:.016,cut:2400});
+   // brushes and a soft rim
+   if(k%8==0)E.kick(at,.4,46);if(k%8==4)E.noise(at,.06,{g:.07,bp:2400,q:1.5});if(k%2==0)E.noise(at+sw,.12,{g:k%4==2?.035:.02,hp:4000});
+   const m=this.lead(i);if(m!=null)E.voice(m,at,q*.75,{type:'triangle',g:.06,a:.02,wet:.4,cut:2600});
+   const h=this.harm(i);if(h!=null)E.voice(h,at,q*.75,{type:'triangle',g:.04,a:.02,wet:.4,cut:2200})}},
  /* Papeleo (Creative Director): hard dembow, distorted bass, sharp cuts and a jazzy piano breath */
  papeleo:{title:'Papeleo',by:'Mariana Ortega',bpm:100,len:128,level:'director',
   lead:from16([[76,null,null,74,null,71,null,76,null,74,null,71,null,null,67,null],[null,null,79,null,76,null,74,null,79,null,76,null,74,null,71,null],
                [76,null,null,74,null,71,null,76,null,74,null,71,null,67,null,64],[67,null,71,null,74,null,76,null,79,null,null,null,null,null,null,null],
                [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],[null,null,null,null,null,null,null,null,null,null,null,null,64,67,71,74],
                [76,null,76,74,null,71,null,76,null,76,74,null,71,null,67,null],[64,null,67,null,71,null,74,null,76,null,null,null,null,null,null,null]]),
-  play(i,at,E){const q=60/100,s16=q/4,bar=(i>>4)%8,k=i%16,BASS=[40,40,43,45];const brk=bar==4||bar==5;
-   if(brk){if(k%2==1)E.hat(at,.03);const PI=bar==4?[[52,59,62,66,69],[57,60,64,67,71]]:[[54,57,60,64,67],[47,54,57,62,66]];
-    if(k==0||k==8)PI[k/8].forEach((n,j)=>E.voice(n,at+j*.018,q*1.8,{type:'triangle',g:.06,wet:.5}));
-    const m=this.lead(i);if(m!=null)E.voice(m,at,s16*1.5,{type:'square',g:.04,cut:2600});return}
-   if(bar==7&&k>=12){if(k==12)E.voice(52,at,q,{type:'sawtooth',g:.12,dist:1,cut:500,glide:64});return}
-   if(k%4==0)E.kick(at,.95,38);if([3,6,11,14].includes(k))E.clap(at,.32);if(k%2==1)E.hat(at,.05);
-   if([0,3,6,8,11,14].includes(k))E.voice(BASS[bar%4],at,s16*1.8,{type:'sawtooth',g:.15,dist:1,cut:900,glide:k==8?BASS[bar%4]+7:null});
-   const m=this.lead(i);if(m!=null)E.voice(m,at,s16*1.4,{type:'square',g:.045,glide:m+2,cut:2600,wet:.25})}}
+  play(i,at,E){const q=60/100,s16=q/4,bar=(i>>4)%8,k=i%16,BASS=[40,40,43,38];const brk=bar==4||bar==5,m=this.lead(i);
+   // the jazz breath: dissonant piano clusters and a quick run, then a rising growl back in
+   if(brk){if(k%2==1)E.hat(at,.025);const CL=bar==4?[[52,58,59,63,66],[53,57,60,64,71]]:[[54,57,61,62,67],[47,53,58,62,66]];
+    if(k==0||k==8)CL[k/8].forEach((n,j)=>E.voice(n,at+j*.014,q*1.6,{type:'triangle',g:.055,wet:.5}));
+    if(bar==4&&k>=10)E.voice([83,81,78,76,74,71][k-10],at,s16*.9,{type:'triangle',g:.03,wet:.4});
+    if(bar==5&&k>=12)E.voice(40+(k-12)*4,at,s16,{type:'sawtooth',g:.08,dist:1,cut:500+(k-12)*600});
+    if(m!=null)E.voice(m,at,s16*1.5,{type:'square',g:.04,cut:2600});return}
+   // sudden cuts: total silence for a beat, like the track stops to breathe
+   if((bar==1||bar==6)&&k>=12){if(k==12)E.voice(64,at,s16*1.2,{type:'square',g:.06,cut:1600,glide:70});return}
+   if(bar==7&&k>=12){if(k==12)E.voice(52,at,q,{type:'sawtooth',g:.14,dist:1,cut:500,glide:64});return}
+   // hard dembow
+   if(k%4==0)E.kick(at,1,36);if([3,6,11,14].includes(k))E.clap(at,.34);if(k%2==1)E.hat(at,.05);if(k==7||k==15)E.hat(at,.03);
+   // heavy distorted 808 that slides
+   if([0,3,6,8,11,14].includes(k))E.voice(BASS[bar%4],at,s16*(k==8?3:1.8),{type:'sawtooth',g:.17,dist:1,cut:800,glide:k==8?BASS[bar%4]+12:k==14?BASS[bar%4]-5:null});
+   if(k==0)E.voice(BASS[bar%4]-12,at,q*.9,{type:'sine',g:.3,glide:BASS[bar%4]});
+   // shouted crew hits
+   if((bar==0||bar==2)&&(k==0||k==3))E.voice(k?69:71,at,.09,{type:'square',g:.05,cut:1400,dist:1});
+   if(m!=null)E.voice(m,at,s16*1.4,{type:'square',g:.045,glide:m+2,cut:2600,wet:.25})}}
 };
 /* lookahead player: prepares only the next 120 ms, so it starts at once and never stalls.
    Pausing suspends the audio clock, so the game (which reads this clock) pauses with it. */
