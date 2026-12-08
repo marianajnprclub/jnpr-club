@@ -50,7 +50,7 @@
   function note() {
 
   const b = document.createElement('div');
-  b.className = 'cookie-note'; b.setAttribute('role', 'dialog'); b.setAttribute('aria-label', es ? 'Cookies' : 'Cookies');
+  b.className = document.getElementById('hh-stage') ? 'cookie-note ck-top' : 'cookie-note'; b.setAttribute('role', 'dialog'); b.setAttribute('aria-label', es ? 'Cookies' : 'Cookies');
   b.innerHTML = `<div class="ck-h"><img src="/img/ast/chrome.webp" alt="" width="40" height="40"><p><b>${es ? 'Una pregunta rápida sobre cookies.' : 'A quick cookie question.'}</b>${es ? 'Solo uso cookies de analítica, para ver qué proyectos visitas.' : 'I only use analytics cookies, to see which projects you visit.'} <a href="${es ? '/politica-de-cookies/' : '/cookies/'}">${es ? 'Política de cookies' : 'Cookie policy'}</a></p></div>
     <div class="ck-b"><button type="button" data-c="no">${es ? 'Rechazar' : 'Reject'}</button><button type="button" data-c="yes">${es ? 'Aceptar' : 'Accept'}</button></div>`;
   const st = document.createElement('style');
@@ -61,6 +61,7 @@
 .cookie-note .ck-b{display:flex;gap:8px;margin-top:24px}
 .cookie-note button{all:unset;box-sizing:border-box;flex:1;height:48px;display:grid;place-items:center;text-align:center;cursor:pointer;font-family:'MW',system-ui,sans-serif;text-transform:uppercase;letter-spacing:.14em;font-size:12px;border-radius:99px;background:#F12009;color:#FCFCFC;box-shadow:0 8px 16px -8px rgb(241 32 9/.6)}
 .cookie-note button[data-c="no"]{background:#EDEAE6;color:#1F1140;box-shadow:none}
+.cookie-note.ck-top{top:16px;bottom:auto}
 .cookie-note button:focus-visible,.cookie-note a:focus-visible{outline:2px solid #F12009;outline-offset:2px}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.cookie-note{background:#FCFCFC}}
 @media (min-width:900px){.cookie-note{left:auto;right:24px;bottom:24px;width:400px}}`;
