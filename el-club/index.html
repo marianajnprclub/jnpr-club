@@ -71,14 +71,14 @@ td code { font-family: inherit; color: var(--red); white-space: nowrap; }
   .ofi-title h1 { font-size: clamp(48px, 5.4vw, 96px); margin-top: -.06em; }
   .ofi-how { grid-column: 2; grid-row: 2; }
 }
-.ofi-how { box-sizing: border-box; display: block !important; min-width: 0; background: var(--blue); /* 06/12 Mariana: blue card on blue, the shadow lifts it */ border-radius: 24px; padding: 32px 24px; }
-@media (min-width: 900px) { .ofi-how { padding: 40px; } }
-.ofi-how h2 { font-family: 'MW'; font-weight: 400; text-transform: uppercase; color: var(--red); font-size: clamp(28px, 2.4vw, 40px); line-height: 1; margin: 0 0 24px; }
-.ofi-how ul { list-style: none; margin: 0 0 24px; padding: 0; display: grid; gap: 16px; }
-.ofi-how li { display: grid; grid-template-columns: 96px minmax(0, 1fr); column-gap: 16px; align-items: center; min-height: 40px; color: #123B4D; font-size: 16px; line-height: 1.4; }
-.ofi-how p { margin: 0; padding-top: 24px; border-top: 1px solid rgb(18 59 77 / .2); color: #123B4D; font-size: clamp(16px, 1.2vw, 18px); max-width: 480px; }
+.ofi-how { box-sizing: border-box; display: block !important; min-width: 0; background: var(--blue); /* 06/12 Mariana: blue card on blue, the shadow lifts it */ border-radius: 24px; padding: 24px; }
+@media (min-width: 900px) { .ofi-how { padding: 24px 32px; } }
+.ofi-how h2 { font-family: 'MW'; font-weight: 400; text-transform: uppercase; color: var(--red); font-size: clamp(24px, 2vw, 32px); line-height: 1; margin: 0 0 16px; }
+.ofi-how ul { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 8px; }
+.ofi-how li { display: grid; grid-template-columns: 80px minmax(0, 1fr); column-gap: 16px; align-items: center; min-height: 32px; color: #123B4D; font-size: 16px; line-height: 1.4; }
+.ofi-how p { margin: 0; color: #123B4D; font-size: 16px; max-width: 480px; }
 /* keys are the site's silver pills: dark text, no shadow */
-.ofi-how kbd { flex: none; width: 96px; height: 40px; display: inline-grid; place-items: center; background: url(../img/ast/pill-silver.webp) center / 100% 100% no-repeat; color: #1b1b1b; font: 12px 'MW'; letter-spacing: .08em; text-shadow: 0 1px 0 rgb(255 255 255 / .55); transition: transform .08s, filter .15s; }
+.ofi-how kbd { flex: none; width: 80px; height: 32px; display: inline-grid; place-items: center; background: url(../img/ast/pill-silver.webp) center / 100% 100% no-repeat; color: #1b1b1b; font: 12px 'MW'; letter-spacing: .08em; text-shadow: 0 1px 0 rgb(255 255 255 / .55); transition: transform .08s, filter .15s; }
 .ofi-how kbd.on { transform: translateY(2px) scale(.97); filter: brightness(.88); }
 .ofi-work { background: var(--w); padding: 96px var(--pad); }
 .ofi-work .in, .ofi-kpis .in { max-width: 1240px; margin: 0 auto; }
@@ -547,7 +547,7 @@ body:not(.hint) .tag{opacity:0}
  <span class="tag r" style="left:86%;top:65.5%">B</span>
  <span class="tag r" style="left:64%;top:80%">Start · tour</span>
 </div>
-<div class="ofi-how"><h2>Cómo se juega</h2><ul><li><kbd data-k="←↑↓→">←↑↓→</kbd>Muévete</li><li><kbd data-k="A">A</kbd>Habla con quien tengas cerca</li><li><kbd data-k="B">B</kbd>Cierra el globo</li><li><kbd data-k="Start">Start</kbd>Tour por el club</li></ul><p>En el celular, toca los botones de la consola. En la computadora, usa el teclado.</p></div>
+<div class="ofi-how"><h2>Cómo se juega</h2><ul><li><kbd data-k="←↑↓→">←↑↓→</kbd>Muévete</li><li><kbd data-k="A">A</kbd>Habla con alguien</li><li><kbd data-k="B">B</kbd>Cierra el globo</li><li><kbd data-k="Start">Start</kbd>Tour por el club</li></ul><p>En el celular, toca los botones de la consola. En la computadora, usa el teclado.</p></div>
 </div></section>
 <section class="ofi-hh"><div class="in"><div class="txt"><div><h2>Hire Me Hero</h2><p>He convertido mi CV en un juego de ritmo. Archiva cada CV en su carpeta justo al ritmo y desbloquea mis proyectos reales. Dura 35 segundos.</p></div><a class="go" href="../juega-mi-cv/">Jugar Hire Me Hero</a></div><a class="demo" href="../juega-mi-cv/" tabindex="-1" aria-hidden="true"><canvas id="hhdemo"></canvas></a></div></section>
 <section class="ofi-work"><div class="in"><h2>Cómo trabajo con agentes</h2><ul class="ofi-pts"><li><b>Rapidez</b><span>Cada agente tiene un solo rol, así que trabajan en paralelo y nada espera en fila.</span></li><li><b>Información</b><span>Se pasan el trabajo con contexto y cada decisión queda escrita, así que nadie empieza de cero.</span></li><li><b>Calidad</b><span>Antes de que algo llegue a mí, un agente lo revisa sin saber cómo se hizo y otro lo ataca para buscar fallos.</span></li><li><b>Control</b><span>Yo dirijo y decido: nada se publica ni se envía sin mi sí.</span></li></ul></div></section>
