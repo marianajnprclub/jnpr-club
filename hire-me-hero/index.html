@@ -18,7 +18,9 @@ body{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:trans
 .top{max-width:1312px;margin:0 auto;padding:16px;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .top .logo img{display:block;height:24px;width:auto}
 .top nav{display:flex;gap:8px}
-.top nav a{display:inline-flex;align-items:center;white-space:nowrap;height:48px;padding:0 24px;border-radius:999px;background:var(--w);color:var(--ink);font-family:MW;font-size:16px;text-decoration:none}
+.top nav{gap:24px}
+.top nav a{display:inline-flex;align-items:center;white-space:nowrap;height:48px;color:var(--w);font-family:MW;font-size:16px;text-decoration:none}
+.top nav a:hover{text-decoration:underline;text-underline-offset:4px}
 main{max-width:1312px;margin:0 auto;padding:24px 16px 64px;display:flex;flex-direction:column;gap:24px}
 .head{display:flex;flex-direction:column;gap:16px;max-width:720px}
 h1{font-family:MW;font-weight:400;font-size:clamp(40px,6vw,80px);line-height:1;color:var(--w)}
@@ -86,15 +88,15 @@ body.playing #hh-pz{display:flex}
 .lv{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 .btn{display:inline-flex;align-items:center;justify-content:center;height:56px;padding:0 32px;border:0;border-radius:999px;background:var(--r);color:var(--w);font-family:MW;font-size:16px;letter-spacing:.06em;text-decoration:none;cursor:pointer}
 .btn.alt{background:var(--w);color:var(--ink)}
-.pads{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.pads button{height:72px;border:0;border-radius:999px;background:var(--chrome);color:var(--ink);font-family:MW;font-size:24px;display:flex;align-items:center;justify-content:center;gap:12px;cursor:pointer;touch-action:manipulation;box-shadow:inset 0 -4px 0 rgba(31,17,64,.12),0 4px 0 rgba(31,17,64,.15);transition:transform .06s}
-.pads button i{width:24px;height:18px;border-radius:3px 3px 4px 4px;position:relative}
-.pads button i::before{content:"";position:absolute;left:0;top:-5px;width:11px;height:6px;border-radius:2px 2px 0 0;background:inherit}
-.pads button.on{transform:translateY(3px);box-shadow:inset 0 -2px 0 rgba(31,17,64,.12),0 1px 0 rgba(31,17,64,.15)}
+.pads{display:grid;grid-template-columns:repeat(4,minmax(0,96px));justify-content:center;gap:16px;padding-bottom:8px}
+.pads button{height:72px;border:0;border-radius:16px;background:#F4F4F6;color:var(--ink);font-family:system-ui,sans-serif;font-size:32px;line-height:1;display:flex;align-items:center;justify-content:center;gap:12px;cursor:pointer;touch-action:manipulation;box-shadow:inset 0 0 0 1px rgba(31,17,64,.08),inset 0 -8px 0 #D5D7DD,0 4px 0 #A9ACB5;transition:transform .05s,box-shadow .05s}
+.pads button i{width:16px;height:12px;border-radius:2px 2px 3px 3px;position:relative}
+.pads button i::before{content:"";position:absolute;left:0;top:-4px;width:8px;height:5px;border-radius:2px 2px 0 0;background:inherit}
+.pads button.on{transform:translateY(4px);box-shadow:inset 0 0 0 1px rgba(31,17,64,.08),inset 0 -4px 0 #D5D7DD,0 0 0 #A9ACB5}
 @media (max-width:420px){.pads button i{display:none}}
 .top .logo img{height:20px}
-@media (max-width:420px){.top nav a{padding:0 16px}.top .logo img{height:18px}}
-.credit{font-size:16px;text-align:center}
+@media (max-width:420px){.top .logo img{height:18px}}
+.credit{font-size:16px;text-align:center;color:var(--w)}
 .hud{position:absolute;left:16px;top:16px;display:flex;gap:8px;pointer-events:none}
 .box:has(.menu){width:100%}
 .menu{display:flex;flex-direction:column;gap:8px;width:min(320px,100%)}
@@ -152,7 +154,7 @@ body.fs .stage{flex:1;min-height:0}
   <p class="credit">♪ Original music by Mariana Ortega.</p>
  </div>
 </main>
-<script>const T={"unlocked": "Unlocked:", "combos": [[5, "Shortlist!"], [10, "Second interview!"], [20, "Offer!"], [40, "Corner office!"]], "results": ["Offer!", "Second interview", "Shortlist", "I will keep sending CVs"], "fs": "Full screen", "fs_off": "Exit full screen", "on": "on", "off": "off", "snd_q": "Play with sound?", "snd_p": "The music is part of the game. You can turn it off at any time.", "snd_on": "With sound", "snd_off": "Without sound", "ready": "Ready to hire me?", "how": "Use the four buttons or your arrow keys. Every CV has a folder waiting for it.", "paused": "Paused", "share": "Share my result", "shared": "The image is saved and the link is copied.", "saved": "The image is saved.", "failed": "The image could not be made. Try again.", "locked": "locked", "beat": "Can you beat me?", "by": "A game by Mariana Ortega", "lvl": "Level", "st": ["CVs filed", "best combo", "points"], "lvn": ["Junior", "Senior", "Creative Director"], "resume": "Resume", "restart": "Restart", "menu": "Menu", "sound": "Sound", "pause": "Pause", "lv": ["Junior ★", "Senior ★★", "Creative Director ★★★"], "projects": [{"n": "Pocoyo", "t": "AI images and the licensing guide for Animaj.", "i": "../img/labs/ai/pcy3.webp", "u": "../pocoyo/"}, {"n": "Same Night", "t": "An AI commercial, a funnel and a website.", "i": "../img/sq/samenight-case/samenight.webp", "u": "../same-night/"}, {"n": "Miravia", "t": "Campaigns for Apple, Samsung, Nvidia and Lego.", "i": "../img/sq/miravia/03.webp", "u": "../miravia/"}, {"n": "The Clarity Protocol", "t": "A book website with its own editing panel.", "i": "../img/p/clarity/cover.webp", "u": "../the-clarity-protocol/"}],"summary":(h,t,p,b,s)=>`${h} of ${t} CVs filed (${p}%), best combo ${b}, ${s} points.`};</script><script src="../hire-me-hero/songs.js?v=0812r"></script><script src="../hire-me-hero/game.js?v=0812i"></script><script>{
+<script>const T={"unlocked": "Unlocked:", "combos": [[5, "Shortlist!"], [10, "Second interview!"], [20, "Offer!"], [40, "Corner office!"]], "results": ["Offer!", "Second interview", "Shortlist", "I will keep sending CVs"], "fs": "Full screen", "fs_off": "Exit full screen", "on": "on", "off": "off", "snd_q": "Play with sound?", "snd_p": "The music is part of the game. You can turn it off at any time.", "snd_on": "With sound", "snd_off": "Without sound", "ready": "Ready to hire me?", "how": "Use the four buttons or your arrow keys. Every CV has a folder waiting for it.", "paused": "Paused", "share": "Share my result", "shared": "The image is saved and the link is copied.", "saved": "The image is saved.", "failed": "The image could not be made. Try again.", "locked": "locked", "beat": "Can you beat me?", "by": "A game by Mariana Ortega", "lvl": "Level", "st": ["CVs filed", "best combo", "points"], "lvn": ["Junior", "Senior", "Creative Director"], "resume": "Resume", "restart": "Restart", "menu": "Menu", "sound": "Sound", "pause": "Pause", "lv": ["Junior ★", "Senior ★★", "Creative Director ★★★"], "projects": [{"n": "Pocoyo", "t": "AI images and the licensing guide for Animaj.", "i": "../img/labs/ai/pcy3.webp", "u": "../pocoyo/"}, {"n": "Same Night", "t": "An AI commercial, a funnel and a website.", "i": "../img/sq/samenight-case/samenight.webp", "u": "../same-night/"}, {"n": "Miravia", "t": "Campaigns for Apple, Samsung, Nvidia and Lego.", "i": "../img/sq/miravia/03.webp", "u": "../miravia/"}, {"n": "The Clarity Protocol", "t": "A book website with its own editing panel.", "i": "../img/p/clarity/cover.webp", "u": "../the-clarity-protocol/"}],"summary":(h,t,p,b,s)=>`${h} of ${t} CVs filed (${p}%), best combo ${b}, ${s} points.`};</script><script src="../hire-me-hero/songs.js?v=0909a"></script><script src="../hire-me-hero/game.js?v=0909a"></script><script>{
 const $=id=>document.getElementById(id),fs=()=>document.body.classList.contains('fs');
 const g=HMH.mount($('hh-c'),{t:T,sizer:w=>fs()?$('hh-stage').clientHeight:Math.round(Math.min(w<700?innerHeight*.62:innerHeight-176,w<700?w*1.5:w*.62))});
 let snd=null;try{snd=localStorage.getItem('hh-sound')}catch(e){}let lv='junior',cdT=0,items=[],sel=0,scr='';const theme=HMH_Player(),M=$('hh-menu'),MI=$('hh-mi'),LV=['junior','senior','director'];

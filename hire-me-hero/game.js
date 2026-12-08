@@ -91,6 +91,8 @@ function mount(cv,o){
   px('rgba(31,17,64,.18)',-8,-9,18,22);px(g?GOLD:PAPER,-9,-11,18,22);px(g?R:B,-9,-11,18,5);
   px(INK,-7,-4,5,5);px(INK,-1,-4,7,1);px(INK,-1,-2,5,1);for(let i=0;i<3;i++)px('#B9AFC9',-7,3+i*3,14,1);
   if(g){star(4,6,R);if((performance.now()/120|0)%4===0)px(W,-6,-9,2,2)}x.restore()}
+ /* one animation loop at a time, even if the demo scrolls out and back in quickly */
+ let rafP=0;const go=()=>{if(!rafP)rafP=requestAnimationFrame(()=>{rafP=0;frame()})};
  function frame(){if(!visible)return;const Tm=performance.now(),now=run?sec():0;scene(Tm);
   if(run){for(const n of notes){if(n.st)continue;const d=n.t-now;
     if(demo&&d<.012&&d>-WIN&&Math.random()<.94){hit(n.l);continue}
@@ -100,7 +102,7 @@ function mount(cv,o){
    fx=fx.filter(p=>Tm-p.t<450);
    for(const p of fx){const k=(Tm-p.t)/450,cx=L0+p.l*LW+LW/2;x.globalAlpha=1-k*k;if(p.x){const y=HY-10-k*6;for(let i=-4;i<=4;i++){px('#F12009',cx+i-1,y+i-1,3,3);px('#F12009',cx-i-1,y+i-1,3,3)}x.globalAlpha=1;continue}for(let i=0;i<8;i++){const a=i/8*6.28;px([R,B,M,GOLD][i%4],cx+Math.cos(a)*(4+k*16),HY+2+Math.sin(a)*(3+k*12)-k*6,2,2)}x.globalAlpha=1}
    if(now>endAt){if(demo){run=false;start('junior')}else{end();if(P)P.stop()}}}
-  requestAnimationFrame(frame)}
+  go()}
  function end(){run=false;const tot=notes.length,pc=Math.round(hits/tot*100),r=T.results;
   $('hh-et').textContent=pc>=90?r[0]:pc>=70?r[1]:pc>=40?r[2]:r[3];
   $('hh-es').textContent=T.summary(hits,tot,pc,best,score);
@@ -112,9 +114,8 @@ function mount(cv,o){
    const fr=document.createElement('span');fr.className='ph';const im=new Image();im.src=p.i;im.alt='';im.decoding='async';fr.append(im);const s=document.createElement('span');s.className='nm';s.textContent=p.n;a.append(fr,s);return a}));
   $('hh-end').hidden=false}
  // pause when the demo is off screen or the tab is hidden
- if(demo&&'IntersectionObserver'in window)new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!visible){visible=true;requestAnimationFrame(frame)}visible=v},{rootMargin:'100px'}).observe(cv);
- document.addEventListener('visibilitychange',()=>{if(document.hidden&&run&&!demo){/* a hidden tab drops frames: end the run cleanly */}});
- if(demo){start('junior');requestAnimationFrame(frame)}else{(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>requestAnimationFrame(frame))}
+ if(demo&&'IntersectionObserver'in window)new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!visible){visible=true;go()}visible=v},{rootMargin:'100px'}).observe(cv);
+  if(demo){start('junior');go()}else{(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>go())}
  return{start,hit,layout,stop,mute,pause,get run(){return run},get paused(){return paused}};
 }
 window.HMH={mount};
