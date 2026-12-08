@@ -98,7 +98,7 @@ const SONGS={
    Pausing suspends the audio clock, so the game (which reads this clock) pauses with it. */
 function Player(){let A=null,E=null,timer=null,loopName=null,vol=1;
  const P={get ctx(){return A},
-  play(name,{steps=Infinity,gain=.8,lead=.05}={}){P.stop();A=new (window.AudioContext||window.webkitAudioContext)({latencyHint:'interactive'});A.resume();const S=SONGS[name];vol=S.vol||1;E=Engine(A,A.destination,S.tape||0);E.out.gain.value=gain*vol;P._lv=gain*vol;P._p=false;
+  play(name,{steps=Infinity,gain=.8,lead=.05}={}){P.stop();try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}A=new (window.AudioContext||window.webkitAudioContext)({latencyHint:'interactive'});A.resume();const S=SONGS[name];vol=S.vol||1;const C=A.createDynamicsCompressor();C.threshold.value=-24;C.knee.value=6;C.ratio.value=8;C.attack.value=.003;C.release.value=.2;const M=A.createGain();M.gain.value=1.6;C.connect(M);M.connect(A.destination);E=Engine(A,C,S.tape||0);E.out.gain.value=gain*vol;P._lv=gain*vol;P._p=false;
    const s16=60/S.bpm/4;E.dl.delayTime.value=s16*3;let i=0,t=A.currentTime+lead;const t0=t;
    const tick=()=>{if(!A)return;const now=A.currentTime;while(t<now+.2&&i<steps){if(t>=now)S.play(i%S.len,t,E,i);i++;t+=s16}if(i>=steps)clearInterval(timer)};tick();timer=setInterval(tick,25);return t0},
   stop(){clearInterval(timer);timer=null;clearTimeout(P._pt);P._p=false;if(A){const a=A;try{E.out.gain.setTargetAtTime(0,a.currentTime,.015)}catch(e){}setTimeout(()=>a.close(),80);A=null;E=null}},
