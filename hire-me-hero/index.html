@@ -56,7 +56,7 @@ body.playing #hh-pz{display:flex}
 .got .nm{font-size:16px;line-height:1.2}
 #hh-end{position:fixed;z-index:20;background:var(--r);align-items:flex-start;padding:32px 16px}
 #hh-end .box{margin:auto;gap:24px;width:100%;max-width:560px}
-#hh-et{color:var(--b);font-size:clamp(32px,5vw,56px)}
+#hh-et{width:100%;background:var(--b);color:var(--r);border-radius:24px;padding:16px;box-shadow:0 24px 48px -20px rgb(110 8 0/.55),0 2px 6px rgb(110 8 0/.25);font-size:clamp(32px,5vw,56px)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;background:var(--r);border-radius:24px;padding:16px 8px;box-shadow:0 24px 48px -20px rgb(110 8 0/.55),0 2px 6px rgb(110 8 0/.25),inset 0 1px 0 rgb(255 255 255/.22)}
 .stats div{display:flex;flex-direction:column;gap:8px;padding:0 8px}
@@ -187,8 +187,8 @@ function drawCard(){const cv=document.createElement('canvas');cv.width=1080;cv.h
  x.fillStyle=R;x.fillRect(0,0,W,1920);x.textAlign='center';x.textBaseline='middle';
  const val=n=>{const e=$('hh-s'+n);return e.dataset.v||e.textContent};
  x.fillStyle=Wh;x.font='72px MW';x.fillText('HIRE ME HERO',W/2,320);
- rr(80,400,920,480,64,R);const res=$('hh-et').textContent;x.fillStyle=B;fit(res,840,120,'MW');x.fillText(res,W/2,600);
- const lt=T.lvl+' '+T.lvn[LV.indexOf(lv)];x.fillStyle=Wh;fit(lt,840,56,'MN');x.fillText(lt,W/2,760);
+ rr(80,400,920,480,64,B);const res=$('hh-et').textContent;x.fillStyle=R;fit(res,840,120,'MW');x.fillText(res,W/2,600);
+ const lt=T.lvl+' '+T.lvn[LV.indexOf(lv)];x.fillStyle=R;fit(lt,840,56,'MN');x.fillText(lt,W/2,760);
  [1,2,3].forEach((n,i)=>{const v=val(n),X=80+i*312;rr(X,944,296,352,48,R);x.fillStyle=Wh;fit(v,248,96,'MW');x.fillText(v,X+148,1056);
   const w=T.st[i],k=w.indexOf(' '),L=k>0?[w.slice(0,k),w.slice(k+1)]:[w];L.forEach((l,j)=>{fit(l,264,48,'MN');x.fillText(l,X+148,(L.length>1?1168:1192)+j*56)})});
  rr(80,1360,920,224,112,B);x.fillStyle=I;x.font='64px MW';x.fillText(T.beat,W/2,1432);const u=location.host+location.pathname.replace(/\/$/,'');fit(u,840,48,'MN');x.fillText(u,W/2,1512);
