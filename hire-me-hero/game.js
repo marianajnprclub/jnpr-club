@@ -104,6 +104,9 @@ function mount(cv,o){
  function end(){run=false;const tot=notes.length,pc=Math.round(hits/tot*100),r=T.results;
   $('hh-et').textContent=pc>=90?r[0]:pc>=70?r[1]:pc>=40?r[2]:r[3];
   $('hh-es').textContent=T.summary(hits,tot,pc,best,score);
+  /* the three numbers count up, unless the system asks for less motion */
+  const nums=[['s1',hits,'/'+tot],['s2',best,''],['s3',score,'']],still=matchMedia('(prefers-reduced-motion: reduce)').matches,t0=performance.now();
+  const tick=t=>{const k=still?1:Math.min(1,(t-t0)/900),e=1-Math.pow(1-k,3);for(const [id,v,x] of nums){const el=$('hh-'+id);if(el)el.textContent=Math.round(v*e)+x}if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick);
   const got=$('hh-got');got.replaceChildren(...T.projects.map((p,i)=>{const a=document.createElement('a');a.href=p.u;a.target='_blank';a.rel='noopener';a.className=unlocked.has(i)?'on':'';a.title=p.n;
    const fr=document.createElement('span');fr.className='px';fr.append(pixel(p.i,32));const s=document.createElement('span');s.className='nm';s.textContent=p.n;a.append(fr,s);return a}));
   $('hh-end').hidden=false}
