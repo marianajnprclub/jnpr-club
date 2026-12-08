@@ -13,36 +13,39 @@ function face(k){const g=MAR.map(r=>r.split(''));
  if(k==='oops'){g[9][9]='M';g[9][10]='M';g[10][9]='M';g[10][10]='M';g[8][5]='S';g[8][14]='S'}
  return g}
 const FACES={idle:face(''),blink:face('blink'),happy:face('happy'),oops:face('oops')};
-const MEL=[0,2,4,7,4,2,0,-1,0,2,4,9,7,4,2,4,5,4,2,0,2,4,7,4,9,7,4,2,0,2,-1,0],BASS=[0,0,5,5,3,3,4,4],SCALE=[0,2,4,5,7,9,11,12,14,16],hz=s=>220*Math.pow(2,s/12);
-const STEP=60/112/2,STEPS=128,GOLDS=[16,40,72,104],WIN=.12,FALL=2.1;
 
 function mount(cv,o){
  o=o||{};const T=o.t||{},demo=!!o.demo,x=cv.getContext('2d'),$=id=>document.getElementById(id);
- let A=null,SW,SH,SC,LW,L0,HY,TOP,MX,MS=1,visible=true;
+ let SW,SH,SC,LW,L0,HY,TOP,MX,MS=1,visible=true,paused=false,P=null,L=null,endAt=0,WIN=.13,FALL=2,muted=false;
  let t0=0,notes=[],run=false,score=0,combo=0,best=0,hits=0,unlocked=new Set(),bump=[0,0,0,0],fx=[],mood='idle',moodT=0,throwT=0,throwL=0;
- const clock=()=>demo?performance.now()/1000:A.currentTime;
+ const clock=()=>P&&P.ctx?P.ctx.currentTime:performance.now()/1000;
  const sec=()=>clock()-t0;
  function layout(){const w=cv.clientWidth||cv.parentNode.clientWidth,h=o.sizer?o.sizer(w):Math.round(w*.6);
   SC=w<480?3:4;SW=Math.ceil(w/SC);SH=Math.ceil(h/SC);cv.width=SW;cv.height=SH;cv.style.height=h+'px';x.imageSmoothingEnabled=false;
   LW=Math.min(44,Math.floor((SW-24)/4));L0=Math.floor((SW-LW*4)/2);MS=SH>=128?2:1;TOP=MS===2?52:34;HY=SH-24;MX=Math.floor(SW/2)}
  addEventListener('resize',layout);layout();
- // audio
- function tone(f,at,d,type,g){const q=A.createOscillator(),v=A.createGain();q.type=type;q.frequency.value=f;v.gain.setValueAtTime(0,at);v.gain.linearRampToValueAtTime(g,at+.01);v.gain.exponentialRampToValueAtTime(.0001,at+d);q.connect(v).connect(A.destination);q.start(at);q.stop(at+d+.05)}
- function kick(at){const q=A.createOscillator(),v=A.createGain();q.frequency.setValueAtTime(150,at);q.frequency.exponentialRampToValueAtTime(40,at+.12);v.gain.setValueAtTime(.6,at);v.gain.exponentialRampToValueAtTime(.001,at+.2);q.connect(v).connect(A.destination);q.start(at);q.stop(at+.25)}
- function hat(at){const b=A.createBuffer(1,A.sampleRate*.05,A.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length);const s=A.createBufferSource(),f=A.createBiquadFilter(),v=A.createGain();f.type='highpass';f.frequency.value=7000;v.gain.value=.12;s.buffer=b;s.connect(f).connect(v).connect(A.destination);s.start(at)}
- function chime(){if(!A)return;const t=A.currentTime;[0,4,7,12].forEach((n,i)=>tone(hz(n+24),t+i*.06,.25,'triangle',.08))}
- let audioNodes=[];
- function start(){
-  if(run)return;
-  if(!demo){A=A||new (window.AudioContext||window.webkitAudioContext)();A.resume()}
-  t0=clock()+(demo?.5:2);notes=[];score=0;combo=0;best=0;hits=0;unlocked=new Set();upd();
-  for(let s=0;s<STEPS;s++){const at=t0+s*STEP,m=MEL[s%32];
-   if(!demo){if(s%2==0)kick(at);else hat(at);if(s%8==0)tone(hz(BASS[(s/8)%8]-12),at,STEP*7,'triangle',.22);if(m>=0)tone(hz(SCALE[m]+12),at,STEP*.9,'square',.05)}
-   if(m>=0&&s>=8&&(s%2==0||Math.random()<.2)){const g=GOLDS.includes(s);notes.push({t:s*STEP,l:m%4,g,p:g?GOLDS.indexOf(s):-1,st:0,r:(Math.random()-.5)*.5})}}
-  run=true;if(!demo){$('hh-end').hidden=true;$('hh-intro').hidden=true}}
- function stop(){run=false;if(A){A.close();A=null}}
+ /* levels: the bigger the job, the faster and denser. speed is in desk pixels per second, gap is the least time between two CVs */
+ const LEVELS={junior:{song:'clarity',grid:4,speed:46,gap:.5,lane:.9,win:.15},senior:{song:'domingo',grid:2,speed:62,gap:.28,lane:.55,win:.13},director:{song:'papeleo',grid:1,speed:80,gap:.17,lane:.36,win:.11}};
+ function chart(level){const S=window.HMH_SONGS[level.song],s16=60/S.bpm/4,loops=Math.max(2,Math.round(34/(S.len*s16))),steps=S.len*loops,out=[];
+  const pitches=[...new Set(Array.from({length:S.len},(_,i)=>S.lead(i)).filter(m=>m!=null))].sort((a,b)=>a-b);
+  let last=-9,lastL=[-9,-9,-9,-9];
+  for(let i=16;i<steps;i++){const m=S.lead(i%S.len);if(m==null||i%level.grid)continue;const t=i*s16;
+   let l=Math.min(3,Math.floor(pitches.indexOf(m)*4/pitches.length));
+   if(t-last<level.gap)continue;if(t-lastL[l]<level.lane){const alt=[l+1,l-1,l+2,l-2].find(k=>k>=0&&k<4&&t-lastL[k]>=level.lane);if(alt==null)continue;l=alt}
+   out.push({t,l,g:false,p:-1,st:0,r:(Math.random()-.5)*.4});last=t;lastL[l]=t}
+  [.15,.4,.65,.85].forEach((f,k)=>{const n=out[Math.floor(out.length*f)];if(n){n.g=true;n.p=k}});
+  return{notes:out,steps,s16}}
+ function start(lv){
+  if(run)return;L=LEVELS[lv||'junior'];WIN=L.win;FALL=(HY-TOP)/L.speed;
+  const c=chart(L);notes=c.notes;score=0;combo=0;best=0;hits=0;unlocked=new Set();upd();
+  if(demo){P=null;t0=clock()+.5}else{P=P||window.HMH_Player();t0=P.play(L.song,{steps:c.steps,gain:muted?0:.8,lead:1.6})}
+  endAt=c.steps*c.s16+.8;run=true}
+ function stop(){run=false;paused=false;if(P)P.stop()}
+ function pause(on){if(!run||demo)return;paused=on;if(P)on?P.pause():P.resume()}
+ function chime(){if(P&&!muted)P.chime()}
+ function mute(m){muted=m;if(P)P.gain(m?0:.8)}
  function setMood(m,ms){mood=m;moodT=performance.now()+ms}
- function hit(l){bump[l]=1;if(!run)return;const now=sec();
+ function hit(l){bump[l]=1;if(!run||paused)return;const now=sec();
   const n=notes.find(n=>!n.st&&n.l===l&&Math.abs(n.t-now)<WIN);
   if(!n){combo=0;upd();setMood('oops',400);return}
   n.st=1;hits++;combo++;best=Math.max(best,combo);score+=(Math.abs(n.t-now)<.05?100:60)*(1+Math.floor(combo/10));
@@ -92,11 +95,11 @@ function mount(cv,o){
   if(run){for(const n of notes){if(n.st)continue;const d=n.t-now;
     if(demo&&d<.012&&d>-WIN&&Math.random()<.94){hit(n.l);continue}
     if(d<-WIN){n.st=2;combo=0;upd();setMood('oops',350);continue}if(d>FALL)continue;
-    const k=1-d/FALL,ex=L0+n.l*LW+LW/2,sx=MX+(n.l-1.5)*4;if(!n.th){n.th=1;throwT=Tm;throwL=n.l}
-    sheet(sx+(ex-sx)*Math.min(1,k*1.4),TOP+2+(HY-TOP+2)*k,n.g,n.r*(1-k),.6+.4*Math.min(1,k*2))}
+    const k=1-d/FALL,ex=L0+n.l*LW+LW/2;if(!n.th){n.th=1;throwT=Tm;throwL=n.l}
+    sheet(ex,TOP+2+(HY-TOP+2)*k,n.g,n.r*(1-k),.75+.25*Math.min(1,k*3))}
    fx=fx.filter(p=>Tm-p.t<450);
    for(const p of fx){const k=(Tm-p.t)/450,cx=L0+p.l*LW+LW/2;x.globalAlpha=1-k;for(let i=0;i<8;i++){const a=i/8*6.28;px([R,B,M,GOLD][i%4],cx+Math.cos(a)*(4+k*16),HY+2+Math.sin(a)*(3+k*12)-k*6,2,2)}x.globalAlpha=1}
-   if(now>STEPS*STEP+1){if(demo){run=false;start()}else end()}}
+   if(now>endAt){if(demo){run=false;start('junior')}else{end();if(P)P.stop()}}}
   requestAnimationFrame(frame)}
  function end(){run=false;const tot=notes.length,pc=Math.round(hits/tot*100),r=T.results;
   $('hh-et').textContent=pc>=90?r[0]:pc>=70?r[1]:pc>=40?r[2]:r[3];
@@ -107,8 +110,8 @@ function mount(cv,o){
  // pause when the demo is off screen or the tab is hidden
  if(demo&&'IntersectionObserver'in window)new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!visible){visible=true;requestAnimationFrame(frame)}visible=v},{rootMargin:'100px'}).observe(cv);
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&run&&!demo){/* a hidden tab drops frames: end the run cleanly */}});
- if(demo){start();requestAnimationFrame(frame)}else{(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>requestAnimationFrame(frame))}
- return{start,hit,layout,stop,get run(){return run}};
+ if(demo){start('junior');requestAnimationFrame(frame)}else{(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>requestAnimationFrame(frame))}
+ return{start,hit,layout,stop,mute,pause,get run(){return run},get paused(){return paused}};
 }
 window.HMH={mount};
 })();

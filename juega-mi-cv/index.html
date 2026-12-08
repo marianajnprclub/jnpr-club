@@ -4,7 +4,7 @@
 <meta charset="utf-8"><link rel="preload" href="../fonts/PPMonumentWide-Regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../fonts/PPMonumentNormal-Regular.woff2" as="font" type="font/woff2" crossorigin><!--sec--><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://*.clarity.ms https://gc.zgo.at; connect-src 'self' https://formsubmit.co https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.clarity.ms https://c.bing.com https://jnprclub.goatcounter.com; img-src 'self' data: blob: https://*.google-analytics.com https://*.googletagmanager.com https://*.clarity.ms https://c.bing.com https://jnprclub.goatcounter.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; media-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://formsubmit.co"><meta name="referrer" content="strict-origin-when-cross-origin"><!--/sec-->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hire Me Hero · Juega mi CV · Mariana Ortega | JNPR®</title>
-<meta name="description" content="Un juego de ritmo de 35 segundos: archiva mis CVs al ritmo y desbloquea mis proyectos reales. Hecho por Mariana Ortega, directora creativa.">
+<meta name="description" content="Un juego de ritmo de 35 segundos: archiva mis CVs en su carpeta al ritmo y desbloquea mis proyectos reales. Hecho por Mariana Ortega.">
 <link rel="canonical" href="https://jnpr-club.com/juega-mi-cv/">
 <meta name="theme-color" content="#7ECAE4">
 <link rel="icon" href="../favicon.ico" sizes="any">
@@ -13,7 +13,7 @@
 @font-face{font-family:MN;src:url(../fonts/PPMonumentNormal-Regular.woff2) format('woff2');font-display:block}
 :root{--r:#F12009;--b:#7ECAE4;--ink:#1F1140;--w:#FCFCFC;--chrome:linear-gradient(180deg,#F1F2F4 0%,#C9CCD2 55%,#DADDE2 100%)}
 *{box-sizing:border-box;margin:0}
-html,body{background:var(--b);color:var(--ink);font-family:MN,system-ui,sans-serif;font-size:16px}
+html,body{background:var(--r);color:var(--ink);font-family:MN,system-ui,sans-serif;font-size:16px}
 body{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 .top{max-width:1312px;margin:0 auto;padding:16px;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .top .logo img{display:block;height:24px;width:auto}
@@ -21,10 +21,9 @@ body{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:trans
 .top nav a{display:inline-flex;align-items:center;white-space:nowrap;height:48px;padding:0 24px;border-radius:999px;background:var(--w);color:var(--ink);font-family:MW;font-size:16px;text-decoration:none}
 main{max-width:1312px;margin:0 auto;padding:24px 16px 64px;display:flex;flex-direction:column;gap:24px}
 .head{display:flex;flex-direction:column;gap:16px;max-width:720px}
-h1{font-family:MW;font-weight:400;font-size:clamp(40px,6vw,80px);line-height:1;color:var(--r)}
+h1{font-family:MW;font-weight:400;font-size:clamp(40px,6vw,80px);line-height:1;color:var(--w)}
 .sub{font-size:18px;line-height:1.5}
 .game{position:relative;display:flex;flex-direction:column;gap:16px}
-.chips{display:flex;justify-content:space-between;gap:8px}
 .chip{background:var(--w);border-radius:999px;padding:8px 16px;line-height:24px;font-family:MW;font-size:16px;box-shadow:0 4px 0 rgba(31,17,64,.12)}
 .chip b{font-weight:400;color:var(--r)}
 .stage{position:relative;border-radius:24px;overflow:hidden;background:#F3D9C4;box-shadow:0 24px 64px rgba(31,17,64,.18);touch-action:manipulation}
@@ -33,7 +32,7 @@ h1{font-family:MW;font-weight:400;font-size:clamp(40px,6vw,80px);line-height:1;c
 #hh-combo.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
 .px{display:block;background:var(--ink);border-radius:8px;overflow:hidden}
 .pxc{display:block;width:100%;height:100%;object-fit:contain;image-rendering:pixelated;image-rendering:crisp-edges}
-#hh-card{position:absolute;right:16px;top:16px;width:min(360px,calc(100% - 32px));background:var(--w);color:var(--ink);text-decoration:none;border-radius:16px;padding:8px;display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:center;transform:translateX(calc(100% + 32px));transition:transform .4s cubic-bezier(.2,1.2,.3,1);box-shadow:0 16px 40px rgba(31,17,64,.25)}
+#hh-card{position:absolute;right:16px;top:80px;width:min(360px,calc(100% - 32px));background:var(--w);color:var(--ink);text-decoration:none;border-radius:16px;padding:8px;display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:center;transform:translateX(calc(100% + 32px));transition:transform .4s cubic-bezier(.2,1.2,.3,1);box-shadow:0 16px 40px rgba(31,17,64,.25)}
 #hh-card.show{transform:none}
 #hh-card .px{width:96px;height:96px}
 #hh-card b{display:block;font-family:MW;font-weight:400;font-size:16px;color:var(--r);margin-bottom:8px}
@@ -41,7 +40,14 @@ h1{font-family:MW;font-weight:400;font-size:clamp(40px,6vw,80px);line-height:1;c
 #hh-card em{font-style:normal;text-decoration:underline;text-underline-offset:3px}
 @media (max-width:599px){#hh-card{top:40%;left:16px;right:16px;width:auto;grid-template-columns:72px 1fr;transform:translateY(-50%) scale(.6);opacity:0;pointer-events:none;transition:.3s cubic-bezier(.2,1.4,.3,1)}#hh-card.show{transform:translateY(-50%);opacity:1;pointer-events:auto}#hh-card .px{width:72px;height:72px}}
 .over{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;background:rgba(126,202,228,.94);overflow:auto}
-.over[hidden]{display:none}
+.over[hidden],.box[hidden]{display:none}
+#hh-pz{position:absolute;right:16px;top:16px;z-index:5;width:48px;height:48px;border:0;border-radius:50%;background:var(--chrome);display:none;align-items:center;justify-content:center;gap:6px;cursor:pointer;box-shadow:0 4px 0 rgba(31,17,64,.15)}
+#hh-pz i{width:6px;height:18px;border-radius:2px;background:var(--ink)}
+body.playing #hh-pz{display:flex}
+#hh-cd{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:MW;font-size:clamp(96px,20vw,160px);color:var(--r);pointer-events:none;text-shadow:0 8px 0 rgba(31,17,64,.15)}
+#hh-cd[hidden]{display:none}
+#hh-cd.go{animation:cd .9s cubic-bezier(.2,1.4,.3,1)}
+@keyframes cd{from{transform:scale(1.8);opacity:0}30%{transform:scale(1);opacity:1}to{opacity:.0}}
 .box{max-width:640px;display:flex;flex-direction:column;gap:24px;align-items:center}
 .box h2{font-family:MW;font-weight:400;font-size:clamp(28px,5vw,48px);line-height:1.05;color:var(--r)}
 .box p{font-size:18px;line-height:1.5}
@@ -64,68 +70,82 @@ h1{font-family:MW;font-weight:400;font-size:clamp(40px,6vw,80px);line-height:1;c
 @media (max-width:420px){.pads button i{display:none}}
 .top .logo img{height:20px}
 @media (max-width:420px){.top nav a{padding:0 16px}.top .logo img{height:18px}}
-.bar{display:flex;gap:8px;justify-content:center}
-.hint{font-size:16px;text-align:center}
-@media (pointer:coarse){.hint{display:none}}
+.credit{font-size:16px;text-align:center}
+.hud{position:absolute;left:16px;top:16px;display:flex;gap:8px;pointer-events:none}
+.box:has(.menu){width:100%}
+.menu{display:flex;flex-direction:column;gap:8px;width:min(320px,100%)}
+.menu button,.menu .btn{position:relative;width:100%;height:56px;padding:0 40px;border:0;border-radius:999px;background:var(--w);color:var(--ink);font-family:MW;font-size:16px;white-space:nowrap;cursor:pointer;display:flex;align-items:center;justify-content:center;text-decoration:none}
+.menu button.sel,.menu .btn:hover,.menu .btn:focus-visible{background:var(--r);color:var(--w)}
+.menu button.sel::before{content:"▶";position:absolute;left:16px;font-size:16px}
+.menu .sep{height:16px}
+.menu .btn:not(.alt){background:var(--r);color:var(--w)}
+.box h2{text-wrap:balance}
+body:not(.playing) .hud{visibility:hidden}
+#hh-mp[hidden]{display:none}
 body.fs{overflow:hidden}
-body.fs .game{position:fixed;inset:0;z-index:9;background:var(--b);padding:16px 16px calc(16px + env(safe-area-inset-bottom));justify-content:center}
+body.fs .game{position:fixed;inset:0;z-index:9;background:var(--r);padding:16px 16px calc(16px + env(safe-area-inset-bottom));justify-content:center}
 body.fs .stage{flex:1;min-height:0}
-body.fs .hint{display:none}
 </style>
-<!--seo--><meta name="robots" content="max-image-preview:large, max-snippet:-1">
-<link rel="alternate" hreflang="en" href="https://jnpr-club.com/hire-me-hero/">
-<link rel="alternate" hreflang="es" href="https://jnpr-club.com/juega-mi-cv/">
-<link rel="alternate" hreflang="x-default" href="https://jnpr-club.com/hire-me-hero/">
-<meta property="og:title" content="Hire Me Hero · Juega mi CV · Mariana Ortega | JNPR®">
-<meta property="og:description" content="Un juego de ritmo de 35 segundos: archiva mis CVs al ritmo y desbloquea mis proyectos reales. Hecho por Mariana Ortega, directora creativa.">
-<meta property="og:image" content="https://jnpr-club.com/img/share-hirehero.jpg">
-<meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:locale" content="es_ES">
-<meta property="og:locale:alternate" content="en_GB">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Hire Me Hero · Juega mi CV · Mariana Ortega | JNPR®">
-<meta name="twitter:description" content="Un juego de ritmo de 35 segundos: archiva mis CVs al ritmo y desbloquea mis proyectos reales. Hecho por Mariana Ortega, directora creativa.">
-<meta name="twitter:image" content="https://jnpr-club.com/img/share-hirehero.jpg">
-<meta property="og:url" content="https://jnpr-club.com/juega-mi-cv/">
-<meta property="og:type" content="website">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://jnpr-club.com/es/"}, {"@type": "ListItem", "position": 2, "name": "Hire Me Hero", "item": "https://jnpr-club.com/juega-mi-cv/"}]}]}</script><!--/seo-->
 </head>
 <body>
 <header class="top"><a class="logo" href="../es/"><img src="../img/jnpr-wordmark.svg" alt="JNPR®" width="661" height="163"></a><nav><a href="../el-club/">← El Club</a><a href="../hire-me-hero/" hreflang="en">EN</a></nav></header>
 <main>
- <div class="head"><h1>Hire Me Hero</h1><p class="sub">Mis CVs cruzan el escritorio sin parar. Archiva cada uno en su carpeta justo al ritmo, y los dorados desbloquean mis proyectos reales.</p></div>
+ <div class="head"><h1>Hire Me Hero</h1></div>
  <div class="game">
-  <div class="chips"><span class="chip">Puntos <b id="hh-sc">0</b></span><span class="chip">Combo <b id="hh-cb">0</b></span></div>
   <div class="stage" id="hh-stage">
    <canvas id="hh-c" aria-label="Hire Me Hero: un escritorio donde los CVs llegan a cuatro carpetas"></canvas>
+   <div class="hud"><span class="chip">Puntos <b id="hh-sc">0</b></span><span class="chip">Combo <b id="hh-cb">0</b></span></div>
+   <button type="button" id="hh-pz" aria-label="Pausa"><i></i><i></i></button>
    <div id="hh-combo" aria-live="polite"></div>
    <a id="hh-card" target="_blank" rel="noopener"><span class="px"></span><span><b></b><p></p></span></a>
-   <div class="over" id="hh-intro"><div class="box"><h2>¿Me contratas?</h2><p>Usa los cuatro botones o las flechas del teclado. Cada CV tiene una carpeta que lo espera.</p><div class="lv"><button type="button" class="btn" id="hh-go">Jugar</button><button type="button" class="btn alt" data-fs>Pantalla completa</button></div></div></div>
+   <div id="hh-cd" aria-live="polite" hidden></div>
+   <div class="over" id="hh-menu"><div class="box"><h2 id="hh-mt"></h2><p id="hh-mp"></p><div class="menu" id="hh-mi"></div></div></div>
    <div class="over" id="hh-end" hidden><div class="box">
     <h2 id="hh-et"></h2><p id="hh-es"></p><div class="got" id="hh-got"></div><p>¿Te ha gustado? Contrátame de verdad.</p>
-    <div class="lv"><a class="btn" href="../cv/Mariana-Ortega_CV.pdf" target="_blank" rel="noopener">Ver mi CV</a><a class="btn alt" href="mailto:mariana.jnprclub@gmail.com?subject=Hire%20Me%20Hero">Escríbeme</a><button type="button" class="btn alt" id="hh-again">Otra vez</button></div>
+    <div class="menu"><a class="btn" href="../cv/Mariana-Ortega_CV.pdf" target="_blank" rel="noopener">Ver mi CV</a><a class="btn alt" href="mailto:mariana.jnprclub@gmail.com?subject=Hire%20Me%20Hero">Escríbeme</a><button type="button" class="btn alt" data-menu>Otra vez</button></div>
    </div></div>
   </div>
   <div class="pads"><button type="button" data-l="0" aria-label="Carpeta izquierda"><i style="background:#7ECAE4"></i>←</button><button type="button" data-l="1" aria-label="Carpeta de abajo"><i style="background:#E0218A"></i>↓</button><button type="button" data-l="2" aria-label="Carpeta de arriba"><i style="background:#F12009"></i>↑</button><button type="button" data-l="3" aria-label="Carpeta derecha"><i style="background:#1F1140"></i>→</button></div>
-  <div class="bar"><button type="button" class="btn alt" data-fs>Pantalla completa</button></div>
-  <p class="hint">Con teclado, juega con las flechas. Pulsa F para pantalla completa.</p>
+  <p class="credit">♪ Música original de Mariana Ortega.</p>
  </div>
 </main>
-<script>const T={"unlocked": "Desbloqueado:", "combos": [[5, "¡Preseleccionada!"], [10, "¡Segunda entrevista!"], [20, "¡Oferta!"], [40, "¡Despacho propio!"]], "results": ["¡Oferta!", "Segunda entrevista", "Preseleccionada", "Seguiré mandando CVs"], "fs": "Pantalla completa", "fs_off": "Salir de pantalla completa", "projects": [{"n": "Pocoyo", "t": "Imágenes con IA y la guía de licencias para Animaj.", "i": "../img/p/pocoyo/guide-29.webp", "u": "../guia-pocoyo/"}, {"n": "Same Night", "t": "Un anuncio con IA, un embudo de ventas y una web.", "i": "../img/sq/samenight-case/samenight.webp", "u": "../caso-same-night/"}, {"n": "Miravia", "t": "Campañas para Apple, Samsung, Nvidia y Lego.", "i": "../img/sq/miravia/01.webp", "u": "../caso-miravia/"}, {"n": "The Clarity Protocol", "t": "La web de un libro con su propio panel de edición.", "i": "../img/p/clarity/cover.webp", "u": "../caso-the-clarity-protocol/"}],"summary":(h,t,p,b,s)=>`${h} de ${t} CVs archivados (${p} %), mejor combo ${b}, ${s} puntos.`};</script><script src="../hire-me-hero/game.js?v=0812a"></script><script>{
-const fs=()=>document.body.classList.contains('fs');
-const g=HMH.mount(document.getElementById('hh-c'),{t:T,sizer:w=>fs()?document.getElementById('hh-stage').clientHeight:Math.round(Math.min(innerHeight*(w<700?.62:.76),w<700?w*1.5:w*.62))});
+<script>const T={"unlocked": "Desbloqueado:", "combos": [[5, "¡Preseleccionada!"], [10, "¡Segunda entrevista!"], [20, "¡Oferta!"], [40, "¡Despacho propio!"]], "results": ["¡Oferta!", "Segunda entrevista", "Preseleccionada", "Seguiré mandando CVs"], "fs": "Pantalla completa", "fs_off": "Salir de pantalla completa", "on": "sí", "off": "no", "snd_q": "¿Juegas con sonido?", "snd_p": "La música es parte del juego. Puedes quitarla cuando quieras.", "snd_on": "Con sonido", "snd_off": "Sin sonido", "ready": "¿Me contratas?", "how": "Usa los cuatro botones o las flechas del teclado. Cada CV tiene una carpeta que lo espera.", "paused": "En pausa", "resume": "Seguir", "restart": "Reiniciar", "menu": "Menú", "sound": "Sonido", "pause": "Pausa", "lv": ["Junior ★", "Senior ★★", "Creative Director ★★★"], "projects": [{"n": "Pocoyo", "t": "Imágenes con IA y la guía de licencias para Animaj.", "i": "../img/p/pocoyo/guide-29.webp", "u": "../guia-pocoyo/"}, {"n": "Same Night", "t": "Un anuncio con IA, un embudo de ventas y una web.", "i": "../img/sq/samenight-case/samenight.webp", "u": "../caso-same-night/"}, {"n": "Miravia", "t": "Campañas para Apple, Samsung, Nvidia y Lego.", "i": "../img/sq/miravia/01.webp", "u": "../caso-miravia/"}, {"n": "The Clarity Protocol", "t": "La web de un libro con su propio panel de edición.", "i": "../img/p/clarity/cover.webp", "u": "../caso-the-clarity-protocol/"}],"summary":(h,t,p,b,s)=>`${h} de ${t} CVs archivados (${p} %), mejor combo ${b}, ${s} puntos.`};</script><script src="../hire-me-hero/songs.js?v=0812b"></script><script src="../hire-me-hero/game.js?v=0812c"></script><script>{
+const $=id=>document.getElementById(id),fs=()=>document.body.classList.contains('fs');
+const g=HMH.mount($('hh-c'),{t:T,sizer:w=>fs()?$('hh-stage').clientHeight:Math.round(Math.min(w<700?innerHeight*.62:innerHeight-176,w<700?w*1.5:w*.62))});
+let snd=null;try{snd=localStorage.getItem('hh-sound')}catch(e){}let lv='junior',cdT=0,items=[],sel=0,scr='';const theme=HMH_Player(),M=$('hh-menu'),MI=$('hh-mi'),LV=['junior','senior','director'];
+const music=on=>{if(on&&snd==='1')theme.play('jnpr',{gain:.3});else theme.stop()};
+const setSnd=v=>{snd=v;try{localStorage.setItem('hh-sound',v)}catch(e){}g.mute(v!=='1')};
+const sndItem=[()=>T.sound+': '+(snd==='1'?T.on:T.off),()=>{setSnd(snd==='1'?'0':'1');if(scr==='title')music(true)}],fsItem=[()=>fs()?T.fs_off:T.fs,()=>toggle()];
+function show(k){scr=k;M.hidden=false;$('hh-end').hidden=true;document.body.classList.remove('playing');
+ const S={sound:[T.snd_q,'',[[T.snd_on,()=>{setSnd('1');show('title')}],[T.snd_off,()=>{setSnd('0');show('title')}]]],
+  title:[T.ready,'',[...LV.map((l,i)=>[T.lv[i],()=>play(l)]),0,sndItem,fsItem]],
+  pause:[T.paused,'',[[T.resume,()=>pz(false)],[T.restart,()=>play(lv)],sndItem,[T.menu,menu]]]}[k];
+ $('hh-mt').textContent=S[0];$('hh-mp').textContent=S[1];$('hh-mp').hidden=!S[1];MI.textContent='';items=[];
+ S[2].forEach(it=>{if(!it){const d=document.createElement('span');d.className='sep';MI.append(d);return}
+  const b=document.createElement('button'),i=items.length;b.type='button';b._l=typeof it[0]==='function'?it[0]:()=>it[0];b.textContent=b._l();
+  b.onpointerenter=()=>mark(i);b.onclick=()=>{it[1]();items.forEach(x=>x.textContent=x._l())};items.push(b);MI.append(b)});mark(0)}
+function mark(i){sel=(i+items.length)%items.length;items.forEach((b,j)=>b.classList.toggle('sel',j===sel))}
+function play(l){lv=l;music(false);clearTimeout(cdT);$('hh-cd').hidden=true;M.hidden=true;$('hh-end').hidden=true;scr='';g.stop();g.start(l);const r=$('hh-stage').getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)document.querySelector('.game').scrollIntoView({behavior:'smooth',block:'end'});document.body.classList.add('playing')}
+function pz(on){if(!g.run)return;clearTimeout(cdT);if(on){g.pause(true);$('hh-cd').hidden=true;show('pause');document.body.classList.add('playing');return}
+ M.hidden=true;scr='';const cd=$('hh-cd');let n=3;const step=()=>{if(!n){cd.hidden=true;g.pause(false);return}cd.hidden=false;cd.textContent=n;cd.classList.remove('go');void cd.offsetWidth;cd.classList.add('go');n--;cdT=setTimeout(step,700)};step()}
+function menu(){clearTimeout(cdT);$('hh-cd').hidden=true;g.stop();if(snd===null)show('sound');else{show('title');music(true)}}
+document.querySelectorAll('[data-menu]').forEach(b=>b.onclick=menu);
+$('hh-pz').onclick=()=>pz(!g.paused);
+new MutationObserver(()=>{if(!$('hh-end').hidden){document.body.classList.remove('playing');setTimeout(()=>$('hh-end').querySelector('.menu .btn').focus({preventScroll:true}),400)}}).observe($('hh-end'),{attributes:true});
+g.mute(snd!=='1');menu();
 const K={ArrowLeft:0,ArrowDown:1,ArrowUp:2,ArrowRight:3},pads=[...document.querySelectorAll('.pads button')];
 const press=l=>{pads[l].classList.add('on');setTimeout(()=>pads[l].classList.remove('on'),90);g.hit(l)};
-addEventListener('keydown',e=>{if(e.key in K){e.preventDefault();if(!e.repeat)press(K[e.key])}else if(e.key==='Enter'&&!g.run&&!document.getElementById('hh-intro').hidden){g.start()}else if(e.key==='Escape'&&fs()){toggle()}else if((e.key==='f'||e.key==='F')&&!e.metaKey&&!e.ctrlKey&&!e.altKey){toggle()}});
+addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;
+ if(!M.hidden){if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();mark(sel+(e.key==='ArrowDown'?1:-1));return}
+  if(e.key==='Enter'||e.key===' '){e.preventDefault();items[sel].click();return}if(e.key==='Escape'&&scr==='pause'){pz(false);return}}
+ if(!$('hh-end').hidden){if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();const b=[...$('hh-end').querySelectorAll('.menu .btn')],i=b.indexOf(document.activeElement);b[(i+(e.key==='ArrowDown'?1:-1)+b.length)%b.length].focus()}return}
+ if(e.key in K){e.preventDefault();if(!e.repeat)press(K[e.key])}
+ else if(e.key==='p'||e.key==='P'||(e.key==='Escape'&&g.run&&!fs())){if(g.run&&$('hh-cd').hidden)pz(!g.paused)}
+ else if(e.key==='Escape'&&fs()){toggle()}else if(e.key==='f'||e.key==='F'){toggle()}});
 pads.forEach(b=>b.addEventListener('pointerdown',e=>{e.preventDefault();press(+b.dataset.l)}));
-document.getElementById('hh-go').onclick=g.start;document.getElementById('hh-again').onclick=g.start;
-function toggle(){const on=!fs();document.body.classList.toggle('fs',on);document.querySelectorAll('[data-fs]').forEach(b=>b.textContent=on?T.fs_off:T.fs);
- const d=document.documentElement;if(on&&d.requestFullscreen)d.requestFullscreen().catch(()=>{});if(!on&&document.fullscreenElement)document.exitFullscreen().catch(()=>{});requestAnimationFrame(()=>requestAnimationFrame(g.layout))}
-document.querySelectorAll('[data-fs]').forEach(b=>b.onclick=toggle);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&g.run&&!g.paused)pz(true)});
+function toggle(){const on=!fs();document.body.classList.toggle('fs',on); const d=document.documentElement;if(on&&d.requestFullscreen)d.requestFullscreen().catch(()=>{});if(!on&&document.fullscreenElement)document.exitFullscreen().catch(()=>{});requestAnimationFrame(()=>requestAnimationFrame(g.layout))}
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&fs())toggle()});
-if(location.hash==='#play'){toggle()}
 }</script>
 <script src="../analytics.js?v=0612d" defer></script>
 </body>
