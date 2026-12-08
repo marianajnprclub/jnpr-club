@@ -53,7 +53,7 @@ function mount(cv,o){
   const c=(T.combos||[]).find(c=>c[0]===combo);if(c){!demo&&say(c[1]);setMood('happy',1000)}upd()}
  function upd(){if(demo)return;$('hh-sc').textContent=score;$('hh-cb').textContent=combo}
  let st,ct;function say(s){const e=$('hh-combo');e.textContent=s;e.classList.add('show');clearTimeout(st);st=setTimeout(()=>e.classList.remove('show'),1100)}
- function card(i){const p=T.projects[i],c=$('hh-card');c.href=p.u;c.querySelector('.px').replaceChildren(pixel(p.i,40));c.querySelector('b').textContent=T.unlocked+' '+p.n;c.querySelector('p').textContent=p.t;c.classList.add('show');clearTimeout(ct);ct=setTimeout(()=>c.classList.remove('show'),3200)}
+ function card(i){const p=T.projects[i],c=$('hh-card');c.href=p.u;c.querySelector('.px').replaceChildren(pixel(p.i,40));c.querySelector('b').textContent=T.unlocked+' '+p.n;c.querySelector('p').textContent=p.t;c.classList.add('show');clearTimeout(ct);ct=setTimeout(()=>c.classList.remove("show"),2200)}
  // the whole photo, never cropped, redrawn as 8-bit
  const imgs={};function pixel(src,w){const k=document.createElement('canvas'),g=k.getContext('2d');k.className='pxc';
   const draw=im=>{const h=Math.round(w*im.naturalHeight/im.naturalWidth);k.width=w;k.height=h;g.imageSmoothingEnabled=true;g.drawImage(im,0,0,w,h)};
