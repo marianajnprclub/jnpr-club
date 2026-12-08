@@ -56,27 +56,31 @@ body.playing #hh-pz{display:flex}
 .got .nm{font-size:16px;line-height:1.2}
 #hh-end{position:fixed;z-index:20;background:var(--r);align-items:flex-start;padding:32px 16px}
 #hh-end .box{margin:auto;gap:24px;width:100%;max-width:560px}
-#hh-et{color:var(--w);font-size:clamp(32px,5vw,56px)}
+#hh-et{color:var(--b);font-size:clamp(32px,5vw,56px)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%}
-.stats div,#hh-end .got a{background:var(--w);border-radius:24px;box-shadow:0 30px 60px -30px rgb(31 17 64/.35),0 4px 14px rgb(31 17 64/.06)}
-.stats div{padding:16px 8px;display:flex;flex-direction:column;gap:4px}
-.stats b{font-family:MW;font-weight:400;font-size:clamp(28px,6vw,40px);line-height:1;color:var(--r)}
-.stats span{font-size:16px;line-height:1.25;color:var(--ink)}
-#hh-end .got{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr}
-#hh-end .got a{padding:8px 8px 16px;opacity:1;filter:none}
-#hh-end .got .px{position:relative;width:100%;aspect-ratio:4/3;border-radius:16px}
-#hh-end .got a:not(.on) .px{background:#E4DED8}#hh-end .got a:not(.on) .px>*{filter:grayscale(1);opacity:.45}
-#hh-end .got a:not(.on) .px::after{content:"🔒";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:32px}
-#hh-end .got a:not(.on) .nm{color:#6E6660}
-#hh-end .got .nm{flex:1;display:flex;align-items:center;justify-content:center}
-#hh-end .endq{color:var(--w);font-size:18px}
-#hh-end .menu{width:100%}
-#hh-end .menu .btn{background:var(--w);color:var(--ink)}
-#hh-end .menu .btn:focus{background:var(--blue,#7ECAE4);color:var(--ink);outline:none}
-#hh-end .menu .btn:focus::before{content:"▶";position:absolute;left:24px;color:var(--ink)}
-@media (max-width:599px){#hh-end{padding:24px 16px}#hh-end .box{gap:16px}.stats div{padding:8px}.stats span{min-height:2.5em}#hh-end .got .px{aspect-ratio:16/9}#hh-end .got a{padding:8px 8px 8px}}
-@media (min-width:900px){#hh-end .box{max-width:720px}#hh-end .got{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;background:var(--r);border-radius:24px;padding:16px 8px;box-shadow:0 24px 48px -20px rgb(110 8 0/.55),0 2px 6px rgb(110 8 0/.25),inset 0 1px 0 rgb(255 255 255/.22)}
+.stats div{display:flex;flex-direction:column;gap:8px;padding:0 8px}
+.stats div+div{border-left:2px solid rgb(255 255 255/.2)}
+.stats b{font-family:MW;font-weight:400;font-size:clamp(24px,5vw,32px);line-height:1;color:var(--w)}
+.stats span{font-size:16px;line-height:1.25;color:var(--w)}
+#hh-end .got{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 16px}
+#hh-end .got a{flex-direction:row;align-items:center;gap:16px;opacity:1;filter:none;color:var(--w);text-align:left}
+#hh-end .got .ph{position:relative;display:block;flex:none;width:64px;height:80px;border-radius:16px;overflow:hidden;background:var(--b);box-shadow:0 16px 32px -12px rgb(110 8 0/.6)}
+#hh-end .got .ph img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+#hh-end .got a:not(.on) .ph img{filter:grayscale(1) blur(4px);opacity:.5;transform:scale(1.1)}
+#hh-end .got a:not(.on) .ph::after{content:"🔒";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:24px}
+#hh-end .got .nm{font-size:16px;line-height:1.25}
+#hh-end .got a.on:hover .nm{text-decoration:underline}
+#hh-end .endq{color:var(--w);font-size:16px}
+#hh-sm[hidden]{display:none}
+#hh-end .menu{width:min(400px,100%);display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#hh-end .menu .btn{background:var(--r);color:var(--w);padding:0 16px;box-shadow:0 24px 48px -20px rgb(110 8 0/.55),0 2px 6px rgb(110 8 0/.25),inset 0 1px 0 rgb(255 255 255/.22)}
+#hh-end .menu .btn:hover{filter:brightness(1.06)}
+#hh-end .menu .btn.sh,#hh-end .menu a.btn:not(.alt){grid-column:1/-1}
+#hh-end .menu .btn.sh{background:var(--b);color:var(--ink)}
+#hh-end .menu .btn:focus{outline:3px solid var(--w);outline-offset:2px}
+@media (max-width:599px){#hh-end{padding:32px 16px}#hh-end .box{gap:24px}.stats{padding:16px 0}.stats span{min-height:2.5em}}
+@media (min-width:900px){#hh-end .box{max-width:560px}}
 @media (max-width:599px){.got{grid-template-columns:repeat(2,1fr)}.got .px{aspect-ratio:4/3}.box{gap:16px}.box p{font-size:16px}}
 .lv{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 .btn{display:inline-flex;align-items:center;justify-content:center;height:56px;padding:0 32px;border:0;border-radius:999px;background:var(--r);color:var(--w);font-family:MW;font-size:16px;letter-spacing:.06em;text-decoration:none;cursor:pointer}
@@ -140,14 +144,14 @@ body.fs .stage{flex:1;min-height:0}
    <div class="over" id="hh-menu"><div class="box"><h2 id="hh-mt"></h2><p id="hh-mp"></p><div class="menu" id="hh-mi"></div></div></div>
    <div class="over" id="hh-end" hidden><div class="box">
     <h2 id="hh-et"></h2><p id="hh-es" class="sr"></p><div class="stats" aria-hidden="true"><div><b id="hh-s1">0</b><span>CVs archivados</span></div><div><b id="hh-s2">0</b><span>mejor combo</span></div><div><b id="hh-s3">0</b><span>puntos</span></div></div><div class="got" id="hh-got"></div><p class="endq">¿Te ha gustado? Contrátame de verdad.</p>
-    <div class="menu"><a class="btn" href="../cv/Mariana-Ortega_CV.pdf" target="_blank" rel="noopener">Ver mi CV</a><a class="btn alt" href="mailto:mariana.jnprclub@gmail.com?subject=Hire%20Me%20Hero">Escríbeme</a><button type="button" class="btn alt" data-menu>Otra vez</button></div>
+    <div class="menu"><button type="button" class="btn sh" id="hh-share">Compartir mi resultado</button><a class="btn" href="../cv/Mariana-Ortega_CV.pdf" target="_blank" rel="noopener">Ver mi CV</a><a class="btn alt" href="mailto:mariana.jnprclub@gmail.com?subject=Hire%20Me%20Hero">Escríbeme</a><button type="button" class="btn alt" data-menu>Otra vez</button></div><p class="endq" id="hh-sm" aria-live="polite" hidden></p>
    </div></div>
   </div>
   <div class="pads"><button type="button" data-l="0" aria-label="Carpeta izquierda"><i style="background:#7ECAE4"></i>←</button><button type="button" data-l="1" aria-label="Carpeta de abajo"><i style="background:#E0218A"></i>↓</button><button type="button" data-l="2" aria-label="Carpeta de arriba"><i style="background:#F12009"></i>↑</button><button type="button" data-l="3" aria-label="Carpeta derecha"><i style="background:#1F1140"></i>→</button></div>
   <p class="credit">♪ Música original de Mariana Ortega.</p>
  </div>
 </main>
-<script>const T={"unlocked": "Desbloqueado:", "combos": [[5, "¡Preseleccionada!"], [10, "¡Segunda entrevista!"], [20, "¡Oferta!"], [40, "¡Despacho propio!"]], "results": ["¡Oferta!", "Segunda entrevista", "Preseleccionada", "Seguiré mandando CVs"], "fs": "Pantalla completa", "fs_off": "Salir de pantalla completa", "on": "sí", "off": "no", "snd_q": "¿Juegas con sonido?", "snd_p": "La música es parte del juego. Puedes quitarla cuando quieras.", "snd_on": "Con sonido", "snd_off": "Sin sonido", "ready": "¿Me contratas?", "how": "Usa los cuatro botones o las flechas del teclado. Cada CV tiene una carpeta que lo espera.", "paused": "En pausa", "resume": "Seguir", "restart": "Reiniciar", "menu": "Menú", "sound": "Sonido", "pause": "Pausa", "lv": ["Junior ★", "Senior ★★", "Creative Director ★★★"], "projects": [{"n": "Pocoyo", "t": "Imágenes con IA y la guía de licencias para Animaj.", "i": "../img/p/pocoyo/guide-29.webp", "u": "../guia-pocoyo/"}, {"n": "Same Night", "t": "Un anuncio con IA, un embudo de ventas y una web.", "i": "../img/sq/samenight-case/samenight.webp", "u": "../caso-same-night/"}, {"n": "Miravia", "t": "Campañas para Apple, Samsung, Nvidia y Lego.", "i": "../img/sq/miravia/01.webp", "u": "../caso-miravia/"}, {"n": "The Clarity Protocol", "t": "La web de un libro con su propio panel de edición.", "i": "../img/p/clarity/cover.webp", "u": "../caso-the-clarity-protocol/"}],"summary":(h,t,p,b,s)=>`${h} de ${t} CVs archivados (${p} %), mejor combo ${b}, ${s} puntos.`};</script><script src="../hire-me-hero/songs.js?v=0812r"></script><script src="../hire-me-hero/game.js?v=0812g"></script><script>{
+<script>const T={"unlocked": "Desbloqueado:", "combos": [[5, "¡Preseleccionada!"], [10, "¡Segunda entrevista!"], [20, "¡Oferta!"], [40, "¡Despacho propio!"]], "results": ["¡Oferta!", "Segunda entrevista", "Preseleccionada", "Seguiré mandando CVs"], "fs": "Pantalla completa", "fs_off": "Salir de pantalla completa", "on": "sí", "off": "no", "snd_q": "¿Juegas con sonido?", "snd_p": "La música es parte del juego. Puedes quitarla cuando quieras.", "snd_on": "Con sonido", "snd_off": "Sin sonido", "ready": "¿Me contratas?", "how": "Usa los cuatro botones o las flechas del teclado. Cada CV tiene una carpeta que lo espera.", "paused": "En pausa", "share": "Compartir mi resultado", "shared": "La imagen se guardó y el enlace se copió.", "saved": "La imagen se guardó.", "failed": "No se pudo crear la imagen. Inténtalo otra vez.", "locked": "bloqueado", "beat": "¿Me ganas?", "by": "Un juego de Mariana Ortega", "lvl": "Nivel", "st": ["CVs archivados", "mejor combo", "puntos"], "lvn": ["Junior", "Senior", "Creative Director"], "resume": "Seguir", "restart": "Reiniciar", "menu": "Menú", "sound": "Sonido", "pause": "Pausa", "lv": ["Junior ★", "Senior ★★", "Creative Director ★★★"], "projects": [{"n": "Pocoyo", "t": "Imágenes con IA y la guía de licencias para Animaj.", "i": "../img/labs/ai/pcy3.webp", "u": "../guia-pocoyo/"}, {"n": "Same Night", "t": "Un anuncio con IA, un embudo de ventas y una web.", "i": "../img/sq/samenight-case/samenight.webp", "u": "../caso-same-night/"}, {"n": "Miravia", "t": "Campañas para Apple, Samsung, Nvidia y Lego.", "i": "../img/sq/miravia/03.webp", "u": "../caso-miravia/"}, {"n": "The Clarity Protocol", "t": "La web de un libro con su propio panel de edición.", "i": "../img/p/clarity/cover.webp", "u": "../caso-the-clarity-protocol/"}],"summary":(h,t,p,b,s)=>`${h} de ${t} CVs archivados (${p} %), mejor combo ${b}, ${s} puntos.`};</script><script src="../hire-me-hero/songs.js?v=0812r"></script><script src="../hire-me-hero/game.js?v=0812i"></script><script>{
 const $=id=>document.getElementById(id),fs=()=>document.body.classList.contains('fs');
 const g=HMH.mount($('hh-c'),{t:T,sizer:w=>fs()?$('hh-stage').clientHeight:Math.round(Math.min(w<700?innerHeight*.62:innerHeight-176,w<700?w*1.5:w*.62))});
 let snd=null;try{snd=localStorage.getItem('hh-sound')}catch(e){}let lv='junior',cdT=0,items=[],sel=0,scr='';const theme=HMH_Player(),M=$('hh-menu'),MI=$('hh-mi'),LV=['junior','senior','director'];
@@ -175,13 +179,38 @@ $('hh-pz').onclick=()=>pz(!g.paused);
 $('hh-end').querySelectorAll('.menu .btn').forEach(b=>b.addEventListener('mouseenter',()=>b.focus({preventScroll:true})));
 $('hh-end').querySelectorAll('.menu a.btn').forEach((b,i)=>b.addEventListener('click',()=>ev(i?'game_write':'game_cv',{level:lv})));
 new MutationObserver(()=>{if(!$('hh-end').hidden){ev('game_finish',{level:lv,result:['offer','second_interview','shortlist','keep_sending'][T.results.indexOf($('hh-et').textContent)]||'other'});document.body.classList.remove('playing');setTimeout(()=>$('hh-end').querySelector('.menu .btn').focus({preventScroll:true}),400)}}).observe($('hh-end'),{attributes:true,attributeFilter:['hidden']});
+/* 08/12: share the result as a story-size image (phone share sheet, or download + copied link on a computer) */
+let shareBlob=null;
+function drawCard(){const cv=document.createElement('canvas');cv.width=1080;cv.height=1920;const x=cv.getContext('2d'),W=1080,R='#F12009',B='#7ECAE4',I='#1F1140',Wh='#FCFCFC';
+ const rr=(X,Y,w,h,r,f)=>{x.save();x.shadowColor='rgba(110,8,0,.55)';x.shadowBlur=64;x.shadowOffsetY=28;x.beginPath();if(x.roundRect)x.roundRect(X,Y,w,h,r);else x.rect(X,Y,w,h);x.fillStyle=f;x.fill();x.restore()};
+ const fit=(t,max,f,fam)=>{do{x.font=f+'px '+fam;f-=4}while(x.measureText(t).width>max&&f>24)};
+ x.fillStyle=R;x.fillRect(0,0,W,1920);x.textAlign='center';x.textBaseline='middle';
+ const val=n=>{const e=$('hh-s'+n);return e.dataset.v||e.textContent};
+ x.fillStyle=Wh;x.font='72px MW';x.fillText('HIRE ME HERO',W/2,320);
+ rr(80,400,920,480,64,R);const res=$('hh-et').textContent;x.fillStyle=B;fit(res,840,120,'MW');x.fillText(res,W/2,600);
+ const lt=T.lvl+' '+T.lvn[LV.indexOf(lv)];x.fillStyle=Wh;fit(lt,840,56,'MN');x.fillText(lt,W/2,760);
+ [1,2,3].forEach((n,i)=>{const v=val(n),X=80+i*312;rr(X,944,296,352,48,R);x.fillStyle=Wh;fit(v,248,96,'MW');x.fillText(v,X+148,1056);
+  const w=T.st[i],k=w.indexOf(' '),L=k>0?[w.slice(0,k),w.slice(k+1)]:[w];L.forEach((l,j)=>{fit(l,264,48,'MN');x.fillText(l,X+148,(L.length>1?1168:1192)+j*56)})});
+ rr(80,1360,920,224,112,B);x.fillStyle=I;x.font='64px MW';x.fillText(T.beat,W/2,1432);const u=location.host+location.pathname.replace(/\/$/,'');fit(u,840,48,'MN');x.fillText(u,W/2,1512);
+ x.fillStyle=Wh;fit(T.by,920,48,'MN');x.fillText(T.by,W/2,1648);
+ return new Promise(r=>cv.toBlob(r,'image/png'))}
+const shareUrl=()=>location.origin+location.pathname+'?utm_source=share&utm_medium=social&utm_campaign=hire-me-hero';
+let busy=false;const say=t=>{const m=$('hh-sm');m.textContent=t;m.hidden=!t};
+$('hh-share').onclick=async()=>{if(busy)return;busy=true;say('');ev('game_share',{level:lv});
+ try{const blob=shareBlob||await drawCard();if(!blob){say(T.failed);return}
+  const f=new File([blob],'hire-me-hero.png',{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:T.beat+' '+shareUrl()});return}catch(e){if(e.name==='AbortError')return}}
+  let copied=false;try{await navigator.clipboard.writeText(shareUrl());copied=true}catch(e){}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='hire-me-hero.png';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  say(copied?T.shared:T.saved)}finally{busy=false}};
+new MutationObserver(()=>{shareBlob=null;say('');if(!$('hh-end').hidden)(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{if(!$('hh-end').hidden)return drawCard()}).then(b=>{if(b)shareBlob=b})}).observe($('hh-end'),{attributes:true,attributeFilter:['hidden']});
 g.mute(snd!=='1');menu();
 const K={ArrowLeft:0,ArrowDown:1,ArrowUp:2,ArrowRight:3},pads=[...document.querySelectorAll('.pads button')];
 const press=l=>{pads[l].classList.add('on');setTimeout(()=>pads[l].classList.remove('on'),90);g.hit(l)};
 addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;
  if(!M.hidden){if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();mark(sel+(e.key==='ArrowDown'?1:-1));return}
   if(e.key==='Enter'||e.key===' '){e.preventDefault();items[sel].click();return}if(e.key==='Escape'&&scr==='pause'){pz(false);return}}
- if(!$('hh-end').hidden){if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();const b=[...$('hh-end').querySelectorAll('.menu .btn')],i=b.indexOf(document.activeElement);b[(i+(e.key==='ArrowDown'?1:-1)+b.length)%b.length].focus()}return}
+ if(!$('hh-end').hidden){const dir={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(dir){e.preventDefault();const b=[...$('hh-end').querySelectorAll('.menu .btn')],i=b.indexOf(document.activeElement);b[(i+dir+b.length)%b.length].focus()}return}
  if(e.key in K){e.preventDefault();if(!e.repeat)press(K[e.key])}
  else if(e.key==='p'||e.key==='P'||(e.key==='Escape'&&g.run&&!fs())){if(g.run&&$('hh-cd').hidden)pz(!g.paused)}
  else if(e.key==='Escape'&&fs()){toggle()}else if(e.key==='f'||e.key==='F'){toggle()}});

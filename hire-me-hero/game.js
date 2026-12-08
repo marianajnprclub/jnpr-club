@@ -106,9 +106,10 @@ function mount(cv,o){
   $('hh-es').textContent=T.summary(hits,tot,pc,best,score);
   /* the three numbers count up, unless the system asks for less motion */
   const nums=[['s1',hits,'/'+tot],['s2',best,''],['s3',score,'']],still=matchMedia('(prefers-reduced-motion: reduce)').matches,t0=performance.now();
+  for(const [id,v,x] of nums){const el=$('hh-'+id);if(el)el.dataset.v=v+x}
   const tick=t=>{const k=still?1:Math.min(1,(t-t0)/900),e=1-Math.pow(1-k,3);for(const [id,v,x] of nums){const el=$('hh-'+id);if(el)el.textContent=Math.round(v*e)+x}if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick);
-  const got=$('hh-got');got.replaceChildren(...T.projects.map((p,i)=>{const a=document.createElement('a');a.href=p.u;a.target='_blank';a.rel='noopener';a.className=unlocked.has(i)?'on':'';a.title=p.n;
-   const fr=document.createElement('span');fr.className='px';fr.append(pixel(p.i,32));const s=document.createElement('span');s.className='nm';s.textContent=p.n;a.append(fr,s);return a}));
+  const got=$('hh-got');got.replaceChildren(...T.projects.map((p,i)=>{const a=document.createElement('a');a.href=p.u;a.target='_blank';a.rel='noopener';a.className=unlocked.has(i)?'on':'';a.title=p.n;if(!unlocked.has(i))a.setAttribute('aria-label',p.n+' ('+T.locked+')');
+   const fr=document.createElement('span');fr.className='ph';const im=new Image();im.src=p.i;im.alt='';im.decoding='async';fr.append(im);const s=document.createElement('span');s.className='nm';s.textContent=p.n;a.append(fr,s);return a}));
   $('hh-end').hidden=false}
  // pause when the demo is off screen or the tab is hidden
  if(demo&&'IntersectionObserver'in window)new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!visible){visible=true;requestAnimationFrame(frame)}visible=v},{rootMargin:'100px'}).observe(cv);
