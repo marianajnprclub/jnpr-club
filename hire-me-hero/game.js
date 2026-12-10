@@ -26,6 +26,8 @@ function mount(cv,o){
  addEventListener('resize',layout);layout();
  /* levels: the bigger the job, the faster and denser. speed is in desk pixels per second, gap is the least time between two CVs */
  const LEVELS={junior:{song:'clarity',grid:4,speed:46,gap:.5,lane:.9,win:.15},senior:{song:'domingo',grid:2,speed:62,gap:.28,lane:.55,win:.13},director:{song:'papeleo',grid:1,speed:80,gap:.17,lane:.36,win:.11}};
+ /* on a phone the thumbs need a little more room: Creative Director stays the hardest, but it can be finished */
+ if(!demo&&matchMedia('(pointer: coarse)').matches)Object.assign(LEVELS.director,{speed:70,gap:.22,lane:.45,win:.13});
  function chart(level){const S=window.HMH_SONGS[level.song],s16=60/S.bpm/4,loops=Math.max(1,Math.round(34/(S.len*s16))),steps=S.len*loops,out=[];
   const pitches=[...new Set(Array.from({length:S.len},(_,i)=>S.lead(i)).filter(m=>m!=null))].sort((a,b)=>a-b);
   let last=-9,lastL=[-9,-9,-9,-9];
