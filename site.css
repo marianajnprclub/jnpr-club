@@ -189,3 +189,33 @@ html body .sh nav .mfoot a, html body .sh nav a em, html body .sh-lang { font-si
 /* 07/12 Sheik: menu bottom row fits on 360 px phones */
 html body .sh nav .mfoot { column-gap: 16px; } html body .sh nav .mfoot a { letter-spacing: .1em; }
 @media (max-width: 380px) { html body .sh nav .mfoot a { letter-spacing: .06em; } }
+
+/* Footer, 10/12/2026: one clean layout. Phone: stacked, email on one line, legal links in two even columns. Desktop: CTA left, contact right, fine print in one line across the full width. */
+footer.sf { grid-template-columns: minmax(0, 1fr) !important; grid-template-areas: "brand" "h2" "doors" "reach" "fine"; row-gap: 24px !important; column-gap: 64px; }
+footer.sf .sf-brand { grid-area: brand; }
+footer.sf h2 { grid-area: h2; }
+footer.sf .sf-doors { grid-area: doors; }
+footer.sf .sf-reach { grid-area: reach; display: flex; flex-wrap: nowrap; align-items: center; gap: 16px; min-width: 0; }
+footer.sf .sf-in { flex: none; width: 48px; height: 48px; }
+footer.sf .sf-mail { font-size: 16px !important; line-height: 24px; text-decoration: none; overflow-wrap: anywhere; }
+footer.sf .sf-mail:hover, footer.sf .sf-mail:focus-visible { text-decoration: underline; }
+footer.sf .sf-fine { grid-area: fine; display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px 24px !important; padding-top: 24px !important; font-size: 16px; line-height: 24px; letter-spacing: .04em; }
+footer.sf .sf-fine span { grid-column: 1 / -1; }
+@media (min-width: 900px) {
+  footer.sf { grid-template-columns: minmax(0, 1fr) auto !important; grid-template-areas: "brand brand" "h2 h2" "doors reach" "fine fine"; }
+  footer.sf .sf-reach { justify-self: end; align-self: center; }
+  footer.sf .sf-fine { display: flex !important; flex-wrap: wrap; align-items: center; gap: 16px 32px !important; }
+  footer.sf .sf-fine span { margin-right: auto; }
+}
+footer.sf .sf-reach { flex-wrap: wrap; row-gap: 16px; }
+footer.sf .sf-mail { white-space: normal; overflow-wrap: normal; letter-spacing: 0; min-width: 0; }
+@media (min-width: 900px) { footer.sf .sf-fine span { flex-basis: auto !important; } }
+@media (max-width: 399px) {
+  footer.sf .sf-fine { grid-template-columns: repeat(2, max-content); gap: 16px 24px !important; letter-spacing: 0; }
+  footer.sf .sf-fine span { text-wrap: balance; }
+  footer.sf .sf-fine a { white-space: nowrap; }
+  footer.sf .sf-doors { align-items: stretch !important; }
+  footer.sf .sf-doors .cta { white-space: normal !important; padding: 16px 8px !important; }
+}
+@media (max-width: 359px) { footer.sf .sf-fine { grid-template-columns: minmax(0, 1fr); } }
+footer.sf { padding-bottom: calc(32px + env(safe-area-inset-bottom)) !important; }
