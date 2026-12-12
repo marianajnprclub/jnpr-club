@@ -1,0 +1,101 @@
+/* The Club, Play my CV y Websites con la estetica nueva (12/12/2026) */
+html,body{background:#FFF!important}
+body{color:#1F1D1B!important}
+/* ---- The Club */
+.club .ofi-play,.ofi-hh,.ofi-work,.ofi-kpis{background:#FFF!important;padding-left:24px!important;padding-right:24px!important}
+.club .in{max-width:none!important}
+.ofi-ast{display:none!important}
+.ofi-title h1{font-size:clamp(40px,6vw,96px)!important;line-height:1!important;letter-spacing:-.01em}
+.ofi-title .lede,.ofi-hh p,.ofi-how li,.ofi-how p,.ofi-pts span,.ofi-kpi dd{color:#1F1D1B!important}
+.ofi-title .lede{font-size:clamp(18px,1.6vw,24px)!important;line-height:1.4!important;max-width:34em!important}
+.ofi-how,.ofi-pts li,.ofi-kpi>div{box-shadow:none!important;background:none!important;border-radius:0!important}
+.ofi-how{padding:24px 0 0!important;border-top:1px solid rgb(31 29 27/.14)}
+.ofi-how h2{font-size:clamp(20px,1.7vw,26px)!important}
+.ofi-hh h2,.ofi-work h2,.ofi-kh{font-size:clamp(32px,4.6vw,72px)!important;line-height:1.06!important;max-width:18ch!important;text-transform:uppercase;letter-spacing:-.01em;color:#F12009!important}
+.ofi-hh p{font-size:clamp(16px,1.4vw,20px)!important;line-height:1.5!important}
+.ofi-hh .demo{box-shadow:none!important}
+.ofi-hh .go,section .go,.cta-row .cta,.end .cta{display:inline-flex!important;align-items:center;justify-content:center;width:auto!important;height:auto!important;min-height:0!important;aspect-ratio:auto!important;padding:12px 24px!important;border:0!important;border-radius:999px!important;background:#F12009!important;color:#FFF!important;font:400 16px/1.25 MW,sans-serif!important;letter-spacing:0!important;text-transform:uppercase;text-shadow:none!important;box-shadow:none!important;filter:none!important;transition:transform .12s!important}
+.ofi-hh .go:active,section .go:active,.cta-row .cta:active{transform:translateY(2px)}
+.ofi-work,.ofi-hh,.ofi-kpis{padding-top:72px!important;padding-bottom:0!important}
+.ofi-pts{gap:0!important;margin-top:24px!important}
+.ofi-pts li{padding:24px 0!important;gap:8px!important;border-top:1px solid rgb(31 29 27/.14)}
+.ofi-pts li::after{display:none!important}
+.ofi-pts b{font-size:clamp(24px,2.4vw,40px)!important;line-height:1!important;color:#F12009!important;padding:0!important}
+.ofi-pts span{font-size:clamp(16px,1.4vw,20px)!important;max-width:34em}
+.ofi-kpi{margin-top:24px!important;gap:24px 16px!important;grid-template-columns:1fr 1fr!important}
+.ofi-kpi>div{padding:16px 0 0!important;border-top:1px solid rgb(31 29 27/.14);display:block!important}
+.ofi-kpi dt{font-size:clamp(64px,9vw,144px)!important;line-height:.8!important;letter-spacing:-.05em;color:#F12009!important}
+.ofi-kpi dd{font-size:16px!important;margin-top:16px!important}
+.ofi-kpis .ofi-note{color:#1F1D1B!important;opacity:.7;font-size:16px!important;line-height:1.45!important;margin:48px 0 72px!important}
+/* ---- Websites */
+body>header.hero,header.hero,.hero,section.work,.paper,section.end{background:#FFF!important;color:#1F1D1B!important}
+#como,#precio,#trabajo,#preguntas,section.end{background:#FFF!important;padding:72px 24px 0!important;max-width:none!important;margin:0!important;text-align:left!important}
+section.end{padding-bottom:96px!important}
+#como h2,#precio h2,#trabajo h2,#preguntas h2,section.end h2{font-size:clamp(32px,4.6vw,72px)!important;line-height:1.06!important;max-width:18ch!important;color:#F12009!important;margin:0 0 24px!important;text-align:left!important;letter-spacing:-.01em}
+section.end p{margin:0 0 24px!important;text-align:left!important;color:#1F1D1B!important;font-size:clamp(16px,1.4vw,20px)!important;max-width:34em}
+.step,.plan{box-shadow:none!important}
+.step{background:none!important;border:0!important;border-top:1px solid rgb(31 29 27/.14)!important;border-radius:0!important;padding:16px 0 24px!important}
+.step .top2 img{display:none!important}
+.step i{font:400 clamp(56px,6vw,96px)/.8 MW,sans-serif!important;letter-spacing:-.05em;color:#F12009!important}
+.step b{font-size:clamp(20px,1.7vw,26px)!important;line-height:1.1!important;color:#F12009!important}
+.step p,.plan li,.plan .once,.note,details p{color:#1F1D1B!important;font-size:16px!important;line-height:1.45!important}
+.plan{background:#F4F4F1!important;border-radius:24px!important}
+.plan.hot{background:#F12009!important}.plan.hot :is(li,.once,h3,.amt,small){color:#FFF!important}
+.plan.hot .go{background:#FFF!important;color:#F12009!important}
+.plan li::before{filter:none}
+summary{font:400 clamp(18px,1.7vw,26px)/1.2 MW,sans-serif!important;color:#1F1D1B!important}
+.shot img{border-radius:16px!important;box-shadow:none!important;outline:1px solid rgb(31 29 27/.08)}
+.shot figcaption{color:#1F1D1B!important;font-size:16px!important}
+.hero h1{color:#F12009!important;font-size:clamp(40px,6vw,96px)!important;line-height:1!important}
+.hero :is(p,b,strong,.k){color:#1F1D1B!important}.hero h1 img{display:none!important}
+/* ---- Play my CV */
+body.hhp main{max-width:none!important;padding:40px 24px 72px!important;gap:24px!important}
+body.hhp h1{color:#F12009!important;text-transform:uppercase;font-size:clamp(40px,6vw,96px)!important;line-height:1!important}
+body.hhp .ld{font-size:clamp(18px,1.6vw,24px);line-height:1.4;color:#1F1D1B}
+body.hhp .stage{box-shadow:none!important}
+body.hhp main :is(.credit,.mus,.foot,small),body.hhp main>p,body.hhp .game>p{color:#1F1D1B!important}
+@media(min-width:900px){.club .ofi-play,.ofi-hh,.ofi-work,.ofi-kpis{padding-left:48px!important;padding-right:48px!important}.ofi-work,.ofi-hh,.ofi-kpis{padding-top:112px!important}.ofi-pts{column-gap:48px!important;margin-top:40px!important}.ofi-kpi{grid-template-columns:repeat(4,1fr)!important;margin-top:40px!important}
+#como,#precio,#trabajo,#preguntas,section.end{padding:112px 48px 0!important}section.end{padding-bottom:112px!important}#como h2,#precio h2,#trabajo h2,#preguntas h2{margin-bottom:40px!important}
+body.hhp main{padding:56px 48px 96px!important}body.hhp .game{max-width:min(100%,calc((100svh - 250px)*1.6))}}
+
+/* consola nueva (12/12): zonas tactiles y pantalla medidas sobre su imagen; 160x144, la resolucion de una Game Boy */
+.pocket{container-type:inline-size;aspect-ratio:905/1358!important}
+.pocket #w{left:18.90%;top:10.38%;width:62.65%;height:37.41%}
+.pocket #dpad{left:17.02%;top:53.46%;width:27.40%;height:18.19%}.pocket #bA{left:59.34%;top:56.26%;width:12.38%;height:8.39%}.pocket #bB{left:73.04%;top:61.78%;width:11.38%;height:7.58%}.pocket #bSel{left:36.57%;top:75.48%;width:11.71%;height:3.31%}.pocket #bSt{left:52.38%;top:75.48%;width:11.71%;height:3.31%}
+.pocket .tag{background:none!important;box-shadow:none!important;padding:0!important;opacity:1!important;font:400 2.5cqw/1 'MW',sans-serif!important;letter-spacing:.06em!important;color:#3E3E42!important;text-shadow:0 1px 0 rgb(255 255 255/.6);transform:translate(-50%,-50%)!important}
+/* foco encendido */
+.pocket .led{position:absolute;left:15.58%;top:19.59%;width:0;height:0;pointer-events:none;z-index:2}
+.pocket .led::before,.pocket .led::after{content:"";position:absolute;left:0;top:0;border-radius:50%;translate:-50% -50%}
+.pocket .led::before{width:13cqw;height:13cqw;background:radial-gradient(circle,rgb(255 60 20/.62) 0,rgb(255 50 16/.28) 28%,rgb(255 50 16/.08) 52%,transparent 70%);animation:led 2.6s ease-in-out infinite}
+.pocket .led::after{width:2.5cqw;height:2.5cqw;background:radial-gradient(circle,#FFF 0 16%,#FFD9A0 34%,#FF5A1E 64%,#F12009 100%);box-shadow:0 0 1.4cqw .3cqw rgb(255 70 24/.85)}
+@keyframes led{0%,100%{opacity:.72;scale:.92}50%{opacity:1;scale:1.06}}
+@media(prefers-reduced-motion:reduce){.pocket .led::before{animation:none}}
+
+.ofi-how kbd{background:#F5F5F3!important;border-radius:999px!important;color:#F12009!important;font:400 14px/1 MW,sans-serif!important;width:80px!important;height:32px!important}
+html body .ofi-kpis .ofi-kh.ofi-kh{color:#F12009!important}
+html body .hero{padding-left:24px!important;padding-right:24px!important}
+html body section.end .cta-row{justify-content:flex-start!important}
+html body .work h2,html body .work h2 *{color:#F12009!important}
+@media(min-width:900px){html body .hero{padding-left:48px!important;padding-right:48px!important}
+/* The Club: menos aire, la consola y el texto llenan el ancho */
+.club .ofi-play{--pw:min(46vw,calc((100svh - 98px)/1.5 ))!important;padding-top:0!important;padding-bottom:0!important}
+.club .ofi-play .in{column-gap:72px!important}
+.ofi-title h1{font-size:clamp(56px,8.4vw,144px)!important;letter-spacing:-.02em}
+.ofi-title .lede{font-size:clamp(20px,1.9vw,30px)!important}
+.ofi-how ul{grid-template-columns:1fr 1fr!important;gap:12px 24px!important}
+.ofi-work,.ofi-hh,.ofi-kpis{padding-top:72px!important}
+.ofi-hh .in{column-gap:48px!important}
+body.hhp main{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,2fr);column-gap:48px;align-items:start}body.hhp .game{max-width:none!important}body.hhp h1{font-size:clamp(40px,5vw,80px)!important}}
+.mon{position:relative;aspect-ratio:1138/793;width:100%}.mon>img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}.mon>.scr{position:absolute;left:5%;top:6.9%;width:90%;height:67.9%;overflow:hidden;background:#F3D9C4;z-index:1}
+
+.hh-c2{display:none}.mon>.mi{display:none}
+@media(max-width:899px){body.hhp .mon{aspect-ratio:auto}}
+@media(min-width:900px){body.hhp main{grid-template-columns:minmax(0,3fr) minmax(0,8fr)!important}
+body.hhp:not(.fs) .mon>.mi{display:block}body.hhp:not(.fs) .mon>.stage{position:absolute!important;left:5%;top:6.9%;width:90%;height:67.9%;border-radius:0!important;z-index:1}
+body.hhp:not(.fs) .game{width:100%!important;max-width:min(100%,calc((100svh - 230px)*1.435))!important;margin-left:auto!important}
+body.hhp .hh-c2{display:block;width:min(100%,220px);height:auto;margin-top:32px;rotate:-5deg;transform-origin:50% 50%;filter:drop-shadow(0 2px 3px rgb(31 29 27/.22)) drop-shadow(0 14px 18px rgb(31 29 27/.24))}
+body.hhp:not(.fs) #hh-menu .box{gap:16px}body.hhp:not(.fs) #hh-menu h2{font-size:clamp(28px,2.8vw,40px)}}
+body.fs .mon{display:contents}
+
+/* el aviso de cookies nunca tapa la barra */
+body .cookie-note.ck-top{top:82px!important}

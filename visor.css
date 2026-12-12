@@ -1,0 +1,50 @@
+/* visor en grande, mismo estilo que las paginas de categoria */
+#mvv{position:fixed;inset:0;z-index:2147483000;background:#FFFFFF;color:#1F1D1B;opacity:0;transition:opacity .3s;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;column-gap:48px;padding:32px 48px 24px;overscroll-behavior:contain;touch-action:pan-y;font-family:'MN',system-ui,sans-serif}
+#mvv[hidden]{display:none}#mvv.on{opacity:1}
+#mvv .vz-in{align-self:center;min-width:0}
+#mvv .vz-n{font-family:'MW';font-size:clamp(96px,13vw,208px);line-height:.85;color:#F12009;font-variant-numeric:tabular-nums}
+#mvv .vz-t{font-family:'MW';font-weight:400;font-size:clamp(28px,3vw,48px);line-height:1;text-transform:uppercase;color:#F12009;margin:24px 0 0;overflow-wrap:break-word}
+#mvv .vz-k{font-size:18px;line-height:1.4;margin:12px 0 0}
+#mvv .vz-st{grid-column:2;grid-row:1;display:grid;place-items:center;min-height:0;min-width:0}
+#mvv .vz-st>*{display:block;max-width:100%;max-height:calc(100svh - 112px);border-radius:24px;background:#E9E9E6}
+#mvv .vz-st>video{height:calc(100svh - 112px);width:auto;aspect-ratio:var(--ar,9/16);object-fit:contain}
+#mvv .vz-st>img{width:auto;height:auto;max-width:min(64vw,1400px)}
+#mvv .vz-st>.vz-fx{animation:mvvR .45s cubic-bezier(.22,1,.36,1) both}#mvv .vz-st>.vz-fx.vz-l{animation-name:mvvL}
+@keyframes mvvR{from{opacity:0;transform:translateX(64px)}to{opacity:1;transform:none}}@keyframes mvvL{from{opacity:0;transform:translateX(-64px)}to{opacity:1;transform:none}}
+#mvv .vz-ac{grid-column:3;grid-row:1;align-self:start;justify-self:end;display:flex;gap:12px}
+#mvv button{all:unset;box-sizing:border-box;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#F12009;color:#FFFFFF;cursor:pointer;flex:none;-webkit-tap-highlight-color:transparent;transition:transform .3s cubic-bezier(.3,1.7,.5,1)}
+#mvv button:active{transform:scale(.9);transition-duration:.06s}#mvv button:focus-visible{outline:2px solid #1F1140;outline-offset:3px}
+#mvv .vz-ac .vz-q{background:#E9E9E6;color:#F12009}#mvv .vz-snd.vz-q.on{background:#F12009;color:#FFFFFF}
+#mvv .vz-snd .vz-a,#mvv .vz-snd.on .vz-m{display:none}#mvv .vz-snd.on .vz-a,#mvv .vz-snd .vz-m{display:block}
+#mvv .vz-ft{grid-column:1/-1;grid-row:2;display:flex;align-items:center;gap:16px;padding-top:8px}
+#mvv .vz-ln{flex:1;height:2px;background:rgb(31 29 27/.14);overflow:hidden}#mvv .vz-ln i{display:block;height:100%;background:#F12009;transition:width .35s cubic-bezier(.22,1,.36,1)}
+#mvv .vz-c{font-size:18px;font-variant-numeric:tabular-nums}
+@media(max-width:767px){#mvv{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr) auto;column-gap:16px;row-gap:16px;padding:calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom))}
+#mvv .vz-in{grid-column:1;grid-row:1;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;align-items:center}#mvv .vz-n{font-size:40px;line-height:1;grid-row:1/3}#mvv .vz-t{font-size:18px;margin:0;align-self:end}#mvv .vz-k{font-size:16px;margin:0;line-height:1.2;align-self:start;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#mvv .vz-in.solo .vz-t{align-self:center;grid-row:1/3}
+#mvv .vz-ac{grid-column:2;grid-row:1;gap:8px;align-self:center}#mvv .vz-ac button{width:44px;height:44px}
+#mvv .vz-st{grid-column:1/-1;grid-row:2}#mvv .vz-st>*,#mvv .vz-st>img{max-width:calc(100vw - 32px);max-height:calc(100svh - 164px)}#mvv .vz-st>video{height:auto;width:min(calc(100vw - 32px),calc((100svh - 164px)*var(--arn,.5625)))}
+#mvv .vz-ft{grid-row:3;padding:0}}
+@media(prefers-reduced-motion:reduce){#mvv .vz-st>.vz-fx{animation:none}}
+#mvv.vz-wide{grid-template-columns:minmax(0,1fr) min(68vw,1400px) auto}#mvv.vz-wide .vz-st>img{max-width:100%}
+#mvv.vz-wide .vz-n{font-size:clamp(72px,8vw,128px)}#mvv.vz-wide .vz-t{font-size:clamp(24px,2vw,32px)}
+@media(max-width:767px){#mvv.vz-wide{grid-template-columns:minmax(0,1fr) auto}#mvv.vz-wide .vz-n{font-size:40px}#mvv.vz-wide .vz-t{font-size:18px}}
+
+/* regla: todo visor lleva la misma barra (flecha · JNPR · idioma · menu). Nunca se tapa */
+html.ver .sh,html.ver .topbar{z-index:2147483001!important;transform:none!important;opacity:1!important;visibility:visible!important}
+.topbar[popover]{margin:0;border:0;width:100%;max-width:none;inset:0 0 auto 0;overflow:visible}
+#mvv,#nvv,html body #nv .fr-o{top:66px!important}
+#mvv[popover],#nvv[popover]{margin:0;border:0;width:100%;max-width:none;height:calc(100% - 66px);max-height:none}
+html body #nv .fr-o[popover]{height:calc(100% - 66px)!important}
+#mvv .vz-x,#nvv .vx,html body #nv .fr-c{position:absolute!important;width:1px!important;height:1px!important;min-width:0!important;padding:0!important;overflow:hidden!important;clip-path:inset(50%)!important;opacity:0!important}
+#nvv .vfs{top:82px!important;right:24px!important}
+.mnav[popover]{margin:0;border:0;width:100%;max-width:none;height:100%;max-height:none}
+html.ver .sh{position:fixed!important;top:0!important;left:0!important;right:0!important}
+#mvv .vz-p,#mvv .vz-nx,#mvv .vz-snd{width:52px!important;height:32px!important;border-radius:999px!important;background:#F5F5F3!important;color:#F12009!important;box-shadow:none!important}
+/* la imagen cabe entre la barra y los controles: las flechas nunca tapan nada */
+#mvv .vz-st>*{max-height:calc(100svh - 190px)!important}
+#mvv .vz-st>video{height:calc(100svh - 190px)!important}
+#mvv .vz-ft{position:relative;z-index:2}
+@media(max-width:767px){#mvv .vz-st>*,#mvv .vz-st>img{max-height:calc(100svh - 232px)!important}#mvv .vz-st>video{height:auto!important;width:min(calc(100vw - 32px),calc((100svh - 232px)*var(--arn,.5625)))!important}}
+
+/* icono de sonido del visor */
+#mvv button.vz-snd{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z'/%3E%3Cpath d='M16 10l4 4m0-4l-4 4'/%3E%3C/svg%3E")}#mvv button.vz-snd.on{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z'/%3E%3Cpath d='M15.5 9.5a4 4 0 0 1 0 5'/%3E%3Cpath d='M18 7a7.5 7.5 0 0 1 0 10'/%3E%3C/svg%3E");background:#F12009!important;color:#FFF!important}#mvv button.vz-snd::after{content:"";width:16px;height:16px;background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}#mvv button.vz-snd{align-items:center;justify-content:center}
