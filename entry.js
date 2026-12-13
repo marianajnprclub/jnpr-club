@@ -14,7 +14,7 @@
       const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches||new URLSearchParams(location.search).has('still');
       if(mark&&!reduced&&home&&!skipped){
         window.scrollTo({top:0,behavior:'instant'});
-        const from=mark.getBoundingClientRect(),to=document.querySelector('.sleeve header .logo').getBoundingClientRect();
+        const from=mark.getBoundingClientRect(),to=(document.querySelector('.sleeve header .logo')||document.querySelector('#sh .sh-logo img')||document.querySelector('#sh .sh-logo')).getBoundingClientRect();
         Object.assign(mark.style,{left:from.left+'px',top:from.top+'px',width:from.width+'px',height:from.height+'px',transform:'none',transformOrigin:'0 0'});
         const coverTarget=matchMedia('(max-width:1100px)').matches?0:innerWidth*.4;
         const coverMove=cover?.animate([{transform:'translateX(0)'},{transform:`translateX(${-coverTarget}px)`}],{duration:320,easing:'cubic-bezier(.65,0,.25,1)',fill:'forwards'});
