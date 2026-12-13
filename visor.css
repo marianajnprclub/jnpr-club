@@ -49,3 +49,5 @@ html.ver .sh{position:fixed!important;top:0!important;left:0!important;right:0!i
 /* abajo siempre azul, también dentro del visor */
 #mvv,html body #nv .fr-o{border-bottom:calc(16px + env(safe-area-inset-bottom)) solid #7ECAE4!important;box-sizing:border-box}
 html body #nv .fr-o .dw-box{animation-play-state:running!important}
+/* en celular el texto baja a otra linea, no se corta */
+@media(max-width:767px){#mvv .vz-k{white-space:normal!important;overflow:visible!important}}

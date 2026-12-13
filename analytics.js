@@ -46,7 +46,7 @@
   window.jnprCookies = () => { document.querySelector('.cookie-note')?.remove(); note(); }; // 11/11: footer link reopens the choice
   if (saved === 'yes') load();
   if (saved) return;
-  const vi = () => { if (scrollY > 80) { removeEventListener('scroll', vi); if (!document.querySelector('.cookie-note')) note(); } };
+  const vi = () => { if (scrollY > 80) { removeEventListener('scroll', vi); (window.requestIdleCallback || (f => setTimeout(f, 200)))(() => { if (!document.querySelector('.cookie-note')) note(); }, { timeout: 1200 }); } };
   if (innerWidth < 900 && document.documentElement.scrollHeight > innerHeight + 400) addEventListener('scroll', vi, { passive: true }); else note();
   function note() {
 
@@ -130,7 +130,8 @@ const CHROME = '.wkey,.kb,.scrfs,.ml-b,.chromecta,.wel-more,#dpad,.z';
     }
     if (c && c !== last) { last = c; R.style.setProperty('background', c, 'important'); }
   };
-  const go = () => { if (!q) q = requestAnimationFrame(paint); };
+  let at = 0; // como mucho 5 veces por segundo, y siempre una al detenerse: medirlo en cada cuadro trababa el scroll
+  const go = () => { if (!q) q = setTimeout(() => requestAnimationFrame(() => { at = performance.now(); paint(); }), Math.max(0, 200 - (performance.now() - at))); };
   addEventListener('scroll', go, { passive: true }); addEventListener('resize', go);
   if (document.readyState !== 'loading') go(); else addEventListener('DOMContentLoaded', go);
 })();

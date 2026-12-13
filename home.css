@@ -1794,3 +1794,24 @@ html body #o4{background:#F12009;position:relative;z-index:9;margin-top:-16px}
 
 html body #cai{overflow-x:clip}
 html body #o5{overflow-x:clip}
+html body #clients .groups a.cl:not(#x):not(#y):not(#z){text-decoration:none!important}
+/* pestañas de herramientas: cada palabra cabe; si no hay ancho, bajan a otra fila */
+@media (min-width:901px){
+html body #nv .tvl:not(#x):not(#y){grid-auto-flow:row!important;grid-auto-columns:auto!important;grid-template-columns:repeat(auto-fit,minmax(184px,1fr))!important;gap:8px!important}
+html body #nv .tvl:not(#x):not(#y):has(.tvr:nth-of-type(7)){grid-template-columns:repeat(5,minmax(0,1fr))!important}
+html body #nv .tvl .tvr:not(#x){height:100%!important;align-content:center!important}
+}
+@media (min-width:901px) and (max-width:1279px){
+html body #nv .tvl:not(#x):not(#y):has(.tvr:nth-of-type(6)):not(:has(.tvr:nth-of-type(7))){grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+@media (min-width:901px) and (max-width:1099px){
+html body #nv .tvl:not(#x):not(#y):has(.tvr:nth-of-type(7)){grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+@media (max-width:900px){
+html body #nv .tvl .tvr:not(#x){width:max-content!important;min-width:min(42vw,256px)!important;max-width:232px!important}
+}
+html body #cai .tlr{overscroll-behavior-x:contain}
+html body #top.hero{overflow:clip}
+/* las carpetas de More AI projects solo se mueven de arriba a abajo */
+html body #nv .fr-o .dw-box:not(#x){overflow-x:hidden!important;overscroll-behavior:contain}
+html body #nv .fr-o:not(#x){overflow-x:hidden!important}
