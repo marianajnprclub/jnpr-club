@@ -555,6 +555,17 @@ h1 { font-family: var(--marca); font-size: clamp(2.5rem, min(5vw, 9svh), 5rem); 
 /* footer pegado a «Will they fit?», inicio sin asomo de la campaña y, en celular, el nombre lo dice el botón */
 .site-foot { margin-top: 0 !important; } main { padding-bottom: 0 !important; margin-bottom: 0 !important; } .room { min-height: calc(100svh - 107px) !important; } .visor { scroll-margin-top: calc(93px - clamp(64px, 9svh, 120px)) !important; }
 @media (max-width: 860px) { .camp-nombres { display: none; } .room { min-height: calc(100svh - 96px) !important; } }
+/* 13/12 Purah, revisión en vivo: texto mínimo 16 px y How it works en celulares bajitos */
+.ficha summary, .ficha p { font-size: 1rem; } .pay li { font-size: 1rem; padding: 4px 8px; }
+@media (max-width: 860px) and (max-height: 700px) { #viajeCv { height: 58%; } .viaje .paso, .viaje .der { top: 64%; } .viaje h2.paso, .viaje .paso b { font-size: clamp(2.4rem, 11vw, 4rem); } }
+.pay { flex-wrap: wrap; gap: 8px; } .pay li { white-space: nowrap; }
+.cabe-kg small { color: color-mix(in srgb, var(--s, #171717) 75%, transparent); }
+/* Sheik 13/12: razas 16 px y sin cortar en celular; retícula de 8 en márgenes y pie */
+.cabe .razas button { font-size: 1rem; } @media (max-width: 860px) { .cabe .razas { flex-wrap: wrap; overflow: visible; -webkit-mask: none; mask: none; } }
+:root { --m: 24px; --gutter: 24px; } @media (min-width: 600px) { :root { --m: 40px; --gutter: 40px; } } @media (min-width: 1100px) { :root { --m: 56px; --gutter: 56px; } }
+.foot-cols ul { gap: 8px; line-height: 1.75; font-size: 1rem; } .foot-cols { padding-top: 8px; } @media (max-width: 374px) { .foot-cols { grid-template-columns: 1fr; } }
+
+.wrap { padding-inline: var(--gutter) !important; }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -927,11 +938,11 @@ capa('boca-fondo', 590, 880, e.boca);
     var FS = 'precision highp float;varying vec2 v;uniform sampler2D A,B;uniform vec4 ra,rb;uniform vec2 c,tam;uniform float t,tipo,s;uniform vec3 borde;' +
       'float h(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}' +
       'float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}' +
-      'float cor(vec2 p){float a=abs(atan(p.x,-p.y))/3.14159,q=a;float r=(13.*q-22.*q*q+10.*q*q*q)/(6.-5.*q);return length(p)/max(r,.2);}' +
+      'float cor(vec2 p){p.x=abs(p.x);p.y=-p.y;float lo=0.,hi=2.2;for(int i=0;i<9;i++){float s=(lo+hi)*.5;vec2 q=p/max(s,.001)+vec2(0.,.62);float d=q.y+q.x>1.?length(q-vec2(.25,.75))-.35355:min(length(q-vec2(0.,1.)),length(q-.5*max(q.x+q.y,0.)))*sign(q.x-q.y);if(d<0.)hi=s;else lo=s;}return hi;}' +
       'float forma(vec2 p){' +
       'if(tipo<.5){vec2 q=p*6.5,i=floor(q),f=abs(fract(q)-.5)*2.;float k=mod(i.x+i.y,2.);return max(f.x,f.y)*.6+k*.4;}' +
       'if(tipo<1.5){vec2 q=p*5.2;float m=9.;for(int y=-1;y<2;y++)for(int x=-1;x<2;x++){vec2 i=floor(q)+vec2(float(x),float(y));vec2 o=vec2(h(i),h(i+7.7))*.5+.25;m=min(m,length(q-i-o)/mix(.75,1.5,h(i+3.1)));}return min(m,1.);}' +
-      'if(tipo<2.5){float m=9.;for(int k=0;k<2;k++){vec2 q=p*4.2+float(k)*.5;for(int y=-1;y<2;y++)for(int x=-1;x<2;x++){vec2 d=q-floor(q)-vec2(float(x),float(y))-.5;m=min(m,cor(vec2(d.x,d.y+.28)));}}return min(m*1.05,1.);}' +
+      'if(tipo<2.5){float m=9.;for(int k=0;k<2;k++){vec2 q=p*3.4+float(k)*.5;for(int y=-1;y<2;y++)for(int x=-1;x<2;x++){vec2 d=q-floor(q)-vec2(float(x),float(y))-.5;m=min(m,cor(vec2(d.x,d.y+.2)));}}return min(m*1.1,.66);}' +
       'float z=tipo<3.5?1.:0.;vec2 q=z>.5?mat2(.82,-.57,.57,.82)*p:mat2(.9,.43,-.43,.9)*p;float w=n(q*vec2(1.6,3.2)+3.)*1.5+n(q*5.)*.35;float l=abs(fract(q.x*(z>.5?4.2:4.8)+w)-.5)*2.;return clamp(l*.82+n(q*vec2(3.,2.)+9.)*.32-.08,0.,1.);}' +
       'void main(){vec2 p=v;vec3 a=texture2D(A,ra.xy+p*ra.zw).rgb,col=a;if(t>0.){vec2 d=(p-c)*tam;vec2 q=d/(.72+t*.75);float e=clamp(forma(q),0.,1.)*.5+clamp(length(d)/1.25,0.,1.)*.5;' +
       'float u=t*1.5,k=1.6/(s*1.);float m1=smoothstep(e-k*2.,e+k*2.,u),m2=smoothstep(e-k*2.,e+k*2.,u-.15-.06*(1.-t));vec3 b=texture2D(B,rb.xy+p*rb.zw).rgb;col=mix(a,borde,m1);col=mix(col,b,m2);}' +
@@ -997,7 +1008,7 @@ capa('boca-fondo', 590, 880, e.boca);
     ];
     var COL = ['#C995F9', '#BEE40C', '#E9418B', '#BEE40C', '#C995F9'], txt = b.closest('.cabe-txt'), num = $('kgVal');
     function fit() {
-      var kg = +b.value, d = verdicts.filter(function (x) { return kg <= x[0]; })[0]; b.style.setProperty('--p', (kg - 2) / 14); var ci = verdicts.indexOf(d); var sc = b.closest('.cabe'); sc.style.setProperty('--fondo', COL[ci]); sc.style.setProperty('--s', '#171717'); if (num.textContent !== String(kg) && antes && !reduce) { num.classList.remove('late'); void num.offsetWidth; num.classList.add('late'); } b.setAttribute('aria-valuetext', kg + ' kilos');
+      var kg = +b.value, d = verdicts.filter(function (x) { return kg <= x[0]; })[0]; b.style.setProperty('--p', (kg - 2) / 14); var ci = verdicts.indexOf(d); var sc = b.closest('.cabe'); sc.style.setProperty('--fondo', COL[ci]); sc.style.setProperty('--s', COL[ci] === '#E9418B' ? '#FFFFFF' : '#171717'); if (num.textContent !== String(kg) && antes && !reduce) { num.classList.remove('late'); void num.offsetWidth; num.classList.add('late'); } b.setAttribute('aria-valuetext', kg + ' kilos');
       $('kgVal').textContent = kg; $('lbVal').textContent = (kg * 2.2046).toFixed(1) + ' lb';
       if (d !== antes) { $('vHead').textContent = d[1]; $('vText').textContent = d[2]; if (antes && !reduce) { var q = $('veredicto'); q.classList.remove('cambia'); void q.offsetWidth; q.classList.add('cambia'); if (d[0] === 10) t2.lick(); else t2.calla(); } antes = d; }
       document.querySelectorAll('#chips button').forEach(function (x) { x.setAttribute('aria-pressed', String(+x.dataset.kg === kg)); });
@@ -1048,7 +1059,7 @@ capa('boca-fondo', 590, 880, e.boca);
   var ck = $('cookies');
   function getPref() { try { return localStorage.getItem('tlow-cookies'); } catch (e) { return null; } }
   function setPref(v) { try { localStorage.setItem('tlow-cookies', v); } catch (e) {} ck.hidden = true; }
-  if (!getPref() && window.top === window.self) setTimeout(function () { ck.hidden = false; }, 1200);
+  if (!getPref()) setTimeout(function () { ck.hidden = false; }, 1200);
   $('ckAll').addEventListener('click', function () { setPref('all'); });
   $('ckEss').addEventListener('click', function () {
     if (!$('ckPrefs').hidden) setPref(JSON.stringify({ analytics: $('ckAnalytics').checked, marketing: $('ckMarketing').checked }));
