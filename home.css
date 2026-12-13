@@ -1788,3 +1788,4 @@ html body #nv .cases > article.cs :is(.trk,.tvl):not(#x):not(#y){width:100vw!imp
 /* clientes: flechita en los nombres que llevan a un proyecto */
 html body #clients .groups a.cl:not(#x):not(#y){padding-right:.8em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' fill='none' stroke='%23F12009' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 8l6-6M3.2 2H8v4.8'/%3E%3C/svg%3E") right .08em top 42%/.56em .56em no-repeat}
 html body #clients a.cl,html body #clients a.cl:hover{text-decoration:none!important}
+html,body{overflow-x:clip}

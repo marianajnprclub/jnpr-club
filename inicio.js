@@ -6,10 +6,10 @@ const R=A('#o1 .ch-h>*,#o1 .ch-h~*,#nv .cases>article.cs .cs-t>*,#nv .cases>arti
 const S=new Set(R);const L=R.filter(e=>{for(let p=e.parentElement;p;p=p.parentElement)if(S.has(p))return false;return true});
 L.forEach(e=>{if(e.getBoundingClientRect().top>innerHeight)e.classList.add('e0')});
 const io=new IntersectionObserver(X=>{let k=0;X.filter(x=>x.isIntersecting).forEach(x=>{const t=x.target;if(!t.classList.contains('e0'))return;t.classList.remove('e0');t.animate([{opacity:0,translate:'0 40px'},{opacity:1,translate:'0 0'}],{duration:800,delay:Math.min(k++,5)*80,easing:E,fill:'backwards'})})},{rootMargin:'0px 0px -8% 0px'});
-const far=new IntersectionObserver(X=>X.forEach(x=>{if(!x.isIntersecting&&x.boundingClientRect.top>innerHeight*1.8)x.target.classList.add('e0')}),{rootMargin:'0px 0px 80% 0px'});
+const far=new IntersectionObserver(X=>X.forEach(x=>{if(!x.isIntersecting)x.target.classList.add("e0")}),{rootMargin:'0px 0px 80% 0px'});
 L.forEach(e=>{io.observe(e);far.observe(e)});
 /* 2. carpetas, grandes y chicas: el mismo brinquito al asomarse, una tras otra */
-let nx=0;const pu=new IntersectionObserver(X=>X.forEach(x=>{const t=x.target;if(x.isIntersecting){if(t._p)return;t._p=1;const n=performance.now(),d=Math.max(0,Math.min(nx-n,700));nx=n+d+150;t.animate([{translate:'0 0',easing:'cubic-bezier(.33,0,.2,1)'},{translate:'0 -24px',offset:.42,easing:'cubic-bezier(.45,0,.25,1)'},{translate:'0 0'}],{duration:900,delay:d})}else if(x.boundingClientRect.top>innerHeight*1.2)t._p=0}),{rootMargin:'0px 0px -16% 0px'});
+let nx=0;const pu=new IntersectionObserver(X=>X.forEach(x=>{const t=x.target;if(x.isIntersecting){if(t._p)return;t._p=1;const n=performance.now(),d=Math.max(0,Math.min(nx-n,700));nx=n+d+150;t.animate([{translate:'0 0',easing:'cubic-bezier(.33,0,.2,1)'},{translate:'0 -24px',offset:.42,easing:'cubic-bezier(.45,0,.25,1)'},{translate:'0 0'}],{duration:900,delay:d})}else t._p=0}),{rootMargin:'0px 0px -16% 0px'});
 A('#nv .cases>article.cs,#nv .fw').forEach(f=>pu.observe(f))
 /* 3. capítulos 01–05: cada sección entra completa de lado, alternando izquierda y derecha */
 const BK=A('.ch-h>.no').map(n=>{const b=n.closest('.nin')||n.closest('section');return b&&b.parentElement.id==='o5'?b.parentElement:b}).filter((b,i,a)=>b&&a.indexOf(b)===i);
