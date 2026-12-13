@@ -1790,3 +1790,4 @@ html body #clients .groups a.cl:not(#x):not(#y){padding-right:.8em;background:ur
 html body #clients a.cl,html body #clients a.cl:hover{text-decoration:none!important}
 html,body{overflow-x:clip}
 @media (max-width:899px){html.hero-ok .hero .ast-v{animation:none!important;opacity:1}}
+html body #o4{background:#F12009;position:relative;z-index:9;margin-top:-16px}
