@@ -1,0 +1,16 @@
+/* pie único del sitio (13/12/2026) */
+.ft,.ft *{box-sizing:border-box}.ft :is(h2,p){margin:0;padding:0}.ft h2{font-family:MW,system-ui,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:-.01em;color:#F12009}
+.ft{background:#7ECAE4;color:#F12009;padding:72px 24px calc(32px + env(safe-area-inset-bottom));display:grid;gap:56px;font:400 16px/1.4 MN,system-ui,sans-serif;box-shadow:0 50vh 0 50vh #7ECAE4;position:relative;z-index:1;clip-path:inset(0 0 -100vh)}
+.ft a{color:inherit;text-decoration:none;letter-spacing:0;font-size:16px}.ft .pie2 a,.ft .pie3 *{text-transform:none;letter-spacing:0}
+.ft .pie1{display:grid;gap:24px;justify-items:start}
+.ft .piel{display:block;width:clamp(180px,24vw,340px);aspect-ratio:661.32/163.4;background:#F12009;-webkit-mask:url(/img/jnpr-wordmark.svg) center/contain no-repeat;mask:url(/img/jnpr-wordmark.svg) center/contain no-repeat}
+.ft h2{font-size:clamp(32px,4.6vw,72px);line-height:1;max-width:12ch}
+.ft .pieb{display:flex;flex-wrap:wrap;gap:12px}.ft .pieb a{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;background:#F12009;color:#FFF;font:400 16px/1 MW,sans-serif;text-transform:uppercase}
+.ft .pie2{display:grid;grid-template-columns:1fr 1fr;gap:40px 24px}
+.ft .pie2 p{font:400 16px/1 MW,sans-serif;text-transform:uppercase;margin-bottom:12px}
+.ft .pie2 a{display:flex;align-items:center;min-height:44px;color:#1F1D1B}.ft .pie2 .piem{grid-column:1/-1}.ft .pie2 .piem a{overflow-wrap:anywhere}
+.ft .pie3{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;padding-top:16px;border-top:1px solid rgb(241 32 9/.35);color:#1F1D1B}
+.ft .pie3 a,.ft .pie3 button{display:inline-flex;align-items:center;min-height:44px;color:#1F1D1B}.ft .pie3 button{all:unset;display:inline-flex;align-items:center;min-height:44px;cursor:pointer;color:#F12009;margin-left:auto}
+@media(hover:hover){.ft .pie2 a:hover,.ft .pie3 a:hover{color:#F12009}}
+@media(min-width:900px){.ft{padding:96px 48px 32px;grid-template-columns:3fr 4fr;gap:72px 64px}.ft .pie2{grid-template-columns:repeat(3,auto);justify-content:space-between}.ft .pie2 .piem{grid-column:auto}.ft .pie3{grid-column:1/-1}}
+html body .ft .pie3 button:not(#x){text-transform:none!important;letter-spacing:0!important;font:400 16px/1.4 MN,system-ui,sans-serif!important}

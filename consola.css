@@ -1,0 +1,12 @@
+/* la consola: los botones se hunden al pulsarlos (13/12/2026). Cada tecla es su propio trozo de la foto, que baja dentro de su hueco */
+.pocket .z::before{content:"";position:absolute;inset:0;border-radius:inherit;background:url(/consola-nueva.webp) no-repeat;background-size:calc(10000%/var(--w)) calc(10000%/var(--h));background-position:calc(100%*var(--l)/(100 - var(--w))) calc(100%*var(--t)/(100 - var(--h)));opacity:0;transition:transform .16s cubic-bezier(.3,1.5,.5,1),filter .16s,opacity 0s .16s;pointer-events:none}
+html .pocket #dpad{--l:18.12;--t:54.05;--w:25.3;--h:17;clip-path:polygon(33.2% 2%,34.5% 0,65% 0,66.4% 2%,66.4% 33%,98.5% 33%,100% 35%,100% 64%,98.5% 66%,66.4% 66%,66.4% 98%,65% 100%,34.5% 100%,33.2% 98%,33.2% 66%,1.5% 66%,0 64%,0 35%,1.5% 33%,33.2% 33%)}html .pocket #bA{--l:60;--t:56.7;--w:11.2;--h:7.51}html .pocket #bB{--l:73.6;--t:62.2;--w:10.17;--h:6.78}html .pocket #bSel{--l:37.46;--t:76.1;--w:9.72;--h:2.1}html .pocket #bSt{--l:53.26;--t:76.1;--w:9.72;--h:2.1}
+html .pocket .z{left:calc(var(--l)*1%);top:calc(var(--t)*1%);width:calc(var(--w)*1%);height:calc(var(--h)*1%)}
+body:not(.hint) .pocket :is(#bSel,#bSt)::after{content:"";position:absolute;inset:-90% -10%}
+html .pocket .z.on:not(#x),html .pocket #dpad:is(.pu,.pd,.pl,.pr):not(#x){background:#17171A!important}
+.pocket .z.on::before,#dpad:is(.pu,.pd,.pl,.pr)::before{opacity:1;transition:transform .05s,filter .05s,opacity 0s}
+.pocket :is(#bA,#bB).on::before{transform:translateY(1%) scale(.88);filter:brightness(.8)}
+.pocket :is(#bSel,#bSt).on::before{transform:translateY(3%) scale(.93,.72);filter:brightness(.8)}
+#dpad::before{transform-origin:50% 50%}
+#dpad.pu::before{transform:perspective(420px) rotateX(13deg) scale(.94);filter:brightness(.88)}#dpad.pd::before{transform:perspective(420px) rotateX(-13deg) scale(.94);filter:brightness(.88)}
+#dpad.pl::before{transform:perspective(420px) rotateY(-13deg) scale(.94);filter:brightness(.88)}#dpad.pr::before{transform:perspective(420px) rotateY(13deg) scale(.94);filter:brightness(.88)}
