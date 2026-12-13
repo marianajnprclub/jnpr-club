@@ -145,7 +145,7 @@ figcaption b{display:block;font:400 clamp(18px,1.6vw,24px)/1.1 MW;text-transform
 #mvv .vz-st>video{height:calc(100svh - 112px);width:auto;aspect-ratio:var(--ar,9/16);object-fit:contain}
 #mvv .vz-st>img{width:auto;height:auto;max-width:min(64vw,1400px)}
 #mvv .vz-st>.vz-fx{animation:mvvR .45s cubic-bezier(.22,1,.36,1) both}#mvv .vz-st>.vz-fx.vz-l{animation-name:mvvL}
-@keyframes mvvR{from{opacity:0;transform:translateX(64px)}to{opacity:1;transform:none}}@keyframes mvvL{from{opacity:0;transform:translateX(-64px)}to{opacity:1;transform:none}}
+@keyframes mvvR{from{opacity:0}to{opacity:1}}@keyframes mvvL{from{opacity:0}to{opacity:1}}
 #mvv .vz-ac{grid-column:3;grid-row:1;align-self:start;justify-self:end;display:flex;gap:12px}
 #mvv button{all:unset;box-sizing:border-box;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#F12009;color:#FFFFFF;cursor:pointer;flex:none;-webkit-tap-highlight-color:transparent;transition:transform .3s cubic-bezier(.3,1.7,.5,1)}
 #mvv button:active{transform:scale(.9);transition-duration:.06s}#mvv button:focus-visible{outline:2px solid #1F1140;outline-offset:3px}
