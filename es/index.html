@@ -309,7 +309,7 @@ document.fonts.ready.then(()=>{place();fit();const io=new IntersectionObserver(e
   addEventListener('club:entered',()=>{document.documentElement.classList.add('motion-ready');const t=performance.now();window.clubSound?.start().then(r=>{if(r&&performance.now()-t<400)window.clubSound.play('hero-entry')}).catch(()=>{})},{once:true});})();
 </script>
 
-<script src="analytics.js?v=a7384072" defer></script>
+<script src="analytics.js?v=a7384073" defer></script>
 <script>/* clean address: in-page links still scroll, but the #section never stays in the URL */
 (()=>{const strip=()=>{if(location.hash)history.replaceState(history.state,'',location.pathname+location.search);};
 addEventListener('hashchange',()=>setTimeout(strip,0));addEventListener('load',()=>setTimeout(strip,900));})();</script>
