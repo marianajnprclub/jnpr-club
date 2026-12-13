@@ -46,7 +46,8 @@
   window.jnprCookies = () => { document.querySelector('.cookie-note')?.remove(); note(); }; // 11/11: footer link reopens the choice
   if (saved === 'yes') load();
   if (saved) return;
-  note();
+  const vi = () => { if (scrollY > 80) { removeEventListener('scroll', vi); if (!document.querySelector('.cookie-note')) note(); } };
+  if (innerWidth < 900 && document.documentElement.scrollHeight > innerHeight + 400) addEventListener('scroll', vi, { passive: true }); else note();
   function note() {
 
   const b = document.createElement('div');
@@ -61,9 +62,10 @@
 .cookie-note .ck-b{display:flex;gap:8px;margin-top:24px}
 .cookie-note button{all:unset;box-sizing:border-box;flex:1;height:48px;display:grid;place-items:center;text-align:center;cursor:pointer;font-family:'MW',system-ui,sans-serif;text-transform:uppercase;letter-spacing:.14em;font-size:12px;border-radius:99px;background:#F12009;color:#FCFCFC;box-shadow:0 8px 16px -8px rgb(241 32 9/.6)}
 .cookie-note button[data-c="no"]{background:#EDEAE6;color:#1F1140;box-shadow:none}
-.cookie-note.ck-top{top:16px;bottom:auto}
+.cookie-note.ck-top{top:82px;bottom:auto}
 .cookie-note button:focus-visible,.cookie-note a:focus-visible{outline:2px solid #F12009;outline-offset:2px}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.cookie-note{background:#FCFCFC}}
+@media (max-width:899px){.cookie-note{padding:16px;border-radius:24px}.cookie-note .ck-h{gap:12px}.cookie-note .ck-h img{width:28px;height:28px}.cookie-note p{line-height:22px}.cookie-note p b{display:none}.cookie-note .ck-b{margin-top:12px}.cookie-note button{height:44px}}
 @media (min-width:900px){.cookie-note{left:auto;right:24px;bottom:24px;width:400px}}`;
   st.textContent += `body.cookie-open .chromecta{bottom:calc(var(--cookie-h,56px) + 32px)!important}@media (min-width:900px){body.cookie-open .chromecta{bottom:calc(var(--cookie-h,56px) + 40px)!important;right:24px!important}}`; // 06/12: the floating Hire me sits 16 px above the card, same right edge
   document.head.appendChild(st); document.body.appendChild(b);

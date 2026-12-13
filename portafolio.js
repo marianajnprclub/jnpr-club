@@ -1,0 +1,22 @@
+/* JNPR Club · portafolio: categorías, buscador, carpetas y videos (13/12/2026) */
+(()=>{const M=document.querySelector('.pw2'),S=[...M.querySelectorAll('.ws')],P=[...M.querySelectorAll('.pf')],Q=M.querySelector('input'),X=M.querySelector('.bq button'),N=M.querySelector('.wno'),n=t=>t.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase(),p2=x=>String(x).padStart(2,'0'),rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* el mismo deslizador de las páginas de categoría */
+const ci=M.querySelector('.ci'),K=JSON.parse(ci.dataset.k),V=[...ci.children];
+let c=0,L=P;const WN=M.querySelector('.wn'),cb=WN.querySelector('b'),ct=WN.querySelector('u');
+const pinta=()=>{[-1,0,1].forEach((d,j)=>{const k=K[(c+d+K.length)%K.length];V[j].innerHTML=(k[1]?'<span>'+k[1]+'</span>':'')+k[2]});const f=()=>ci.style.setProperty('--w',V[1].offsetWidth/2+4+'px');f();document.fonts&&document.fonts.ready.then(f)};
+const cnt=()=>{const y=innerHeight*.72;let i=0;L.forEach((p,k)=>{if(p.getBoundingClientRect().top<y)i=k+1});if(L.length&&innerHeight+scrollY>document.querySelector('.ft').offsetTop)i=L.length;i=Math.max(i,Math.min(1,L.length));cb.textContent=p2(i);ct.textContent=p2(L.length);WN.style.setProperty('--p',L.length?i/L.length:0)};
+const put=()=>{const q=n(Q.value.trim()),cat=K[c][0];X.hidden=!q;const g={};P.forEach(p=>{const C=p.dataset.c.split(' ');let k=cat==='all'?C[0]:C.includes(cat)?cat:0;if(q)k=n(p.dataset.b).includes(q)?C[0]:0;p.hidden=!k;p.style.display=k?'':'none';if(k)(g[k]=g[k]||[]).push(p)});L=[];S.forEach(s=>{const l=g[s.dataset.c]||[];s.hidden=!l.length;const w=s.querySelector('.wg');l.forEach(p=>w.appendChild(p));L.push(...l)});L.forEach((p,i)=>p.querySelector('.fo').dataset.n=p2(i+1)+'/'+p2(L.length));N.hidden=!!L.length;cnt()};
+const up=()=>{const y=M.querySelector('.wcat').offsetTop-66;if(scrollY>y)scrollTo({top:y,behavior:'instant'})};
+const go=d=>{c=(c+d+K.length)%K.length;try{sessionStorage['pwc'+location.pathname]=K[c][0]}catch(_){}Q.value='';pinta();put();up();if(!rm)V.forEach((v,j)=>v.animate([{transform:'translateX('+(d>0?56:-56)+'px)',opacity:j===1?.4:0},{transform:'none',opacity:1}],{duration:420,easing:'cubic-bezier(.22,1,.36,1)'}))};
+M.querySelector('.ap').onclick=()=>go(-1);M.querySelector('.an').onclick=()=>go(1);let x0=null,mv=0;V[0].onclick=()=>mv||go(-1);V[2].onclick=()=>mv||go(1);
+ci.addEventListener('pointerdown',e=>{x0=e.clientX;mv=0});const fin=e=>{if(x0===null)return;const d=e.clientX-x0;x0=null;if(Math.abs(d)>30){mv=1;go(d<0?1:-1);setTimeout(()=>mv=0,80)}};addEventListener('pointerup',fin);ci.addEventListener('pointercancel',()=>x0=null);
+Q.addEventListener('input',put);X.addEventListener('click',()=>{Q.value='';put();Q.focus()});
+let t=0;addEventListener('scroll',()=>{t||(t=requestAnimationFrame(()=>{t=0;cnt()}))},{passive:true});addEventListener('resize',cnt);
+P.forEach(a=>a.dataset.g&&a.addEventListener('click',e=>{e.preventDefault();const d=JSON.parse(a.dataset.g);vvFull(d.i.map(s=>s.startsWith('v:')?{v:s.slice(2),t:d.t}:{s,t:d.t}),0)}));
+try{const v=sessionStorage['pwc'+location.pathname],nv=performance.getEntriesByType('navigation')[0],k=K.findIndex(x=>x[0]===v);if(k>0&&nv&&nv.type==='back_forward')c=k}catch(_){}pinta();put();
+/* cada carpeta tiene su dirección: /work/#hainver la abre */
+const ir=()=>{const h=decodeURIComponent(location.hash.slice(1)),a=h&&P.find(p=>p.dataset.g&&p.hash.slice(1)===h);a&&a.click()};addEventListener('hashchange',ir);addEventListener('load',ir);
+/* cada carpeta da su brinquito al llegar. Se mueve lo de adentro: si se mueve la tarjeta, entra y sale de la zona que la activa y tiembla */
+if(!rm&&window.IntersectionObserver){let nx=0;const io=new IntersectionObserver(E=>E.forEach(e=>{const p=e.target;if(e.isIntersecting){if(p._p)return;p._p=1;const h=performance.now(),d=Math.max(0,Math.min(nx-h,400));nx=h+d+90;[...p.children].forEach(x=>x.animate([{translate:'0 0',easing:'cubic-bezier(.33,0,.2,1)'},{translate:'0 -20px',offset:.42,easing:'cubic-bezier(.45,0,.25,1)'},{translate:'0 0'}],{duration:850,delay:d}))}else if(e.boundingClientRect.top>innerHeight*1.2)p._p=0}),{rootMargin:'0px 0px -12% 0px'});P.forEach(p=>io.observe(p))}
+/* webs: el video corre solo cuando su carpeta se ve completa */
+const vo=new IntersectionObserver(E=>E.forEach(x=>{const v=x.target;if(x.isIntersecting){if(v.dataset.src){v.src=v.dataset.src;v.removeAttribute('data-src')}v.play().catch(()=>{})}else v.pause()}),{threshold:.7});M.querySelectorAll('video[data-w]').forEach(v=>vo.observe(v))})();

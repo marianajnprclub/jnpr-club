@@ -1,234 +1,54 @@
-/* Shared menu and footer for the inner pages (portfolio, about). Same look as the home. */
-.sh { position: sticky; top: 0; z-index: 25; display: flex; justify-content: flex-start; align-items: center; gap: 20px; padding: 12px clamp(16px, 4vw, 64px); background: #F12009; color: #FCFCFC; font-family: 'MW', system-ui, sans-serif; }
-.sh-logo { margin-right: auto; }
-.sh-back { display: none; width: 40px; height: 40px; border-radius: 50%; background: #FCFCFC; color: #F12009; place-items: center; flex: none; }
-.sh-back::before { content: ''; width: 10px; height: 10px; border-top: 2px solid currentColor; border-right: 2px solid currentColor; transform: translateX(2px) rotate(-135deg); }
-.sh-logo img { height: clamp(22px, 2.2vw, 30px); width: auto; display: block; }
-.sh nav { display: flex; align-items: center; gap: 14px; }
-.sh nav a { color: inherit; text-decoration: none; white-space: nowrap; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
-.sh nav a:hover, .sh nav a[aria-current] { opacity: .7; }
-.sh .lang { border: 1.5px solid currentColor; border-radius: 99px; padding: 8px 12px; }
-.sh-btn { all: unset; display: none; cursor: pointer; font: 11px 'MW', system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; border-radius: 99px; padding: 11px 16px; background: #FCFCFC; color: #F12009; }
-/* Same hamburger menu on desktop and phone */
-.sh-btn { display: inline-block; }
-@media (max-width: 860px) { .sh-back { display: grid; } }
-@media (min-width: 0px) {
-  .sh nav { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: flex-start; gap: 0; padding: 8px clamp(16px, 4vw, 64px) 24px; background: #F12009; }
-  .sh.open nav { display: flex; }
-  .sh nav a { font-size: 22px; letter-spacing: .02em; padding: 12px 0; }
-  .sh .lang { border: 0; padding: 12px 0; }
-}
+/* JNPR Club · lo que comparten todas las páginas: letras, barra, menú, fondo y pie (13/12/2026) */
+@font-face{font-family:MW;src:url(fonts/PPMonumentWide-Regular.woff2) format('woff2'),url(fonts/PPMonumentWide-Regular.otf) format('opentype');font-display:block}
+@font-face{font-family:MN;src:url(fonts/PPMonumentNormal-Regular.woff2) format('woff2'),url(fonts/PPMonumentNormal-Regular.otf) format('opentype');font-display:block}
+*{-webkit-tap-highlight-color:transparent}:focus:not(:focus-visible){outline:none}
+/* fondo: azul debajo de todo, rojo arriba al jalar; el blanco lo pone cada página */
+html{background:#7ECAE4!important}body{background:#7ECAE4!important;min-height:100vh}body>:is(main,.blanco){background-color:#FFF}
+html::before{content:"";position:absolute;left:0;right:0;top:-100vh;height:100vh;background:#F12009;pointer-events:none}
+.tint-t{position:fixed;top:0;left:0;right:0;height:2px;z-index:2147483000;pointer-events:none;background:#F12009}
+@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}::view-transition-group(root){animation-duration:.22s}}
+/* barra: 66 px, igual en las 50 páginas */
+.sh{position:sticky;top:0;left:0;right:0;z-index:25;display:flex;align-items:center;gap:24px;box-sizing:border-box;width:100%;height:66px;margin:0;padding:0 24px;border:0;background:#F12009;color:#FFF;font-family:MW,system-ui,sans-serif}
+.sh-back{position:relative;z-index:3;flex:none;display:grid;place-items:center;width:40px;height:40px;margin:0 -4px 0 -14px;color:inherit;touch-action:manipulation}
+.sh-back::before{content:"";width:11px;height:11px;border-left:1.5px solid;border-bottom:1.5px solid;transform:translateX(2px) rotate(45deg)}
+.sh-back::after{content:"";position:absolute;inset:-13px -12px -13px -24px}.sh-back:active::before{scale:.8}
+.sh-logo{flex:none;display:block;margin-right:auto}.sh-logo img{display:block;width:84px;height:20.76px}
+.sh-lang{display:inline-flex;align-items:center;height:40px;padding:0 8px;color:inherit;font:400 16px/1 MW,system-ui,sans-serif;letter-spacing:.1em;text-decoration:none}
+.sh-btn{all:unset;position:relative;flex:none;box-sizing:border-box;width:40px;height:40px;margin:0 -8px 0 -4px;cursor:pointer;font-size:0}
+.sh-btn::before,.sh-btn::after{content:"";position:absolute;left:9px;top:50%;width:22px;height:1.5px;background:currentColor;transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.sh-btn::before{transform:translateY(-4.75px)}.sh-btn::after{transform:translateY(3.25px)}
+.sh.open .sh-btn::before{transform:translateY(-.75px) rotate(45deg) scaleX(.82)}.sh.open .sh-btn::after{transform:translateY(-.75px) rotate(-45deg) scaleX(.82)}
+.sh-btn:focus-visible,.sh a:focus-visible{outline:2px solid #FFF;outline-offset:4px}
+.sh.open .sh-lang{visibility:hidden}
+@media(hover:hover){.sh-lang:hover,.sh nav .mfoot a:hover{text-decoration:underline;text-underline-offset:6px}}
+/* menú: se abre desde el botón */
+.sh nav{--mx:calc(100% - 44px);--my:-28px;--me:cubic-bezier(.76,0,.24,1);position:fixed;top:66px;left:0;right:0;bottom:0;display:flex;flex-direction:column;box-sizing:border-box;padding:48px 24px calc(48px + env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain;background:#F12009;visibility:hidden;clip-path:circle(0 at var(--mx) var(--my));transition:clip-path .56s var(--me),visibility 0s .56s}
+.sh.open{z-index:2147483001}.sh.open nav{visibility:visible;clip-path:circle(150% at var(--mx) var(--my));transition:clip-path .56s var(--me),visibility 0s}
+.sh nav>*{flex-shrink:0}.sh nav .mk{margin:40px 0 8px;font:400 16px/1.2 MW,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;opacity:.75}.sh nav .mk:first-child{margin-top:0}
+.sh nav a{display:block;padding:8px 0;color:inherit;text-decoration:none;text-transform:uppercase;white-space:nowrap;font-size:clamp(22px,6.2vw,40px);line-height:1.05;-webkit-user-select:none;user-select:none;transition:opacity .15s}
+.sh nav a:active{opacity:.6}@media(hover:hover){.sh nav>a:hover{opacity:.7}}
+.sh nav .mfoot{display:flex;align-items:center;gap:0 24px;padding-top:48px}.sh nav .mfoot a{display:inline-flex;align-items:center;height:40px;padding:0;font-size:16px;line-height:1;letter-spacing:.08em}.sh nav .mfoot svg{display:block;width:24px;height:24px}
+@media(prefers-reduced-motion:no-preference){.sh nav>*{opacity:0;translate:0 24px}.sh.open nav>*{opacity:1;translate:0 0;transition:opacity .48s cubic-bezier(.22,1,.36,1) calc(.12s + var(--i,0)*28ms),translate .56s cubic-bezier(.22,1,.36,1) calc(.12s + var(--i,0)*28ms)}.sh.open nav>.mk{opacity:.75}}
+html.sh-lock,html.sh-lock body{overflow:hidden;overscroll-behavior:none}
+@media(min-width:900px){.sh{padding:0 48px}.sh-btn{margin-left:8px}.sh nav{display:grid;grid-template-columns:repeat(2,max-content);grid-auto-flow:row dense;align-content:start;column-gap:clamp(96px,14vw,240px);padding-inline:48px}.sh nav>*{grid-column:1}.sh nav>.mk{margin-top:0}.sh nav>.mk~.mk,.sh nav>.mk~.mk~a{grid-column:2}.sh nav>.mfoot{grid-column:1/-1;grid-row:9;margin-top:40px}}
+@media(prefers-reduced-motion:reduce){.sh nav,.sh.open nav{clip-path:none;transition:none}}
+/* visores: la barra se queda encima y su flecha regresa */
+html.ver .sh{position:fixed;z-index:2147483001}.sh[popover]{inset:0 0 auto;max-width:none;overflow:visible}
+.ft,.ft *{box-sizing:border-box}.ft :is(h2,p){margin:0;padding:0}.ft h2{font-family:MW,system-ui,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:-.01em;color:#F12009}
+.ft{background:#7ECAE4;color:#F12009;padding:72px 24px calc(32px + env(safe-area-inset-bottom));display:grid;gap:56px;font:400 16px/1.4 MN,system-ui,sans-serif}
+.ft a{color:inherit;text-decoration:none;letter-spacing:0;font-size:16px}.ft .pie2 a,.ft .pie3 *{text-transform:none;letter-spacing:0}
+.ft .pie1{display:grid;gap:24px;justify-items:start}
+.ft .piel{display:block;width:clamp(180px,24vw,340px);aspect-ratio:661.32/163.4;background:#F12009;-webkit-mask:url(/img/jnpr-wordmark.svg) center/contain no-repeat;mask:url(/img/jnpr-wordmark.svg) center/contain no-repeat}
+.ft h2{font-size:clamp(32px,4.6vw,72px);line-height:1;max-width:12ch}
+.ft .pieb{display:flex;flex-wrap:wrap;gap:12px}.ft .pieb a{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;background:#F12009;color:#FFF;font:400 16px/1 MW,sans-serif;text-transform:uppercase}
+.ft .pie2{display:grid;grid-template-columns:1fr 1fr;gap:40px 24px}
+.ft .pie2 p{font:400 16px/1 MW,sans-serif;text-transform:uppercase;margin-bottom:12px}
+.ft .pie2 a{display:flex;align-items:center;min-height:44px;color:#1F1D1B}.ft .pie2 .piem{grid-column:1/-1}.ft .pie2 .piem a{overflow-wrap:anywhere}
+.ft .pie3{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;padding-top:16px;border-top:1px solid rgb(241 32 9/.35);color:#1F1D1B}
+.ft .pie3 a,.ft .pie3 button{display:inline-flex;align-items:center;min-height:44px;color:#1F1D1B}.ft .pie3 button{all:unset;display:inline-flex;align-items:center;min-height:44px;cursor:pointer;color:#F12009;margin-left:auto}
+@media(hover:hover){.ft .pie2 a:hover,.ft .pie3 a:hover{color:#F12009}}
+@media(min-width:900px){.ft{padding:96px 48px 32px;grid-template-columns:3fr 4fr;gap:72px 64px}.ft .pie2{grid-template-columns:repeat(3,auto);justify-content:space-between}.ft .pie2 .piem{grid-column:auto}.ft .pie3{grid-column:1/-1}}
 
-.sf { background: #7ECAE4; color: #F12009; padding: clamp(60px, 10vh, 120px) clamp(16px, 4vw, 64px) calc(28px + env(safe-area-inset-bottom)); display: grid; gap: 26px; justify-items: start; font-family: 'MW', system-ui, sans-serif; }
-.sf-brand { display: block; width: clamp(200px, 30vw, 400px); aspect-ratio: 661.32 / 163.4; background: #F12009; -webkit-mask: url(img/jnpr-wordmark.svg) center / contain no-repeat; mask: url(img/jnpr-wordmark.svg) center / contain no-repeat; }
-.sf .k { margin: 0; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; }
-.sf h2 { margin: 0; font-weight: 400; text-transform: uppercase; font-size: clamp(32px, 5vw, 72px); line-height: .95; }
-.sf-doors { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
-.sf-doors .cta { text-decoration: none; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; border-radius: 99px; padding: 17px 24px; background: #F12009; color: #FCFCFC; }
-.sf-in { display: inline-grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: #F12009; color: #FCFCFC; }
-.sf-mail { color: inherit; font-size: 13px; }
-.sf-fine { width: 100%; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding-top: 18px; border-top: 1px solid rgb(241 32 9 / .3); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
-.sf-fine a { color: inherit; text-decoration: none; }
-/* Hamburger icon, same as the home */
-.sh-btn { font-size: 0 !important; width: 40px; height: 40px; padding: 0 !important; box-sizing: border-box; border-radius: 50% !important; border: 1px solid #FCFCFC; color: #FCFCFC !important;
-  background: linear-gradient(currentColor, currentColor) center calc(50% - 5px) / 16px 1.5px no-repeat, linear-gradient(currentColor, currentColor) center / 16px 1.5px no-repeat, linear-gradient(currentColor, currentColor) center calc(50% + 5px) / 16px 1.5px no-repeat !important; }
-
-/* 12/11: chrome pills: no square shadow */
-.chromecta { filter: none !important; border-radius: 999px !important; box-shadow: 0 12px 18px -10px rgb(40 0 0 / .45) !important; }
-.chromecta::after { display: none !important; }
-
-/* 12/11 */
-* { -webkit-tap-highlight-color: transparent; }
-:focus:not(:focus-visible) { outline: none !important; }
-
-/* 12/11: floating Hire me small shadow, above the iPhone edge */
-html body .chromecta { box-shadow: 0 5px 9px -5px rgb(40 0 0 / .4) !important; bottom: calc(16px + env(safe-area-inset-bottom, 0px)) !important; }
-
-/* 20/11: inner menu = same full-screen menu as the home */
-.sh nav { position: absolute; top: 100%; left: 0; right: 0; height: calc(100dvh - 100%); overflow-y: auto; box-sizing: border-box; flex-direction: column; align-items: stretch; gap: 4px; padding: 10vh clamp(16px, 4vw, 64px) 40px; background: #F12009; }
-.sh nav a { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; font-size: clamp(30px, 10vw, 44px); line-height: 1.15; letter-spacing: 0; padding: 6px 0; border-bottom: 1px solid rgb(252 252 252 / .3); white-space: normal; }
-.sh nav a em { font-size: 11px; font-style: normal; letter-spacing: .14em; opacity: .75; white-space: nowrap; }
-.sh nav a[aria-current] { opacity: 1; }
-.sh nav .lang { border: 0; font-size: 12px; letter-spacing: .14em; padding: 20px 0 0; }
-@media (max-width: 600px) { .sh nav a em { display: none; } }
-
-/* 05/12/26: menu grows from the button, links stagger in, it scrolls, page locked behind */
-.sh nav { --mx: calc(100% - 44px); --my: -28px; --me: cubic-bezier(.76,0,.24,1); display: flex !important; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 48px clamp(24px, 4vw, 64px) 48px; visibility: hidden; clip-path: circle(0 at var(--mx) var(--my)); transition: clip-path .56s var(--me), visibility 0s .56s; }
-.sh.open nav { visibility: visible; clip-path: circle(150% at var(--mx) var(--my)); transition: clip-path .56s var(--me), visibility 0s; }
-.sh nav > * { flex-shrink: 0; }
-.sh nav { position: fixed; top: var(--shb, 64px); bottom: 0; height: auto; }
-.sh nav a { font-size: clamp(30px, 9vw, 44px); }
-.sh nav a { opacity: 0; transform: translateY(24px); transition: opacity .2s ease, transform .3s var(--me); }
-.sh.open nav a { opacity: 1; transform: none; transition: opacity .48s cubic-bezier(.22,1,.36,1) calc(.16s + var(--i, 0) * 40ms), transform .56s cubic-bezier(.22,1,.36,1) calc(.16s + var(--i, 0) * 40ms); }
-.sh.open nav a[aria-current] { opacity: .7; }
-html.sh-lock, html.sh-lock body { overflow: hidden !important; }
-html.sh-lock .sh { position: fixed; top: 0; left: 0; right: 0; }
-@media (prefers-reduced-motion: reduce) {
-  .sh nav { clip-path: none; opacity: 0; transition: opacity .2s, visibility 0s .2s; }
-  .sh.open nav { clip-path: none; opacity: 1; transition: opacity .2s, visibility 0s; }
-  .sh nav a, .sh.open nav a { opacity: 1; transform: none; transition: none; }
-}
-
-/* 05/12: footer fine print readable and in one clean row group */
-.sf-fine { justify-content: flex-start; gap: 8px 24px; font-size: 12px; }
-.sf-fine span { flex-basis: 100%; }
-
-/* 05/12: menu items on one line on the phone; the button turns into an X when open */
-@media (max-width: 760px) { .sh nav a { font-size: min(8vw, 36px) !important; white-space: nowrap; } }
-.sh.open .sh-btn { background: none !important; position: relative; }
-.sh.open .sh-btn::before, .sh.open .sh-btn::after { content: ""; position: absolute; left: 50%; top: 50%; width: 16px; height: 1.5px; background: currentColor; transform: translate(-50%, -50%) rotate(45deg); }
-.sh.open .sh-btn::after { transform: translate(-50%, -50%) rotate(-45deg); }
-
-/* 05/12 Mariana chose B: menu in two groups (Work, Studio), medium size, small footer row */
-.sh nav { gap: 0 !important; }
-.sh nav a { display: block !important; font-size: clamp(22px, 6.2vw, 40px) !important; line-height: 1.05 !important; padding: 8px 0 !important; border: 0 !important; white-space: nowrap; }
-.sh nav .mk { font: 11px 'MW', system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; opacity: .75; margin: 40px 0 8px; color: #FCFCFC; }
-.sh nav .mk:first-child { margin-top: 0; }
-.sh nav .mfoot { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 0; padding-top: 48px; }
-.sh nav .mfoot a { font-size: 11px !important; letter-spacing: .14em; padding: 0 !important; }
-.sh nav .mfoot .lang { margin-left: auto; padding: 0 !important; border: 0; }
-.sh nav .mk { opacity: 0; transition: opacity .2s ease; } .sh.open nav .mk { opacity: .75; transition: opacity .48s ease .16s; }
-
-/* 05/12 Sheik: grid of 8 on the phone (24 side margin, 16 header) and no text under 12px */
-@media (max-width: 760px) {
-  :root { --pad: 24px !important; }
-  .sh { padding: 16px 24px !important; }
-  .sf { padding-left: 24px !important; padding-right: 24px !important; padding-bottom: calc(32px + env(safe-area-inset-bottom)) !important; }
-}
-.sh { padding-top: 16px !important; padding-bottom: 16px !important; }
-.sf { gap: 24px !important; }
-.snd, button.open { font-size: 12px !important; }
-
-/* 05/12: iOS 26 Safari tints its bars from fixed elements at the edges (theme-color is ignored): red top, blue bottom */
-.tint-t, .tint-b { position: fixed; left: 0; right: 0; height: 2px; z-index: 2147483000; pointer-events: none; background: #F12009; }
-.tint-t { top: 0; }
-.tint-b { bottom: 0; background: #7ECAE4; }
-
-/* 05/12 Sheik 2nd pass: grid of 8 on the phone for specialty heroes, sections and footer */
-@media (max-width: 760px) {
-  .ed-hero { padding-top: 48px !important; padding-bottom: 48px !important; }
-  .ed { padding-top: 80px !important; padding-bottom: 80px !important; }
-  .sf { padding-top: 80px !important; }
-}
-@media (max-width: 760px) { .pj { padding-top: 48px !important; padding-bottom: 32px !important; gap: 16px !important; } }
-
-
-/* 05/12: language pill in the bar on every page, like the home */
-.sh-lang { margin-left: auto; margin-right: 8px; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; height: 40px; padding: 0 16px; border: 1px solid currentColor; border-radius: 99px; color: #FCFCFC; font: 12px 'MW', system-ui, sans-serif; letter-spacing: .1em; text-decoration: none; }
-.sh-lang:hover { background: #FCFCFC; color: #F12009; }
-.sh.open .sh-lang { visibility: hidden; }
-
-/* 05/12: one closing banner (no red "Let's talk" band on top): big title with the chrome asterisk, both buttons on one line on the phone */
-.sf h2 { font-size: clamp(40px, 7.4vw, 112px) !important; line-height: .92 !important; max-width: 16ch; text-wrap: balance; }
-.sf-ast { display: inline-block; width: .78em; height: .78em; margin-left: .14em; vertical-align: -.06em; animation: sfspin 16s linear infinite; }
-@keyframes sfspin { to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) { .sf-ast { animation: none; } }
-.sf-doors { display: grid !important; grid-template-columns: repeat(2, max-content); gap: 8px !important; margin-top: 8px; }
-.sf-doors .cta { text-align: center; white-space: nowrap; font-size: 13px !important; padding: 20px 32px !important; }
-.sf-reach { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
-.sf-mail { font-size: 16px !important; }
-@media (max-width: 760px) {
-  .sf-doors { width: 100%; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .sf-doors .cta { padding: 20px 0 !important; font-size: 12px !important; letter-spacing: 0 !important; }
-}
-
-
-/* 05/12 Sheik: footer on the grid of 8 */
-.sf { padding-top: 96px !important; }
-.sf-doors .cta { line-height: 16px !important; padding-top: 20px !important; padding-bottom: 20px !important; }
-.sf-fine { padding-top: 16px !important; }
-.sf-ast { margin-left: 8px !important; }
-@media (min-width: 761px) { .sf-doors { gap: 8px !important; } }
-
-/* 05/12 Mariana: pulling past the end of the page must never show white. The footer paints its blue below itself (shadows don't add scroll) */
-footer.sf { box-shadow: 0 400px 0 #7ECAE4, 0 800px 0 #7ECAE4, 0 1200px 0 #7ECAE4; }
-
-/* 05/12 Sheik: some pages style .cta their own way; inside the footer the two buttons always share the row */
-footer.sf .sf-doors .cta { display: flex !important; justify-content: center; align-items: center; box-sizing: border-box; aspect-ratio: auto !important; height: auto !important; background-image: none !important; width: auto !important; min-width: 0 !important; max-width: none !important; margin: 0 !important; }
-@media (max-width: 760px) { footer.sf .sf-doors { width: 100% !important; max-width: 100% !important; box-sizing: border-box; } }
-@media (max-width: 760px) { footer.sf { grid-template-columns: minmax(0, 1fr); } footer.sf h2 { font-size: min(34px, 9vw) !important; } }
-footer.sf .sf-mail { text-transform: none !important; letter-spacing: 0 !important; overflow-wrap: anywhere; }
-/* 06/12 Mariana: finer, cleaner header. No circles or outlines: a thin arrow, ES as plain text, two thin lines for the menu */
-.sh-back { background: none !important; color: #FCFCFC !important; width: 40px; height: 40px; margin-left: -12px; }
-.sh-back::before { width: 12px; height: 12px; border-top-width: 1.5px; border-right-width: 1.5px; }
-.sh-lang { border: 0 !important; padding: 0 8px !important; font-size: 14px !important; background: none !important; color: #FCFCFC !important; }
-.sh-lang:hover { text-decoration: underline; text-underline-offset: 6px; }
-.sh-btn { border: 0 !important; border-radius: 0 !important; margin-right: -8px;
-  background: linear-gradient(currentColor, currentColor) center calc(50% - 4px) / 22px 1.5px no-repeat, linear-gradient(currentColor, currentColor) center calc(50% + 4px) / 22px 1.5px no-repeat !important; }
-.sh.open .sh-btn { background: none !important; }
-/* 06/12 Mariana: clean system on the case pages (Pocoyo, Clarity; Same Night is being redone). No small labels: 16 px minimum, grey text, red only for titles and buttons, 24 px side margin on the phone */
-.story .k, .story p.hint { font-size: 16px !important; line-height: 1.4 !important; font-family: inherit !important; letter-spacing: 0 !important; text-transform: none !important; color: #6E6660 !important; }
-.story p.sub, .itxt p.sub, .intro p.sub { font-size: 18px !important; line-height: 1.5; color: #6E6660 !important; }
-.story figcaption, .story figcaption i { font-size: 16px !important; color: #6E6660; } .story figcaption b { font-size: 16px !important; color: #1F1140; }
-h1 small { font-size: 16px !important; }
-.story ol li { color: #1F1140 !important; }
-.hud { font-size: 16px !important; letter-spacing: .04em !important; }
-.after a { font-size: 13px !important; line-height: 16px; padding: 16px 24px !important; }
-@media (max-width: 760px) { .story { padding: 0 24px !important; } .after { padding-left: 24px !important; padding-right: 24px !important; } }
-/* 06/12 Mariana: portfolio with less going on. The project titles keep running (her signature); the asterisks in them stop spinning; labels and notes become calm, readable text */
-.pj .ttl h2::after, .pj .ttl .h2::after, .pj .ttl h2, .pj .ttl .h2 { animation-name: none !important; }
-.pj .ttl div > * { animation-name: none; }
-.pj .pj-h .g, .pj .pj-h .g span { font-family: inherit !important; font-size: 16px !important; letter-spacing: 0 !important; text-transform: none !important; }
-.pj .note { font-family: inherit !important; font-size: clamp(20px, 1.6vw, 24px) !important; line-height: 1.4 !important; text-transform: none !important; letter-spacing: 0 !important; max-width: 640px; }
-.pj .snav .sn { font-size: 16px !important; letter-spacing: 0 !important; }
-/* 06/12 Sheik pass: ES/EN 16 px; portfolio hero line 16 px; filter and case pills 13 px; a space before the asterisk between genres */
-.sh-lang { font-size: 16px !important; }
-.hero.paper > p { font-size: 16px !important; letter-spacing: .04em !important; }
-.chips button { font-size: 13px !important; }
-.pj .open { font-size: 13px !important; }
-.pj .pj-h .g span + span::before { margin-left: 8px !important; }
-
-/* 07/12 Mariana: no tiny labels; the menu headings read at 16px */
-.sh nav .mk { font-size: 16px; letter-spacing: .1em; }
-
-/* 07/12 Mariana: footer fine print at 16 px, no tiny labels */
-.sf-fine { font-size: 16px; }
-html body .b-fine, html body .b-fine span, html body .b-fine a { font-size: 16px !important; }
-/* 07/12 Mariana: menu small links at 16 px */
-html body .sh nav .mfoot a, html body .sh nav a em, html body .sh-lang { font-size: 16px !important; }
-/* 07/12 Sheik: menu bottom row fits on 360 px phones */
-html body .sh nav .mfoot { column-gap: 16px; } html body .sh nav .mfoot a { letter-spacing: .1em; }
-@media (max-width: 380px) { html body .sh nav .mfoot a { letter-spacing: .06em; } }
-
-/* Footer, 10/12/2026: one clean layout. Phone: stacked, email on one line, legal links in two even columns. Desktop: CTA left, contact right, fine print in one line across the full width. */
-footer.sf { grid-template-columns: minmax(0, 1fr) !important; grid-template-areas: "brand" "h2" "doors" "reach" "fine"; row-gap: 24px !important; column-gap: 64px; }
-footer.sf .sf-brand { grid-area: brand; }
-footer.sf h2 { grid-area: h2; }
-footer.sf .sf-doors { grid-area: doors; }
-footer.sf .sf-reach { grid-area: reach; display: flex; flex-wrap: nowrap; align-items: center; gap: 16px; min-width: 0; }
-footer.sf .sf-in { flex: none; width: 48px; height: 48px; }
-footer.sf .sf-mail { font-size: 16px !important; line-height: 24px; text-decoration: none; overflow-wrap: anywhere; }
-footer.sf .sf-mail:hover, footer.sf .sf-mail:focus-visible { text-decoration: underline; }
-footer.sf .sf-fine { grid-area: fine; display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px 24px !important; padding-top: 24px !important; font-size: 16px; line-height: 24px; letter-spacing: .04em; }
-footer.sf .sf-fine span { grid-column: 1 / -1; }
-@media (min-width: 900px) {
-  footer.sf { grid-template-columns: minmax(0, 1fr) auto !important; grid-template-areas: "brand brand" "h2 h2" "doors reach" "fine fine"; }
-  footer.sf .sf-reach { justify-self: end; align-self: center; }
-  footer.sf .sf-fine { display: flex !important; flex-wrap: wrap; align-items: center; gap: 16px 32px !important; }
-  footer.sf .sf-fine span { margin-right: auto; }
-}
-footer.sf .sf-reach { flex-wrap: wrap; row-gap: 16px; }
-footer.sf .sf-mail { white-space: normal; overflow-wrap: normal; letter-spacing: 0; min-width: 0; }
-@media (min-width: 900px) { footer.sf .sf-fine span { flex-basis: auto !important; } }
-@media (max-width: 399px) {
-  footer.sf .sf-fine { grid-template-columns: repeat(2, max-content); gap: 16px 24px !important; letter-spacing: 0; }
-  footer.sf .sf-fine span { text-wrap: balance; }
-  footer.sf .sf-fine a { white-space: nowrap; }
-  footer.sf .sf-doors { align-items: stretch !important; }
-  footer.sf .sf-doors .cta { white-space: normal !important; padding: 16px 8px !important; }
-}
-@media (max-width: 359px) { footer.sf .sf-fine { grid-template-columns: minmax(0, 1fr); } }
-footer.sf { padding-bottom: calc(32px + env(safe-area-inset-bottom)) !important; }
-
-/* 12/12/2026: mismo encabezado en todas las pantallas (medidas de la barra del inicio) */
-.sh{height:66px!important;padding:0 24px!important;box-sizing:border-box;gap:24px!important}
-.sh .sh-back{display:grid!important;width:40px;height:40px;margin:0 -12px 0 -14px;background:none!important;border:0;border-radius:0;color:#FCFCFC!important}
-.sh .sh-back::before{width:11px!important;height:11px!important;border:0!important;border-left:1.5px solid currentColor!important;border-bottom:1.5px solid currentColor!important;transform:translateX(2px) rotate(45deg)!important}
-.sh .sh-logo{margin:0 auto 0 0!important;display:block}
-.sh .sh-logo img{width:64px!important;height:auto!important;aspect-ratio:661.32/163.4}
-.sh .sh-lang{border:0!important;background:none!important;color:#FCFCFC!important;height:38px;padding:0 8px;margin:0!important;font:16px/1 'MW',system-ui,sans-serif!important;letter-spacing:.1em!important}
-.sh .sh-btn{width:38px;height:38px;border:0!important;margin-left:-4px;background:linear-gradient(currentColor,currentColor) center calc(50% - 4px)/22px 1.5px no-repeat,linear-gradient(currentColor,currentColor) center calc(50% + 4px)/22px 1.5px no-repeat!important}
-.sh.open .sh-btn{background:none!important}
-@media(min-width:761px){.sh .sh-logo img{width:84px!important}}
-@media(min-width:900px){.sh{padding:0 48px!important}.sh .sh-btn{margin-left:8px}}
-.sf-doors .cta{padding:12px 24px!important;font-size:13px!important;line-height:20px;box-shadow:none!important;background:#F12009!important;color:#FCFCFC!important}
+.sh-back[hidden]{display:none}html.ver .sh-back{display:grid}
+/* capas sobre la página: sin el borde, el relleno ni el ancho que les pone el navegador */
+:where([popover]){width:auto;height:auto;max-width:none;max-height:none;margin:0;padding:0;border:0}

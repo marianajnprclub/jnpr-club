@@ -39,8 +39,3 @@ if(!h.startsWith('mailto:'+M))return;const s=decodeURIComponent((h.split('subjec
 document.addEventListener('click',e=>{if(e.defaultPrevented&&!e.target.closest('.contact-doors,.chromecta'))return;const a=e.target.closest&&e.target.closest('a');if(!a||e.metaKey||e.ctrlKey)return;const p=pick(a);if(!p)return;e.preventDefault();e.stopImmediatePropagation();open(p[0],p[1])},true);
 if(new URLSearchParams(location.search).get('hire')==='web')setTimeout(()=>open('Website'),700)})();
 document.addEventListener('click',e=>{if(e.target.closest('[data-top]'))scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})});
-
-/* el azul del pie solo se ve al llegar al final; la barra JNPR mide lo que mide */
-(()=>{const R=document.documentElement;let w=0;const f=()=>{w=0;R.classList.toggle('fin',scrollY>300&&scrollY+innerHeight*1.6>R.scrollHeight);const b=document.getElementById('sh');if(b)R.style.setProperty('--barra',b.offsetHeight-1+'px')};addEventListener('scroll',()=>{w||(w=requestAnimationFrame(f))},{passive:true});addEventListener('resize',f);f()})();
-/* al abrir el formulario se cierra el menú */
-addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#shnav a')){const h=document.getElementById('sh');h.classList.remove('open');document.documentElement.classList.remove('sh-lock');h.querySelector('.sh-btn').setAttribute('aria-expanded','false')}},true);

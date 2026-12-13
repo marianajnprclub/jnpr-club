@@ -544,7 +544,7 @@ body:not(.hint) .tag{opacity:0}
  <button class="z" id="bSt" aria-label="Start"></button>
  <i class="led" aria-hidden="true"></i> <span class="tag" style="left:30.72%;top:73.20%">Mover</span> <span class="tag" style="left:65.52%;top:66.27%">Hablar</span> <span class="tag" style="left:78.67%;top:70.99%">Cerrar</span> <span class="tag" style="left:58.34%;top:82.62%">Tour</span>
 </div>
-<div class="ofi-how"><h2>Cómo se juega</h2><ul><li><kbd data-k="←↑↓→">←↑↓→</kbd>Muévete</li><li><kbd data-k="A">A</kbd>Habla con alguien</li><li><kbd data-k="B">B</kbd>Cierra el globo</li><li><kbd data-k="Start">Start</kbd>Tour por el club</li></ul><p>En el celular, toca los botones de la consola. En la computadora, usa el teclado.</p></div>
+<div class="ofi-how"><h2>Cómo se juega</h2><ul><li><kbd data-k="←↑↓→">←↑↓→</kbd>Muévete</li><li><kbd data-k="A">A</kbd>Habla con alguien</li><li><kbd data-k="B">B</kbd>Cierra el globo</li><li><kbd data-k="Start">Start</kbd>Tour por el club</li></ul><p>En el móvil, toca los botones de la consola. En el ordenador, usa el teclado.</p></div>
 </div></section>
 <section class="ofi-hh"><div class="in"><div class="txt"><div><h2>Hire Me Hero</h2><p>He convertido mi CV en un juego de ritmo. Archiva cada CV en su carpeta justo al ritmo y desbloquea mis proyectos reales. Dura 35 segundos.</p></div><a class="go" href="/juega-mi-cv/">Jugar Hire Me Hero</a></div><a class="demo" href="/juega-mi-cv/" tabindex="-1" aria-hidden="true"><canvas id="hhdemo"></canvas></a></div></section>
 <section class="ofi-work"><div class="in"><h2>Cómo trabajo con agentes</h2><ul class="ofi-pts"><li><b>Rapidez</b><span>Cada agente tiene un solo rol, así que trabajan en paralelo y nada espera en fila.</span></li><li><b>Información</b><span>Se pasan el trabajo con contexto y cada decisión queda escrita, así que nadie empieza de cero.</span></li><li><b>Calidad</b><span>Antes de que algo llegue a mí, un agente lo revisa sin saber cómo se hizo y otro lo ataca para buscar fallos.</span></li><li><b>Control</b><span>Yo dirijo y decido: nada se publica ni se envía sin mi sí.</span></li></ul></div></section>
@@ -608,7 +608,7 @@ const SP={
 };
 function sprite(g,x,y,flip){for(let j=0;j<16;j++)for(let i=0;i<16;i++){const k=g[j][i];if(k!='.'){c.fillStyle=PAL[k];c.fillRect(flip?x+15-i:x+i,y+j,1,1)}}}
 // ---------- world background (static)
-const bg=document.createElement('canvas');bg.width=WW;bg.height=H;const b=bg.getContext('2d');b.translate(OX,0);
+const bg=document.createElement('canvas');bg.width=WW;bg.height=H;const b=bg.getContext('2d',{willReadFrequently:true});b.translate(OX,0);
 const px=(x,y,col,ctx=b)=>{ctx.fillStyle=col;ctx.fillRect(x|0,y|0,1,1)};
 const rect=(x,y,w,h,col,ctx=b)=>{ctx.fillStyle=col;ctx.fillRect(x|0,y|0,w,h)};
 // stream geometry

@@ -608,7 +608,7 @@ const SP={
 };
 function sprite(g,x,y,flip){for(let j=0;j<16;j++)for(let i=0;i<16;i++){const k=g[j][i];if(k!='.'){c.fillStyle=PAL[k];c.fillRect(flip?x+15-i:x+i,y+j,1,1)}}}
 // ---------- world background (static)
-const bg=document.createElement('canvas');bg.width=WW;bg.height=H;const b=bg.getContext('2d');b.translate(OX,0);
+const bg=document.createElement('canvas');bg.width=WW;bg.height=H;const b=bg.getContext('2d',{willReadFrequently:true});b.translate(OX,0);
 const px=(x,y,col,ctx=b)=>{ctx.fillStyle=col;ctx.fillRect(x|0,y|0,1,1)};
 const rect=(x,y,w,h,col,ctx=b)=>{ctx.fillStyle=col;ctx.fillRect(x|0,y|0,w,h)};
 // stream geometry
