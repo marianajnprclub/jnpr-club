@@ -1731,6 +1731,7 @@ html body #nv .cases .trk > :is(.m, .mw):not(#x):not(#y):not(#z) :is(img, video)
 html #nv .cases > article.cs:not(#x):not(#y) .trk :is(.m, .mw):not(#z){box-shadow:none !important;filter:none !important}
 html body #nv .cases .trk > :is(.m, .mw):not(#x):not(#y):not(#z) :is(img, video):not(.phone){box-shadow:rgba(31, 29, 27, 0.4) 0px 8px 20px -10px !important}
 html body #nv .cases #cs-samenight .trk > .m:not(#x):not(#y):not(#z){aspect-ratio:4 / 3 !important}
+html body #nv .cases #cs-tlow .trk > .m:not(#x):not(#y):not(#z){aspect-ratio:3 / 2 !important}
 html body #nv .cases .trk > .m:not(#x):not(#y):not(#z) img.phone{border-radius:0px !important}
 html body #nv .dw .trk:not(#x):not(#y){--r:8/5;box-sizing:border-box;scroll-padding-inline:24px;width:auto !important;padding-inline:24px !important;margin-inline:-24px !important;gap:16px !important;align-items:center !important}
 html body #nv .dw .trk:not(#x):not(#y):has([src*="mdc"], [src*="mondocar"]){--r:4/5}
