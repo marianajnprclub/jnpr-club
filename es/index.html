@@ -387,8 +387,8 @@ add(t,[...t.querySelectorAll('h3,.ntag,.cs-r')],up(70),k=>({duration:800,delay:k
 if(m){const c=[...m.querySelectorAll('.trk')].flatMap(k=>[...k.children].slice(0,w?2:5));c.length&&add(m,c,k=>[{opacity:0,translate:(w?120:200)+'px 30px',scale:.88,rotate:(k%2?-4:4)+'deg'},{opacity:1,translate:'0 0',scale:1,rotate:'0deg'}],k=>({duration:950,delay:k*100}));[...m.querySelectorAll(':scope>video,:scope>figure,:scope>.m')].forEach(e=>add(e,[e],up(90),()=>({duration:900})))}
 if(v){add(v,[...v.querySelectorAll('.tvp,.tvr')],up(50),k=>({duration:700,delay:k*70}))}});
 document.querySelectorAll('#cai').forEach(a=>{const l=[...a.querySelectorAll('h2,h3,p,.no,figure,button,.cta,a')].filter(e=>!e.parentElement.closest('figure,button,a')).slice(0,12);add(a,l,up(70),k=>({duration:800,delay:k*70}))});
-document.querySelectorAll('#nv .cases > article.cs').forEach(a=>G.set(a,()=>a.animate([{translate:'0 0',easing:'cubic-bezier(.33,0,.2,1)'},{translate:'0 '+(w?-32:-48)+'px',offset:.45,easing:'cubic-bezier(.45,0,.25,1)'},{translate:'0 0'}],{duration:1000})));
-const io=new IntersectionObserver(es=>es.forEach(x=>{const o=x.target;if(x.isIntersecting){if(!o._d){o._d=1;G.get(o)()}}else if(x.boundingClientRect.top>innerHeight)o._d=0}),{rootMargin:'0px 0px -14% 0px',threshold:0});G.forEach((_,o)=>io.observe(o))}};
+document.querySelectorAll('#nv .cases > article.cs').forEach(a=>G.set(a,()=>0));
+const io=new IntersectionObserver(es=>es.forEach(x=>{const o=x.target;if(x.isIntersecting){if(!o._d){o._d=1;G.get(o)()}}else if(x.boundingClientRect.top>innerHeight)o._d=0}),{rootMargin:'0px 0px 12% 0px',threshold:0});G.forEach((_,o)=>io.observe(o))}};
 document.readyState==='loading'?addEventListener('DOMContentLoaded',run):run()})();</script>
 <script>/* Play my CV: la demo del juego corre dentro del monitor, solo con el folder abierto */
 (()=>{const c=document.querySelector('#cs-cv .hh-mon canvas');if(!c||!window.IntersectionObserver)return;let m=0;
