@@ -12,7 +12,7 @@
       await Promise.race([new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))),new Promise(resolve=>setTimeout(resolve,120)),skip]);
       const word=document.querySelector('.rb .w');if(word){const width=word.scrollWidth+'px';word.style.setProperty('--rebel-width',width);word.closest('h1').style.setProperty('--rebel-width',width);}
       const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches||new URLSearchParams(location.search).has('still');
-      if(mark&&!reduced&&home&&!skipped&&root.classList.contains("brand-intro-active")&&mark.getBoundingClientRect().width>0){
+      if(mark&&!reduced&&home&&!skipped){
         window.scrollTo({top:0,behavior:'instant'});
         const from=mark.getBoundingClientRect(),to=document.querySelector('.sleeve header .logo').getBoundingClientRect();
         Object.assign(mark.style,{left:from.left+'px',top:from.top+'px',width:from.width+'px',height:from.height+'px',transform:'none',transformOrigin:'0 0'});
