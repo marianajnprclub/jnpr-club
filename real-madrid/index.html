@@ -55,7 +55,7 @@ let h=R(X['index.html']);
 /* la barra y el pie son los de esta misma página */
 const yo=new XMLSerializer&&document.documentElement.outerHTML,tr=c=>{const i=yo.indexOf('<!--'+c+'-->');return yo.slice(i,yo.indexOf('<!--/'+c+'-->',i)+c.length+8)};
 for(const c of['sh','sf']){const i=h.indexOf('<!--'+c+'-->'),z=h.indexOf('<!--/'+c+'-->',i);if(i>0&&z>0)h=h.slice(0,i)+tr(c)+h.slice(z+c.length+8)}
-h=h.replace(/<link[^>]*\/site\.css[^>]*>/,'').replace(/case(-es)?\.js\?v=[\w.]+/g,'case.js?v=47ecc644').replace(/case\.css\?v=[\w.]+/g,'case.css?v=b021e688').replace('</head>',()=>'<link rel="stylesheet" href="/site.css?v=d2c729f0"><link rel="stylesheet" href="/casos.css?v=e2be03d9"><link rel="stylesheet" href="/visor.css?v=60ba95e4"><script src="/sitio.js?v=01fa0c05" defer><\/script><script src="/visor.js?v=7f3e3598" defer><\/script></head>');
+h=h.replace(/<link[^>]*\/site\.css[^>]*>/,'').replace(/case(-es)?\.js\?v=[\w.]+/g,'case.js?v=47ecc644').replace(/case\.css\?v=[\w.]+/g,'case.css?v=b021e688').replace('</head>',()=>'<link rel="stylesheet" href="/site.css?v=d2c729f0"><link rel="stylesheet" href="/casos.css?v=e2be03d9"><link rel="stylesheet" href="/visor.css?v=69b65af4"><script src="/sitio.js?v=01fa0c05" defer><\/script><script src="/visor.js?v=b774171c" defer><\/script></head>');
 h=h.replace(/<link\b[^>]*href="([^":]+\.css)"[^>]*>/g,(m,a)=>X[a]?'<style>'+R(X[a])+'</style>':m).replace(/<script\b([^>]*)src="([^":]+\.js)"([^>]*)><\/script>/g,(m,a,s,c)=>X[s]?'<script>document.addEventListener("DOMContentLoaded",()=>{'+R(X[s])+'})<\/script>':m);
 /* rutas que el codigo arma sobre la marcha */
 const w=e=>{if(e.nodeType!==1)return;for(const a of['src','poster','href']){const v=e.getAttribute(a);if(v&&U[v])e.setAttribute(a,U[v])}};

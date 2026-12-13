@@ -51,3 +51,5 @@ html.ver .sh{position:fixed!important;top:0!important;left:0!important;right:0!i
 html body #nv .fr-o .dw-box{animation-play-state:running!important}
 /* en celular el texto baja a otra linea, no se corta */
 @media(max-width:767px){#mvv .vz-k{white-space:normal!important;overflow:visible!important}}
+/* videos horizontales: caben junto al titulo, sin taparlo */
+@media(min-width:768px){#mvv.vz-wide .vz-st>video{height:auto!important;width:min(100%,calc((100svh - 190px)*var(--arn,1.7778)))!important;max-width:100%!important}}
