@@ -14,7 +14,7 @@ A('#nv .cases>article.cs,#nv .fw').forEach(f=>pu.observe(f))
 /* 3. capítulos 01–05: cada sección entra completa de lado, alternando izquierda y derecha */
 const BK=A('.ch-h>.no').map(n=>{const b=n.closest('.nin')||n.closest('section');return b&&b.parentElement.id==='o5'?b.parentElement:b}).filter((b,i,a)=>b&&a.indexOf(b)===i);
 BK.forEach((b,i)=>{b._dx=i%2?1:-1;if(b.getBoundingClientRect().top>innerHeight)b._arm=1});
-const bio=new IntersectionObserver(X=>X.forEach(x=>{const b=x.target;if(x.isIntersecting){if(!b._arm)return;b._arm=0;b.animate([{opacity:0,translate:(b._dx*Math.min(320,innerWidth*.5))+'px 0'},{opacity:1,translate:'0 0'}],{duration:1000,easing:E,fill:'backwards'})}else if(x.boundingClientRect.top>innerHeight*1.2)b._arm=1}),{rootMargin:'0px 0px -10% 0px'});
+const bio=new IntersectionObserver(X=>X.forEach(x=>{const b=x.target;if(x.isIntersecting){if(!b._arm)return;b._arm=0;b.animate([{opacity:0,translate:(b._dx*Math.min(320,innerWidth*.5))+'px 0'},{opacity:1,translate:'0 0'}],{duration:1000,easing:E,fill:'backwards'})}else b._arm=1}),{rootMargin:"0px 0px -10% 0px",threshold:0});
 BK.forEach(b=>bio.observe(b));
 };
 D.readyState==='loading'?addEventListener('DOMContentLoaded',run):run()})();
