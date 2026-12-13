@@ -2029,9 +2029,10 @@ html body #o5 .ct.on:not(#x):not(#y){background:#FFF!important}
 #clients .ctag-h{margin:0 0 40px!important;font:400 18px/1.4 MN,system-ui,sans-serif;color:#1F1D1B;max-width:40em}
 html body #clients .groups a.cl:not(#x):not(#y){text-decoration:underline!important;text-decoration-color:#F12009!important;text-decoration-thickness:1px!important;text-underline-offset:.22em!important}
 html body #clients .groups a.cl:not(#x):not(#y)::after{content:none!important}
-/* hero: las categorías se giran con flechas o con el dedo */
-html body .hero #hcat{cursor:grab}html body .hero #hcat .ar:not(#x):not(#y){display:grid!important;place-items:center;position:absolute;top:50%;translate:0 -50%;width:44px;height:44px;margin:0;padding:0;border:0;border-radius:50%;background:#FFF!important;color:#F12009!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important;cursor:pointer;z-index:4;transition:transform .2s}
+/* hero: las categorías se giran con flechas o con el dedo; las flechas tienen su propio espacio y ninguna letra pasa por ahí */
+html body .hero #hcat{cursor:grab}html body .hero #hcat .ar:not(#x):not(#y){display:grid!important;place-items:center;position:absolute;top:50%;translate:0 -50%;width:44px;height:44px;margin:0;padding:0;border:0;border-radius:0;background:none!important;box-shadow:none!important;color:#FFF!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important;cursor:pointer;z-index:4;transition:transform .2s}
 html body .hero #hcat .ar:first-child{left:0}html body .hero #hcat .ar:last-child{right:0}
-html body .hero #hcat .ar:not(#x):active{transform:scale(.9)}html body .hero #hcat .ar svg{width:20px;height:20px;display:block}
-html body .hero #hcat .in:not(#x){-webkit-mask:linear-gradient(90deg,transparent 60px,#000 130px,#000 calc(100% - 130px),transparent calc(100% - 60px));mask:linear-gradient(90deg,transparent 60px,#000 130px,#000 calc(100% - 130px),transparent calc(100% - 60px))}
+html body .hero #hcat .ar:not(#x):active{transform:scale(.86)}html body .hero #hcat .ar svg{width:28px;height:28px;display:block}
+html body .hero #hcat .in:not(#x){--a:56px;--b:84px;-webkit-mask:linear-gradient(90deg,transparent var(--a),#000 var(--b),#000 calc(100% - var(--b)),transparent calc(100% - var(--a)))!important;mask:linear-gradient(90deg,transparent var(--a),#000 var(--b),#000 calc(100% - var(--b)),transparent calc(100% - var(--a)))!important}
+@media(min-width:901px){html body .hero #hcat .in:not(#x){--a:72px;--b:132px}}
 html body #nv #cs-webs#cs-webs .trk .mw .mnt video:not(#x):not(#y):not(#z){object-fit:cover!important;object-position:50% 0!important}
