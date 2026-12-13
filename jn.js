@@ -41,7 +41,7 @@ addEventListener('keydown',ev=>{if(ev.key==='Escape'&&w&&!w.hidden)close()});
  const sync=()=>{vis&&!pa&&!document.hidden&&!$('.vw:not([hidden])')?v.play().catch(()=>{}):v.pause()};
  const ruido=()=>{const m=x.createImageData(160,120);for(let i=0;i<m.data.length;i+=4){m.data[i]=m.data[i+1]=m.data[i+2]=Math.random()*255;m.data[i+3]=255}x.putImageData(m,0,0)};
  const tune=(i,mudo)=>{k=(i+D.length)%D.length;const d=D[k];if(!mudo&&!matchMedia('(prefers-reduced-motion:reduce)').matches){clearInterval(T);cv.classList.add('on');let f=0;T=setInterval(()=>{ruido();if(++f>6){clearInterval(T);cv.classList.remove('on')}},40)}
-  v.poster='/'+d.p;v.src='/'+d.v;sync();$('.scr .ch').textContent=String(k+1).padStart(2,'0');$('.nw b').textContent=d.n;$('.nw i').textContent=d.t;
+  v.poster='/'+d.p;v.preload='auto';v.src='/'+d.v.replace('video/','video/p/');sync();$('.scr .ch').textContent=String(k+1).padStart(2,'0');$('.nw b').textContent=d.n;$('.nw i').textContent=d.t;
   B.forEach((b,j)=>{b.classList.toggle('on',j===k);b.setAttribute('aria-pressed',j===k)});const L=$('.chl');if(L.scrollWidth>L.clientWidth)L.scrollTo({left:B[k].offsetLeft-24,behavior:mudo?'auto':'smooth'})};
  B.forEach((b,i)=>b.onclick=()=>tune(i));$('.kb.prev').onclick=()=>tune(k-1);$('.kb.next').onclick=()=>tune(k+1);$('.kb.play').onclick=()=>{pa=!pa;tv.classList.toggle('pa',pa);sync()};
  A('.kb,.scr button',tv).forEach(b=>{let t0=0;const off=()=>setTimeout(()=>b.classList.remove('pr'),Math.max(0,150-(performance.now()-t0)));b.addEventListener('pointerdown',()=>{t0=performance.now();b.classList.add('pr');navigator.vibrate&&navigator.vibrate(10)});['pointerup','pointercancel','pointerleave'].forEach(e=>b.addEventListener(e,off))});
