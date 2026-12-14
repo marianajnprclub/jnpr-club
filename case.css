@@ -130,4 +130,17 @@ figcaption b{display:block;font:400 clamp(18px,1.6vw,24px)/1.1 MW;text-transform
 
 .vu{margin-bottom:24px}@media(min-width:768px){.vu,.vu>*{max-width:420px}}
 .cp .gcta{display:inline-flex;padding:12px 24px;border-radius:999px;background:#F12009;color:#FFF;font:400 16px/1.25 'MW',sans-serif;text-transform:uppercase;text-decoration:none}
-
+/* tam1412: monitores y fotos sueltas caben enteros en la ventana */
+html body .mon1:not(#x){width:min(100%,1080px,calc((100svh - 150px)*1.435))}
+@media(min-width:900px){.cp .sec>.op:not(#x){width:min(100%,calc((100svh - 130px)*var(--r,1.4)));margin-inline:auto}}
+/* tam1412b: video y texto en dos columnas; la película cabe entera */
+@media(min-width:1000px){
+.cp .sec:has(>.hd:first-child+.mon1:last-child){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);column-gap:64px;align-items:center}
+.cp .sec:has(>.hd:first-child+.vu){display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:64px;align-items:center}
+.cp .sec:has(>.hd:first-child+.vu)>:nth-child(n+3){grid-column:1/-1}
+.cp .sec:is(:has(>.hd:first-child+.mon1:last-child),:has(>.hd:first-child+.vu))>.hd{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+.cp .sec:is(:has(>.hd:first-child+.mon1:last-child),:has(>.hd:first-child+.vu))>.hd+*{margin-top:0}
+.cp .sec:has(>.hd:first-child+.mon1:last-child)>.hd h2{font-size:clamp(32px,3.4vw,56px)}
+.cp .sec>.vu:not(#x) .pl{height:min(686px,calc(100svh - 130px));width:auto;aspect-ratio:var(--a,9/16)}
+.cp .sec>.pl:not(#x){width:min(100%,1040px,calc((100svh - 200px)*1.7778));margin-inline:auto}
+}

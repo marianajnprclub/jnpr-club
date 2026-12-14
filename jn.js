@@ -53,3 +53,5 @@ addEventListener('keydown',ev=>{if(ev.key==='Escape'&&w&&!w.hidden)close()});
  const h=location.hash.slice(1),j=h?D.findIndex(d=>d.n.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-')===h):-1;tune(Math.max(0,j),true);
  if(j>=0)addEventListener('load',()=>tv.scrollIntoView({block:'center',behavior:'instant'}))}}
 })();
+/* tam1412b: en las carpetas, las fotos verticales van en tres columnas para que quepan enteras */
+;(()=>{const f=i=>{const v=i.closest&&i.closest('.vw .vi');if(v&&i===v.querySelector('img')&&i.naturalHeight>i.naturalWidth*1.1)v.classList.add(v.children.length===4?'c4':'c3')};document.addEventListener('load',e=>{if(e.target.tagName==='IMG')f(e.target)},true)})();

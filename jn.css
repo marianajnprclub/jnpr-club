@@ -151,3 +151,5 @@ html.no-sc{overflow:hidden}
 
 @media(max-width:767px){.vw:not(.vv) .vh h2:not(#x):not(#y){font-size:min(36px,8.4vw)!important;overflow-wrap:break-word}}
 .vw{overflow-x:clip}
+/* tam1412b */
+@media(min-width:900px){.vw .vi.c3:not(#x){grid-template-columns:repeat(3,minmax(0,1fr))}.vw .vi.c4:not(#x){grid-template-columns:repeat(4,minmax(0,1fr))}.vw .vi.vi:not(:has(>:not(img.w)))>.w{grid-column:auto}.vw .vi:not(#x)>.mo.w{width:min(100%,1040px,calc((100svh - 200px)*1.435));margin-inline:auto}}

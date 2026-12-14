@@ -1815,3 +1815,15 @@ html body #top.hero{overflow:clip}
 /* las carpetas de More AI projects solo se mueven de arriba a abajo */
 html body #nv .fr-o .dw-box:not(#x){overflow-x:hidden!important;overscroll-behavior:contain}
 html body #nv .fr-o:not(#x){overflow-x:hidden!important}
+/* tam1412b: Same Night, texto a un lado y video al otro; el terminal cabe en laptops bajitas */
+@media(min-width:1000px){
+html body #nv #cs-samenight:not(#x){display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);column-gap:48px;align-items:center}
+html body #nv #cs-samenight>.cs-m:not(#x):not(#y){display:contents!important}
+html body #nv #cs-samenight>.cs-t:not(#x){display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:20px!important;align-content:center;margin:0!important;padding-right:0!important}
+html body #nv #cs-samenight>.cs-t>*{grid-column:1!important;margin:0!important;max-width:none!important}
+html body #nv #cs-samenight>.cs-t>.ntag:not(#x):not(#y){grid-row:1!important}html body #nv #cs-samenight>.cs-t>h3:not(#x):not(#y){grid-row:2!important;font-size:clamp(44px,5vw,88px)!important}html body #nv #cs-samenight>.cs-t>.cs-r:not(#x):not(#y){grid-row:3!important;display:block!important}
+html body #nv #cs-samenight>.cs-t:not(#x){grid-area:1/1/2/2!important}html body #nv #cs-samenight .sn-vid:not(#x){grid-area:1/2/2/3!important}html body #nv #cs-samenight .trk:not(#x){grid-area:2/1/3/3!important;margin-right:-48px!important}
+html body #nv #cs-samenight .sn-vid{margin:0;padding:0}
+html body #nv #cs-samenight .trk{grid-column:1/-1;min-width:0;margin-top:32px!important}
+html body #tools .tt-term:not(#x):not(#y){--w:min(calc(100vw - 96px),1680px,calc((100svh - 126px)*1.83))}
+}
