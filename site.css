@@ -29,7 +29,7 @@ html::before{content:"";position:absolute;left:0;right:0;top:-100vh;height:100vh
 .sh nav a:active{opacity:.6}@media(hover:hover){.sh nav>a:hover{opacity:.7}}
 .sh nav .mfoot{display:flex;align-items:center;gap:0 24px;padding-top:48px}.sh nav .mfoot a{display:inline-flex;align-items:center;height:40px;padding:0;font-size:16px;line-height:1;letter-spacing:.08em}.sh nav .mfoot svg{display:block;width:24px;height:24px}
 @media(prefers-reduced-motion:no-preference){.sh nav>*{opacity:0;translate:0 24px}.sh.open nav>*{opacity:1;translate:0 0;transition:opacity .48s cubic-bezier(.22,1,.36,1) calc(.12s + var(--i,0)*28ms),translate .56s cubic-bezier(.22,1,.36,1) calc(.12s + var(--i,0)*28ms)}.sh.open nav>.mk{opacity:.75}}
-html.sh-lock,html.sh-lock body{overflow:hidden;overscroll-behavior:none}
+html.sh-lock{overflow:hidden;overscroll-behavior:none}
 @media(min-width:900px){.sh{padding:0 48px}.sh-btn{margin-left:8px}.sh nav{display:grid;grid-template-columns:repeat(2,max-content);grid-auto-flow:row dense;align-content:start;column-gap:clamp(96px,14vw,240px);padding-inline:48px}.sh nav>*{grid-column:1}.sh nav>.mk{margin-top:0}.sh nav>.mk~.mk,.sh nav>.mk~.mk~a{grid-column:2}.sh nav>.mfoot{grid-column:1/-1;grid-row:9;margin-top:40px}}
 @media(prefers-reduced-motion:reduce){.sh nav,.sh.open nav{clip-path:none;transition:none}}
 /* visores: la barra se queda encima y su flecha regresa */

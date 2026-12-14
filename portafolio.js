@@ -12,7 +12,7 @@ M.querySelector('.ap').onclick=()=>go(-1);M.querySelector('.an').onclick=()=>go(
 ci.addEventListener('pointerdown',e=>{x0=e.clientX;mv=0});const fin=e=>{if(x0===null)return;const d=e.clientX-x0;x0=null;if(Math.abs(d)>30){mv=1;go(d<0?1:-1);setTimeout(()=>mv=0,80)}};addEventListener('pointerup',fin);ci.addEventListener('pointercancel',()=>x0=null);
 Q.addEventListener('input',put);X.addEventListener('click',()=>{Q.value='';put();Q.focus()});
 let t=0;addEventListener('scroll',()=>{t||(t=requestAnimationFrame(()=>{t=0;cnt()}))},{passive:true});addEventListener('resize',cnt);
-P.forEach(a=>a.dataset.g&&a.addEventListener('click',e=>{e.preventDefault();const d=JSON.parse(a.dataset.g);vvFull(d.i.map(s=>s.startsWith('v:')?{v:s.slice(2),t:d.t}:{s,t:d.t}),0)}));
+P.forEach(a=>a.dataset.g&&a.addEventListener('click',e=>{e.preventDefault();const d=JSON.parse(a.dataset.g);if(window.vvProj&&vvProj(d))return;vvFull(d.i.map(s=>s.startsWith('v:')?{v:s.slice(2),t:d.t}:{s,t:d.t}),0)}));
 try{const v=sessionStorage['pwc'+location.pathname],nv=performance.getEntriesByType('navigation')[0],k=K.findIndex(x=>x[0]===v);if(k>0&&nv&&nv.type==='back_forward')c=k}catch(_){}pinta();put();
 /* cada carpeta tiene su dirección: /work/#hainver la abre */
 const ir=()=>{const h=decodeURIComponent(location.hash.slice(1)),a=h&&P.find(p=>p.dataset.g&&p.hash.slice(1)===h);a&&a.click()};addEventListener('hashchange',ir);addEventListener('load',ir);

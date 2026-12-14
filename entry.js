@@ -2,7 +2,7 @@
   window.clubStarted=false;
   // A tap, scroll or key ends the intro at once.
   let skipped=false;const skip=new Promise(resolve=>{const go=()=>{skipped=true;resolve();};['pointerdown','touchmove','wheel','keydown'].forEach(t=>addEventListener(t,go,{once:true,passive:true}));});
-  addEventListener('DOMContentLoaded',async()=>{
+  const arranca=async()=>{
     const home=!location.hash||location.hash==='#top';if(home)window.scrollTo({top:0,behavior:'instant'});
     const root=document.documentElement,intro=document.getElementById('brand-intro'),mark=intro?.querySelector('.intro-brand'),cover=intro?.querySelector('.intro-cover');
     try{
@@ -32,7 +32,7 @@
       dispatchEvent(new Event('club:entered'));
 
     }
-  },{once:true});
+  };document.readyState==='loading'?addEventListener('DOMContentLoaded',arranca,{once:true}):arranca();
   async function unlock(e){if(e.target.closest?.('#sound-toggle'))return;const ready=await window.clubSound?.start().catch(()=>false);if(ready){removeEventListener('pointerdown',unlock);removeEventListener('keydown',unlock);}}
   addEventListener('pointerdown',unlock);addEventListener('keydown',unlock);
 })();

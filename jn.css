@@ -153,3 +153,22 @@ html.no-sc{overflow:hidden}
 .vw{overflow-x:clip}
 /* tam1412b */
 @media(min-width:900px){.vw .vi.c3:not(#x){grid-template-columns:repeat(3,minmax(0,1fr))}.vw .vi.c4:not(#x){grid-template-columns:repeat(4,minmax(0,1fr))}.vw .vi.vi:not(:has(>:not(img.w)))>.w{grid-column:auto}.vw .vi:not(#x)>.mo.w{width:min(100%,1040px,calc((100svh - 200px)*1.435));margin-inline:auto}}
+/* desk1412: las webs en movil van sobre blanco, sin caja gris */
+.vw .ph:not(#x){background:none;padding:0}
+/* footer en todas las ventanas */
+.vw:not(.vv):not([hidden]){display:flex;flex-direction:column;background:#FFF;padding-bottom:0}
+.vw>.ft{margin:72px -24px 0;flex:1 0 auto}
+@media(min-width:900px){.vw>.ft{margin:88px -48px 0}
+.vw .vh .vt{padding-top:calc(1.4*16px + 8px)}.vw h2:not(#x){font-size:clamp(40px,4.6vw,80px)}
+.vw:not(.vv){padding-top:48px}.vw .vi{margin-top:40px}}
+/* webs: texto a un lado y monitor al otro; debajo, las capturas */
+@media(min-width:1000px){
+.vw:not(.vv):not([hidden]):has(>.vi>.mo.w){display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:40px;align-content:start;align-items:center}
+.vw:has(>.vi>.mo.w)>.vi{display:contents}
+.vw:has(>.vi>.mo.w)>.vh{grid-column:1/6;grid-template-columns:minmax(0,1fr);gap:24px}
+.vw:has(>.vi>.mo.w)>.vh .vt{padding-top:0}
+.vw:has(>.vi>.mo.w)>.vi>.mo.w:not(#x):not(#y){grid-column:6/13;width:100%;max-width:calc((100svh - 130px)*1.435);margin:0 0 0 auto}
+.vw:has(>.vi>.mo.w)>.vi>:not(.mo):not(#x){grid-column:span 6;max-height:min(460px,62svh);width:auto;max-width:100%;margin-inline:auto;object-fit:contain;background:none}
+.vw:has(>.vi>.mo.w)>.vi>.ph:not(#x) img{width:auto;max-width:100%;max-height:min(460px,62svh);background:none}
+.vw:has(>.vi>.mo.w)>:is(.ft,.leg){grid-column:1/-1}
+}

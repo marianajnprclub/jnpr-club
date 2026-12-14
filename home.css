@@ -1827,3 +1827,25 @@ html body #nv #cs-samenight .sn-vid{margin:0;padding:0}
 html body #nv #cs-samenight .trk{grid-column:1/-1;min-width:0;margin-top:32px!important}
 html body #tools .tt-term:not(#x):not(#y){--w:min(calc(100vw - 96px),1680px,calc((100svh - 126px)*1.83))}
 }
+/* desk1412 */
+@media(min-width:1000px){
+html body #nv #cs-samenight>*:not(.cs-t):not(.cs-m):not(#x):not(#y){grid-column:1/-1!important;min-width:0}
+html body #nv #cs-samenight>.cs-m>*:not(.sn-vid):not(#x):not(#y){grid-column:1/-1!important;min-width:0}
+html body #nv .go:not(#x):not(#y){min-height:40px!important;height:40px!important;padding:0 18px!important;font-size:14px!important}
+html body .hero .more :is(#more-r,.hm):not(#x):not(#y):not(#z){width:224px!important;min-width:0!important;height:52px!important;font-size:12.5px!important}
+html body :is(#o5,#tools) .ch-h .no:not(#x):not(#y),html body :is(#nv,#services,#cai,main) .no:not(#x){font-size:clamp(120px,15vw,240px)!important}
+html body #nv :is(#o1,#o2) h2:not(#x),html body .ch-h h2:not(#x):not(#y){font-size:clamp(36px,3.8vw,64px)!important}
+html body #nv article.cs .cs-t h3:not(#x){font-size:clamp(40px,4.2vw,72px)!important}
+html body #nv .trk .m:not(#x):not(.mnt){height:clamp(220px,min(24vw,42svh),380px)!important}
+html body #cs-webs#cs-webs .trk .mw .mnt:not(#x):not(#y):not(#z){--mw:min(38vw,620px,calc((100svh - 260px)*1.435));width:var(--mw)!important;min-width:var(--mw)!important;height:calc(.697*var(--mw))!important;min-height:0!important}
+html body #nv .tvl:not(#x):not(#y):not(#z){display:grid!important;grid-template-columns:repeat(auto-fill,minmax(200px,1fr))!important;gap:8px!important;margin-right:0!important;padding-right:0!important}
+html body #nv .tvl .tvr:not(#x):not(#y){min-height:52px!important;width:auto!important;max-width:none!important}
+}
+@media(min-width:900px){html body #nv .dw .fr-o :is(#cs-enk,#cs-unir,#cs-mondocar) .cs-t:not(#x)>.ntag{grid-row:1!important;grid-column:1!important}html body #nv .dw .fr-o :is(#cs-enk,#cs-unir,#cs-mondocar) .cs-t:not(#x)>h3{grid-row:2!important;grid-column:1!important;align-self:start!important}html body #nv .dw .fr-o :is(#cs-enk,#cs-unir,#cs-mondocar) .cs-t:not(#x)>.cs-r{grid-row:2!important;grid-column:2!important;align-self:start!important}}
+/* hero1412: todo el hero entra a la vez, al terminar la animacion de JNPR */
+html .hero h1 .ln>span:not(#x){opacity:1!important;transform:none!important;animation:none!important}
+html .hero .rb .w:not(#x):not(#y){width:auto!important;overflow:visible!important;max-width:none!important;animation:none!important}
+html .hero .rb .w .lt:not(#x){opacity:1!important;transform:none!important;animation:none!important}
+html.hero-ok .hero :is(.ast-v,#hcat,.hero-role):not(#x):not(#y){animation:none!important;opacity:1;visibility:inherit}
+html:is(:not(.hero-ok),.brand-intro-active) .hero .sleeve>main:not(#x){visibility:hidden!important;opacity:0!important;animation:none!important}
+html.hero-ok:not(.brand-intro-active) .hero .sleeve>main:not(#x){animation:heroIn .7s cubic-bezier(.22,1,.36,1) both!important}
