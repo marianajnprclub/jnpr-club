@@ -761,14 +761,14 @@ requestAnimationFrame(frame);
  const keys=new Set(),K={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]};
  const kd=()=>{let x=0,y=0;for(const k of keys){x+=K[k][0];y+=K[k][1]}game.dir(Math.sign(x),Math.sign(y));dp.className='z'+(y<0?' pu':'')+(y>0?' pd':'')+(x<0?' pl':'')+(x>0?' pr':'');};
  const flash=id=>{const el=document.getElementById(id);el.classList.add('on');setTimeout(()=>el.classList.remove('on'),120)};
- addEventListener('keydown',e=>{if(K[e.key]){e.preventDefault();keys.add(e.key);kd();return}if(e.repeat)return;
+ addEventListener('keydown',e=>{if(!e.key)return;if(K[e.key]){e.preventDefault();keys.add(e.key);kd();return}if(e.repeat)return;
   const k=e.key.toLowerCase();if(k==='a'||k==='enter'||k==='z'){e.preventDefault();flash('bA');window.jnprHaptic?.(10);game.a()}else if(k==='b'||k==='x'||k==='escape'){flash('bB');window.jnprHaptic?.(10);game.b()}else if(k===' '){e.preventDefault();flash('bSt');game.start()}else if(k==='shift'){flash('bSel');game.start()}});
  addEventListener('keyup',e=>{if(K[e.key]){keys.delete(e.key);kd()}});
 })();
 </script><script>{/* keycaps light up with the console; the breathing hint stops after the first press */
 const caps=[...document.querySelectorAll('.ofi-how kbd[data-k]')];const lit=k=>{const el=caps.find(c=>c.dataset.k===({' ':'Start',a:'A',b:'B',ArrowLeft:'←↑↓→',ArrowUp:'←↑↓→',ArrowDown:'←↑↓→',ArrowRight:'←↑↓→'}[k]||k));if(!el)return;el.classList.add('on');setTimeout(()=>el.classList.remove('on'),160)};
 const off=()=>document.body.classList.remove('hint');
-addEventListener('keydown',e=>{off();const k=e.key.length===1?e.key.toLowerCase():e.key;lit(k==='enter'||k==='z'?'a':k==='x'||k==='Escape'?'b':k)});
+addEventListener('keydown',e=>{if(!e.key)return;off();const k=e.key.length===1?e.key.toLowerCase():e.key;lit(k==='enter'||k==='z'?'a':k==='x'||k==='Escape'?'b':k)});
 const map={bA:'a',bB:'b',bSt:' ',bSel:' '};for(const id in map)document.getElementById(id).addEventListener('pointerdown',()=>{off();lit(map[id])});
 document.getElementById('dpad').addEventListener('pointerdown',off);document.getElementById('w').addEventListener('pointerdown',off);
 setTimeout(off,9000);}</script>
