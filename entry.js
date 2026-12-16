@@ -3,7 +3,7 @@
   // A tap, scroll or key ends the intro at once.
   let skipped=false;const skip=new Promise(resolve=>{const go=()=>{skipped=true;resolve();};['pointerdown','touchmove','wheel','keydown'].forEach(t=>addEventListener(t,go,{once:true,passive:true}));});
   const arranca=async()=>{
-    const home=!location.hash||location.hash==='#top';if(home)window.scrollTo({top:0,behavior:'instant'});
+    const home=!location.hash||location.hash==='#top';const vuelve=document.documentElement.classList.contains('skip-brand-intro');if(home&&!vuelve)window.scrollTo({top:0,behavior:'instant'});
     const root=document.documentElement,intro=document.getElementById('brand-intro'),mark=intro?.querySelector('.intro-brand'),cover=intro?.querySelector('.intro-cover');
     try{
       const urls=['img/jnpr-wordmark.svg','tex/pocoyo.webp','img/col/pocoyo.webp','img/ast/chrome.webp','img/walkman.webp','img/cassette.webp'];
@@ -12,7 +12,7 @@
       await Promise.race([new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))),new Promise(resolve=>setTimeout(resolve,120)),skip]);
       const word=document.querySelector('.rb .w');if(word){const width=word.scrollWidth+'px';word.style.setProperty('--rebel-width',width);word.closest('h1').style.setProperty('--rebel-width',width);}
       const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches||new URLSearchParams(location.search).has('still');
-      if(mark&&!reduced&&home&&!skipped){
+      if(mark&&!reduced&&home&&!skipped&&!vuelve){
         window.scrollTo({top:0,behavior:'instant'});
         const from=mark.getBoundingClientRect(),to=(document.querySelector('.sleeve header .logo')||document.querySelector('#sh .sh-logo img')||document.querySelector('#sh .sh-logo')).getBoundingClientRect();
         Object.assign(mark.style,{left:from.left+'px',top:from.top+'px',width:from.width+'px',height:from.height+'px',transform:'none',transformOrigin:'0 0'});
