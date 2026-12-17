@@ -1855,3 +1855,17 @@ html body .hero .sleeve h1 .rb .w:not(#x):not(#y):not(#z){animation:none!importa
 /* Pocoyo: el mismo carrusel de ninos que en el caso, todas 3:4 (16/12) */
 html body #nv .cases #cs-pocoyo .trk .m:not(#x):not(#y){--r:3/4;aspect-ratio:3/4!important;background:#EFEFEB!important}
 html body #nv .cases #cs-pocoyo#cs-pocoyo .trk .m img:not(#x):not(#y){aspect-ratio:3/4!important;max-height:none!important;width:100%!important;height:100%!important;object-fit:cover!important}
+/* 17/12 Mariana: la entrada del inicio ya no aparece de golpe. Cuando se va la cortina, cada pieza entra en cadena y se enciman
+   (título línea por línea, rol, asterisco que gira y crece, servicios, botón) en menos de 1 s. Solo opacity y transform: fluido en celular. */
+@keyframes jnRise{from{opacity:0;transform:translateY(.45em)}to{opacity:1;transform:none}}
+@keyframes jnUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes jnAst{from{opacity:0;scale:.82;rotate:-50deg}to{opacity:1;scale:1;rotate:0deg}}
+html.club-started.hero-ok:not(.pg-page) .hero h1 .ln>span:not(#x){animation:jnRise .55s cubic-bezier(.22,1,.36,1) backwards!important}
+html.club-started.hero-ok:not(.pg-page) .hero h1 .ln:nth-child(2)>span:not(#x){animation-delay:.11s!important}
+html.club-started.hero-ok:not(.pg-page) .hero h1 .ln:nth-child(3)>span:not(#x){animation-delay:.22s!important}
+html.club-started.hero-ok:not(.pg-page) .hero h1 .ln:nth-child(4)>span:not(#x){animation-delay:.33s!important}
+html.club-started.hero-ok .hero .hero-role:not(#x):not(#y):not(#z){animation:jnUp .45s cubic-bezier(.22,1,.36,1) .3s backwards!important}
+html.club-started.hero-ok .hero .ast-v .astw{animation:jnAst .85s cubic-bezier(.22,1,.36,1) .12s backwards}
+html.club-started.hero-ok .hero #hcat:not(#x):not(#y):not(#z){animation:jnUp .45s cubic-bezier(.22,1,.36,1) .4s backwards!important}
+html.club-started.hero-ok .hero .list:not(#x):not(#y){animation:jnUp .45s cubic-bezier(.22,1,.36,1) .5s backwards!important}
+@media (prefers-reduced-motion:reduce){html.club-started.hero-ok .hero :is(h1 .ln>span,.hero-role,.astw,#hcat,.list):not(#x):not(#y):not(#z){animation:none!important}}
