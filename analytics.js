@@ -130,8 +130,8 @@ const CHROME = '.wkey,.kb,.scrfs,.ml-b,.chromecta,.wel-more,#dpad,.z';
     }
     if (c && c !== last) { last = c; R.style.setProperty('background', c, 'important'); }
   };
-  let at = 0; // como mucho 5 veces por segundo, y siempre una al detenerse: medirlo en cada cuadro trababa el scroll
-  const go = () => { if (!q) q = setTimeout(() => requestAnimationFrame(() => { at = performance.now(); paint(); }), Math.max(0, 200 - (performance.now() - at))); };
+  // 17/12: solo cuando el scroll se detiene. Medirlo durante el scroll (5 veces por segundo) trababa los toques en el celular.
+  const go = () => { clearTimeout(q); q = setTimeout(() => requestAnimationFrame(paint), 120); };
   addEventListener('scroll', go, { passive: true }); addEventListener('resize', go);
   if (document.readyState !== 'loading') go(); else addEventListener('DOMContentLoaded', go);
 })();
