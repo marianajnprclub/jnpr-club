@@ -1848,7 +1848,7 @@ html .hero .rb .w:not(#x):not(#y){width:auto!important;overflow:visible!importan
 html .hero .rb .w .lt:not(#x){opacity:1!important;transform:none!important;animation:none!important}
 html.hero-ok .hero :is(.ast-v,#hcat,.hero-role):not(#x):not(#y){animation:none!important;opacity:1;visibility:inherit}
 html:is(:not(.hero-ok),.brand-intro-active) .hero .sleeve>main:not(#x){visibility:hidden!important;opacity:0!important;animation:none!important}
-html.hero-ok:not(.brand-intro-active) .hero .sleeve>main:not(#x){animation:heroIn .7s cubic-bezier(.22,1,.36,1) both!important}
+html.hero-ok:not(.brand-intro-active) .hero .sleeve>main:not(#x){animation:heroIn .35s cubic-bezier(.22,1,.36,1) both!important}
 
 /* rebeldia fija: entra completa con todo lo demas (16/12) */
 html body .hero .sleeve h1 .rb .w:not(#x):not(#y):not(#z){animation:none!important;width:auto!important;max-width:none!important;overflow:visible!important}
