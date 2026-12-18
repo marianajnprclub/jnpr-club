@@ -47,7 +47,8 @@
   if (saved === 'yes') load();
   if (saved) return;
   const vi = () => { if (scrollY > 80) { removeEventListener('scroll', vi); (window.requestIdleCallback || (f => setTimeout(f, 200)))(() => { if (!document.querySelector('.cookie-note')) note(); }, { timeout: 1200 }); } };
-  if (innerWidth < 900 && document.documentElement.scrollHeight > innerHeight + 400) addEventListener('scroll', vi, { passive: true }); else note();
+  const home = !!document.getElementById('hcat'); // 18/12 Mariana: on the home the note waits for the first scroll on desktop too, so nothing covers the entrance
+  if ((innerWidth < 900 || home) && document.documentElement.scrollHeight > innerHeight + 400) addEventListener('scroll', vi, { passive: true }); else note();
   function note() {
 
   const b = document.createElement('div');
@@ -68,6 +69,7 @@
 @media (max-width:899px){.cookie-note{padding:16px;border-radius:24px}.cookie-note .ck-h{gap:12px}.cookie-note .ck-h img{width:28px;height:28px}.cookie-note p{line-height:22px}.cookie-note p b{display:none}.cookie-note .ck-b{margin-top:12px}.cookie-note button{height:44px}}
 @media (min-width:900px){.cookie-note{left:auto;right:24px;bottom:24px;width:400px}}`;
   st.textContent += `body.cookie-open .chromecta{bottom:calc(var(--cookie-h,56px) + 32px)!important}@media (min-width:900px){body.cookie-open .chromecta{bottom:calc(var(--cookie-h,56px) + 40px)!important;right:24px!important}}`; // 06/12: the floating Hire me sits 16 px above the card, same right edge
+  st.textContent += `@media (prefers-reduced-motion:no-preference){.cookie-note{animation:ckIn .5s cubic-bezier(.22,1,.36,1) backwards}@keyframes ckIn{from{opacity:0;transform:translateY(24px)}}}`;
   document.head.appendChild(st); document.body.appendChild(b);
   // 06/12 (Sheik): the last block of the page (usually the footer) gets room under it so nothing stays hidden behind the card
   const last = [...document.body.children].reverse().find(x => x !== b && !/^(SCRIPT|STYLE|LINK|TEMPLATE)$/.test(x.tagName) && x.offsetHeight && getComputedStyle(x).position !== 'fixed');
