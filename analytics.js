@@ -46,8 +46,8 @@
   window.jnprCookies = () => { document.querySelector('.cookie-note')?.remove(); note(); }; // 11/11: footer link reopens the choice
   if (saved === 'yes') load();
   if (saved) return;
-  const vi = () => { if (scrollY > 80) { removeEventListener('scroll', vi); (window.requestIdleCallback || (f => setTimeout(f, 200)))(() => { if (!document.querySelector('.cookie-note')) note(); }, { timeout: 1200 }); } };
-  const home = !!document.getElementById('hcat'); // 18/12 Mariana: on the home the note waits for the first scroll on desktop too, so nothing covers the entrance
+  const home = document.getElementById('hcat') && document.querySelector('.hero'); // 18/12 Mariana: on the home (phone and desktop) the note waits until the hero is out of view, so it never covers it
+  const vi = () => { if (home ? home.getBoundingClientRect().bottom < 80 : scrollY > 80) { removeEventListener('scroll', vi); (window.requestIdleCallback || (f => setTimeout(f, 200)))(() => { if (!document.querySelector('.cookie-note')) note(); }, { timeout: 1200 }); } };
   if ((innerWidth < 900 || home) && document.documentElement.scrollHeight > innerHeight + 400) addEventListener('scroll', vi, { passive: true }); else note();
   function note() {
 
