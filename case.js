@@ -27,6 +27,6 @@ fs.onclick=()=>{const D=document;if(D.fullscreenElement||D.webkitFullscreenEleme
 new IntersectionObserver(([x])=>{if(!x.isIntersecting&&!v.paused)v.pause()}).observe(w)});
 // entradas, siempre
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&window.IntersectionObserver){const E=$$('.ch .no,.ch h1,.ch .cat,.ch .ld,.sec>h2,.sec .hd>*,.two>*,.gl .op,.fg>*,.cr,.sg,.hw>div,.qt,.sec>.pl,.sec>.tx,.nxt b,#mag',root).filter(e=>!e.parentElement.closest('.rv'));
-const o=new IntersectionObserver(es=>es.filter(x=>x.isIntersecting&&x.target.classList.contains('rv')&&!x.target.classList.contains('rv-in')).forEach((x,k)=>{x.target.style.setProperty('--rd',Math.min(k,5)*80+'ms');x.target.classList.add('rv-in')}),{rootMargin:'0px 0px -6% 0px'}),q=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)x.target.classList.add('rv')}),{rootMargin:'140px 0px'});
+const o=new IntersectionObserver(es=>es.filter(x=>x.isIntersecting&&x.target.classList.contains('rv')&&!x.target.classList.contains('rv-in')).forEach((x,k)=>{x.target.style.setProperty('--rd',Math.min(k,3)*40+'ms');x.target.classList.add('rv-in')}),{rootMargin:'0px 0px 80px 0px'}),q=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)x.target.classList.add('rv')}),{rootMargin:'140px 0px'});
 E.forEach(e=>{e.classList.add('rv');e.addEventListener('animationend',ev=>{if(ev.target===e)e.classList.remove('rv','rv-in')});o.observe(e);q.observe(e)})}
 })();
