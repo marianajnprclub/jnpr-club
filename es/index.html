@@ -42,14 +42,14 @@ const an=(sessionStorage['a:'+location.pathname]||'').split('|');const go=()=>{i
 .intro-cover {background:#F12009;}
 .intro-cover::before {content:'';position:absolute;inset:0;pointer-events:none;}</style><link rel="stylesheet" href="/proyecto.css?v=a04d22dd"><style id="entrada">/* 18/12: las imagenes del casete (mas abajo) esperan a que termine la entrada */html.brand-intro-active body #services#services#services *{background-image:none!important}html.brand-intro-active body #services#services#services *::before,html.brand-intro-active body #services#services#services *::after{background-image:none!important}</style>
 <style id="tira">/* 22/12: tira de especialidades bajo el hero; se detiene con el mouse o el foco y se arrastra con el mouse o el dedo (tira.js) */
-.esp{position:relative;z-index:3;overflow:hidden;overflow:clip;touch-action:pan-y;user-select:none;-webkit-user-select:none;background:#7ECAE4;padding:8px 0}
+.esp{position:relative;z-index:3;overflow:hidden;overflow:clip;touch-action:pan-y;user-select:none;-webkit-user-select:none;background:#F12009;border-top:1px solid #FFF;padding:8px 0}
 .esp-t{display:flex;width:max-content;animation:esp 36s linear infinite}
 .esp ul{display:flex;flex:none;align-items:center;margin:0;padding:0;list-style:none}
 .esp li{display:flex;align-items:center}
 .esp li::after{content:"";width:24px;height:24px;background:url(/img/ast/chrome.webp) center/contain no-repeat}
-.esp a{display:flex;align-items:center;min-height:64px;padding:0 32px;color:#F12009;font:400 32px/1 MW,sans-serif;text-transform:uppercase;text-decoration:none;white-space:nowrap;text-underline-offset:8px;text-decoration-thickness:2px}
+.esp a{display:flex;align-items:center;min-height:64px;padding:0 32px;color:#FFF;font:400 32px/1 MW,sans-serif;text-transform:uppercase;text-decoration:none;white-space:nowrap;text-underline-offset:8px;text-decoration-thickness:2px}
 .esp a:hover,.esp a:focus-visible{text-decoration:underline;text-decoration-thickness:2px}
-.esp a:focus-visible{outline:2px solid #F12009;outline-offset:-8px}
+.esp a:focus-visible{outline:2px solid #FFF;outline-offset:-8px}
 .esp:hover .esp-t,.esp:focus-within .esp-t,.esp:active .esp-t{animation-play-state:paused}
 .esp.js .esp-t{animation:none;will-change:transform}
 @keyframes esp{to{transform:translateX(-25%)}}
